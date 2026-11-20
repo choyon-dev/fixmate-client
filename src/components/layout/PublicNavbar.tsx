@@ -58,14 +58,9 @@ export function PublicNavbar() {
             <div className="w-10 h-10 rounded-[8px] bg-[var(--primary)] text-white flex items-center justify-center transition-transform group-hover:scale-105">
               <Wrench className="w-5 h-5" />
             </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-lg tracking-tight text-[var(--text-primary)]">
-                FixMate
-              </span>
-              <span className="text-[10px] text-[var(--text-secondary)] font-medium tracking-wide uppercase">
-                Certified Repair Network
-              </span>
-            </div>
+            <span className="font-bold text-xl tracking-tight text-[var(--text-primary)]">
+              FixMate
+            </span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1">

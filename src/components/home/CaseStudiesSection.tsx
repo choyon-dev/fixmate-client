@@ -45,9 +45,6 @@ export function CaseStudiesSection() {
   return (
     <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[var(--border)]">
       <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-12">
-        <span className="text-xs font-semibold text-[var(--primary)] uppercase tracking-wider mb-2">
-          Verified Experiences
-        </span>
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
           Real Repairs. Real Turnaround Times.
         </h2>

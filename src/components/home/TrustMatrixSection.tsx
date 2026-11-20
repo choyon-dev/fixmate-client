@@ -33,9 +33,6 @@ export function TrustMatrixSection() {
     <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[var(--border)]">
       <div className="p-8 sm:p-12 rounded-[16px] bg-[var(--surface)] border border-[var(--border)]">
         <div className="max-w-2xl mb-10">
-          <span className="text-xs font-semibold text-[var(--primary)] uppercase tracking-wider mb-2 block">
-            FixMate Guarantee
-          </span>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
             Built on Rigorous Trust and Accountability
           </h2>

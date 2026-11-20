@@ -85,14 +85,9 @@ export function DashboardSidebar({
             <Wrench className="w-5 h-5" />
           </div>
           {!isCollapsed && (
-            <div className="flex flex-col min-w-0">
-              <span className="font-bold text-base tracking-tight text-[var(--text-primary)] truncate">
-                FixMate
-              </span>
-              <span className="text-[10px] text-[var(--text-secondary)] font-medium tracking-wide uppercase truncate">
-                Portal
-              </span>
-            </div>
+            <span className="font-bold text-lg tracking-tight text-[var(--text-primary)] truncate">
+              FixMate
+            </span>
           )}
         </Link>
 

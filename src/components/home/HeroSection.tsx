@@ -69,11 +69,6 @@ export function HeroSection({
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center gap-6">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[#9BE5B5] text-xs font-semibold tracking-wide">
-          <ShieldCheck className="w-4 h-4 text-[#9BE5B5]" />
-          <span>Verified Technicians • Upfront Pricing • 90-Day Warranty</span>
-        </div>
-
         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight sm:leading-none max-w-3xl">
           Precision Repairs for Devices & Appliances. Handled by Certified Experts.
         </h1>

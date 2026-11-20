@@ -83,9 +83,6 @@ export function CategoryGrid() {
     <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-semibold text-[var(--primary)] uppercase tracking-wider">
-            Specialized Categories
-          </span>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
             Explore Dedicated Repair Departments
           </h2>
