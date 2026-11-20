@@ -11,7 +11,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({
-  videoUrl = "https://assets.mixkit.co/videos/preview/mixkit-circuit-board-microchip-processing-42699-large.mp4",
+  videoUrl = "/videos/Technician_repairing_appliances.mp4",
   posterUrl = "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1920&q=80",
 }: HeroSectionProps) {
   const router = useRouter();
