@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { ChevronDown, LayoutDashboard, LayoutGrid, LogOut, Menu, UserRound, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { ThemeToggle } from "@/context/ThemeContext";
 import { buttonStyles } from "@/components/ui/Button";
@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/about", label: "About" },
 ];
@@ -48,7 +49,7 @@ function isLinkActive(pathname: string, href: string) {
 }
 
 function useSmartHeader() {
-  const [state, setState] = useState({ isHidden: false, hasScrolled: false });
+  const [state, setState] = useState({ isCollapsed: false, hasScrolled: false });
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -62,8 +63,8 @@ function useSmartHeader() {
       lastY = y;
       setState((prev) => {
         const hasScrolled = y > 8;
-        const isHidden = y < 160 ? false : delta > 0;
-        return prev.isHidden === isHidden && prev.hasScrolled === hasScrolled ? prev : { isHidden, hasScrolled };
+        const isCollapsed = y < 160 ? false : delta > 0;
+        return prev.isCollapsed === isCollapsed && prev.hasScrolled === hasScrolled ? prev : { isCollapsed, hasScrolled };
       });
     };
 
@@ -82,74 +83,85 @@ function useSmartHeader() {
   return state;
 }
 
-const navItemStyles = (active: boolean) =>
-  cn(
-    "relative flex h-11 items-center gap-1 rounded-control px-3 text-small font-semibold transition-colors hover:text-ink",
-    "after:absolute after:inset-x-3 after:-bottom-[14px] after:h-0.5 after:rounded-full after:transition-colors",
-    active ? "text-ink after:bg-action" : "text-ink-muted after:bg-transparent"
+function navItemStyles(active: boolean) {
+  return cn(
+    "flex h-10 items-center rounded-control px-3 text-small font-semibold whitespace-nowrap transition-colors duration-150",
+    active ? "bg-action-soft text-action" : "text-ink-muted hover:bg-sunken hover:text-ink"
   );
+}
 
-function ServicesMenu({ active }: { active: boolean }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const close = () => setIsOpen(false);
-  const menuRef = useDismissableLayer<HTMLDivElement>({ isOpen, onClose: close });
-  const closeTimer = useRef<number | undefined>(undefined);
+function categoryItemStyles(active: boolean) {
+  return cn(
+    "flex h-9 items-center gap-2 rounded-control px-3 text-small font-medium whitespace-nowrap transition-colors duration-150",
+    active ? "bg-action-soft text-action" : "text-ink-muted hover:bg-sunken hover:text-ink"
+  );
+}
 
-  const openNow = () => {
-    window.clearTimeout(closeTimer.current);
-    setIsOpen(true);
-  };
-
-  const closeSoon = () => {
-    window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(close, 140);
-  };
+function CategoryLinks() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const onServices = pathname === "/services";
+  const activeCategory = onServices ? searchParams.get("category") : null;
 
   return (
-    <div ref={menuRef} className="relative h-full" onMouseEnter={openNow} onMouseLeave={closeSoon}>
-      <button
-        type="button"
-        onClick={() => setIsOpen((open) => !open)}
-        aria-expanded={isOpen}
-        aria-controls="services-menu"
-        className={cn(navItemStyles(active), "h-full")}
-      >
-        Services
-        <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-150", isOpen && "rotate-180")} />
-      </button>
-
-      {isOpen && (
-        <div
-          id="services-menu"
-          className="absolute left-0 top-[calc(100%-6px)] z-50 w-[440px] animate-rise-in rounded-sheet border border-line bg-sheet p-2 shadow-float"
+    <>
+      <li>
+        <Link
+          href="/services"
+          aria-current={onServices && !activeCategory ? "page" : undefined}
+          className={categoryItemStyles(onServices && !activeCategory)}
         >
-          <ul className="grid grid-cols-2 gap-0.5">
-            {repairCategories.map(({ value, label, icon: Icon }) => (
-              <li key={value}>
-                <Link
-                  href={categoryHref(value)}
-                  onClick={close}
-                  className="flex h-11 items-center gap-3 rounded-control px-3 text-small font-medium text-ink transition-colors hover:bg-sunken"
-                >
-                  <Icon aria-hidden className="size-[18px] text-action" strokeWidth={1.75} />
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-1 border-t border-line pt-1">
-            <Link
-              href="/services"
-              onClick={close}
-              className="flex h-11 items-center justify-between rounded-control px-3 text-small font-semibold text-action transition-colors hover:bg-sunken"
-            >
-              Browse all services
-              <ArrowRight aria-hidden className="size-4" />
+          <LayoutGrid aria-hidden className="size-4" strokeWidth={1.75} />
+          All services
+        </Link>
+      </li>
+      {repairCategories.map(({ value, label, icon: Icon }) => {
+        const active = activeCategory === value;
+        return (
+          <li key={value}>
+            <Link href={categoryHref(value)} aria-current={active ? "page" : undefined} className={categoryItemStyles(active)}>
+              <Icon aria-hidden className={cn("size-4", active ? "text-action" : "text-ink-muted")} strokeWidth={1.75} />
+              {label}
             </Link>
-          </div>
-        </div>
-      )}
-    </div>
+          </li>
+        );
+      })}
+    </>
+  );
+}
+
+function CategoryLinksFallback() {
+  return (
+    <>
+      <li>
+        <Link href="/services" className={categoryItemStyles(false)}>
+          <LayoutGrid aria-hidden className="size-4" strokeWidth={1.75} />
+          All services
+        </Link>
+      </li>
+      {repairCategories.map(({ value, label, icon: Icon }) => (
+        <li key={value}>
+          <Link href={categoryHref(value)} className={categoryItemStyles(false)}>
+            <Icon aria-hidden className="size-4 text-ink-muted" strokeWidth={1.75} />
+            {label}
+          </Link>
+        </li>
+      ))}
+    </>
+  );
+}
+
+function CategoryBar() {
+  return (
+    <nav aria-label="Repair categories" className="border-t border-line">
+      <Container className="flex h-12 items-center">
+        <ul className="no-scrollbar -mx-3 flex items-center gap-1 overflow-x-auto px-3">
+          <Suspense fallback={<CategoryLinksFallback />}>
+            <CategoryLinks />
+          </Suspense>
+        </ul>
+      </Container>
+    </nav>
   );
 }
 
@@ -169,7 +181,10 @@ function AccountMenu({ user, onSignOut }: { user: User; onSignOut: () => void })
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-label={`Account menu for ${user.name}`}
-        className="flex h-11 items-center gap-1.5 rounded-full pl-1 pr-2 transition-colors hover:bg-sunken"
+        className={cn(
+          "flex h-11 items-center gap-1.5 rounded-full pl-1 pr-2 transition-colors hover:bg-sunken",
+          isOpen && "bg-sunken"
+        )}
       >
         <Avatar src={user.image} name={user.name} size="sm" />
         <ChevronDown aria-hidden className={cn("size-4 text-ink-muted transition-transform duration-150", isOpen && "rotate-180")} />
@@ -235,12 +250,7 @@ function MobilePanel({
 
   if (!isOpen) return null;
 
-  const primaryLinks = [
-    { href: "/", label: "Home" },
-    { href: "/services", label: "Services" },
-    ...navLinks.slice(1),
-    user ? roleShortcuts[user.role] : technicianSignUp,
-  ];
+  const links = [...navLinks, user ? roleShortcuts[user.role] : technicianSignUp];
 
   return (
     <div className="fixed inset-0 z-60 lg:hidden">
@@ -259,45 +269,25 @@ function MobilePanel({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto">
-          <nav aria-label="Main" className="flex flex-col px-2 py-3">
-            {primaryLinks.map((link) => {
-              const active = isLinkActive(pathname, link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={onClose}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "flex h-13 items-center rounded-control px-3 font-display text-h3 font-semibold transition-colors hover:bg-sunken",
-                    active ? "text-action" : "text-ink"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="mx-4 border-t border-line pb-4 pt-4">
-            <p className="px-1 pb-2 text-small font-semibold text-ink-muted">Repair categories</p>
-            <ul className="grid grid-cols-2 gap-0.5">
-              {repairCategories.map(({ value, label, icon: Icon }) => (
-                <li key={value}>
-                  <Link
-                    href={categoryHref(value)}
-                    onClick={onClose}
-                    className="flex h-11 items-center gap-2.5 rounded-control px-1 text-small font-medium text-ink transition-colors hover:bg-sunken"
-                  >
-                    <Icon aria-hidden className="size-[18px] shrink-0 text-action" strokeWidth={1.75} />
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <nav aria-label="Main" className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
+          {links.map((link) => {
+            const active = isLinkActive(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={onClose}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex h-13 items-center rounded-control px-3 font-display text-h3 font-semibold transition-colors",
+                  active ? "bg-action-soft text-action" : "text-ink hover:bg-sunken"
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
 
         <div className="flex shrink-0 flex-col gap-3 border-t border-line p-4">
           {user ? (
@@ -350,7 +340,7 @@ export function PublicNavbar() {
   const pathname = usePathname();
   const { user, logout, isLoading } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { isHidden, hasScrolled } = useSmartHeader();
+  const { isCollapsed, hasScrolled } = useSmartHeader();
 
   const handleSignOut = () => {
     void logout();
@@ -369,20 +359,16 @@ export function PublicNavbar() {
 
       <header
         className={cn(
-          "sticky top-0 z-40 border-b bg-ground transition-[translate,border-color,box-shadow] duration-200 ease-settle",
-          hasScrolled ? "border-line shadow-float" : "border-transparent",
-          isHidden && !isMenuOpen ? "-translate-y-full focus-within:translate-y-0" : "translate-y-0"
+          "sticky top-0 z-40 border-b border-line bg-ground transition-[translate,box-shadow] duration-200 ease-settle",
+          hasScrolled && "shadow-float",
+          isCollapsed && !isMenuOpen ? "-translate-y-16 focus-within:translate-y-0" : "translate-y-0"
         )}
       >
-        <Container className="flex h-16 items-center gap-6 lg:h-[72px]">
+        <Container className="flex h-16 items-center gap-6">
           <Wordmark />
 
-          <nav aria-label="Main" className="hidden h-full items-center gap-0.5 lg:flex">
-            <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={navItemStyles(pathname === "/")}>
-              Home
-            </Link>
-            <ServicesMenu active={isLinkActive(pathname, "/services")} />
-            {navLinks.slice(1).map((link) => {
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            {navLinks.map((link) => {
               const active = isLinkActive(pathname, link.href);
               return (
                 <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined} className={navItemStyles(active)}>
@@ -394,13 +380,7 @@ export function PublicNavbar() {
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             {!isLoading && (
-              <Link
-                href={contextLink.href}
-                className={cn(
-                  "hidden h-11 items-center rounded-control px-3 text-small font-semibold transition-colors lg:flex",
-                  isLinkActive(pathname, contextLink.href) ? "text-ink" : "text-ink-muted hover:text-ink"
-                )}
-              >
+              <Link href={contextLink.href} className={cn(navItemStyles(isLinkActive(pathname, contextLink.href)), "hidden lg:flex")}>
                 {contextLink.label}
               </Link>
             )}
@@ -414,10 +394,10 @@ export function PublicNavbar() {
                 <AccountMenu user={user} onSignOut={handleSignOut} />
               ) : (
                 <>
-                  <Link href="/sign-in" className={buttonStyles({ variant: "ghost" })}>
+                  <Link href="/sign-in" className={navItemStyles(pathname === "/sign-in")}>
                     Sign in
                   </Link>
-                  <Link href="/sign-up" className={buttonStyles()}>
+                  <Link href="/sign-up" className={buttonStyles({ size: "sm", className: "h-10 px-4" })}>
                     Sign up
                   </Link>
                 </>
@@ -435,6 +415,8 @@ export function PublicNavbar() {
             </button>
           </div>
         </Container>
+
+        <CategoryBar />
       </header>
 
       <MobilePanel

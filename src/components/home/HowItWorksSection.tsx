@@ -23,7 +23,7 @@ const steps = [
 
 export function HowItWorksSection() {
   return (
-    <Section id="how-it-works" aria-labelledby="how-it-works-title" className="scroll-mt-20 border-y border-line">
+    <Section id="how-it-works" aria-labelledby="how-it-works-title" className="scroll-mt-16 border-y border-line">
       <SectionHeader
         id="how-it-works-title"
         title="How FixMate works"

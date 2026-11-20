@@ -199,6 +199,13 @@
   mask-composite: intersect;
 }
 
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @utility px-gutter {
   padding-inline: 1rem;
   @media (width >= 40rem) {
