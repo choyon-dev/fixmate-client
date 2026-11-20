@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 import { Sun, Moon } from "lucide-react";
 
 type Theme = "light" | "dark";
@@ -13,28 +13,54 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+const THEME_STORAGE_KEY = "fixmate_theme";
+const THEME_CHANGE_EVENT = "fixmate-theme-change";
+const DARK_SCHEME_QUERY = "(prefers-color-scheme: dark)";
+
+let sessionTheme: Theme | null = null;
+
+function readStoredTheme(): Theme | null {
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    return savedTheme === "light" || savedTheme === "dark" ? savedTheme : sessionTheme;
+  } catch {
+    return sessionTheme;
+  }
+}
+
+function getClientTheme(): Theme {
+  return readStoredTheme() ?? (window.matchMedia(DARK_SCHEME_QUERY).matches ? "dark" : "light");
+}
+
+function getServerTheme(): Theme {
+  return "light";
+}
+
+function subscribeToTheme(onChange: () => void) {
+  const schemeQuery = window.matchMedia(DARK_SCHEME_QUERY);
+  window.addEventListener("storage", onChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
+  schemeQuery.addEventListener("change", onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
+    schemeQuery.removeEventListener("change", onChange);
+  };
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore(subscribeToTheme, getClientTheme, getServerTheme);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("fixmate_theme") as Theme | null;
-    if (savedTheme === "light" || savedTheme === "dark") {
-      setThemeState(savedTheme);
-      document.documentElement.classList.toggle("dark", savedTheme === "dark");
-    } else {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initialTheme = prefersDark ? "dark" : "light";
-      setThemeState(initialTheme);
-      document.documentElement.classList.toggle("dark", prefersDark);
-    }
-    setMounted(true);
-  }, []);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
   const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    localStorage.setItem("fixmate_theme", newTheme);
-    document.documentElement.classList.toggle("dark", newTheme === "dark");
+    sessionTheme = newTheme;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, newTheme);
+    } catch {}
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };
 
   const toggleTheme = () => {
@@ -59,19 +85,16 @@ export function useTheme() {
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
 
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label="Toggle visual theme"
-      className={`inline-flex items-center justify-center w-9 h-9 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--secondary-surface)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--primary)] ${className}`}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      className={`inline-flex size-11 items-center justify-center rounded-control text-ink-muted transition-colors duration-150 hover:bg-sunken hover:text-ink ${className}`}
     >
-      {theme === "dark" ? (
-        <Sun className="w-4 h-4 text-[#E7B75E]" />
-      ) : (
-        <Moon className="w-4 h-4 text-[var(--text-secondary)]" />
-      )}
+      {isDark ? <Sun aria-hidden className="size-[18px]" /> : <Moon aria-hidden className="size-[18px]" />}
     </button>
   );
 }

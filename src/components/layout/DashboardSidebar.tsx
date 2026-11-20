@@ -75,17 +75,17 @@ export function DashboardSidebar({
   const navItems = getNavItems();
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[var(--surface)] border-r border-[var(--border)] transition-all duration-200">
-      <div className="h-[68px] flex items-center justify-between px-4 border-b border-[var(--border)]">
+    <div className="flex flex-col h-full bg-sheet border-r border-line transition-all duration-200">
+      <div className="h-[68px] flex items-center justify-between px-4 border-b border-line">
         <Link
           href="/"
-          className="flex items-center gap-3 overflow-hidden select-none focus-visible:outline-2 focus-visible:outline-[var(--primary)] rounded-[8px]"
+          className="flex items-center gap-3 overflow-hidden select-none focus-visible:outline-2 focus-visible:outline-action rounded-control"
         >
-          <div className="w-9 h-9 rounded-[8px] bg-[var(--primary)] text-white flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-control bg-action text-on-action flex items-center justify-center shrink-0">
             <Wrench className="w-5 h-5" />
           </div>
           {!isCollapsed && (
-            <span className="font-bold text-lg tracking-tight text-[var(--text-primary)] truncate">
+            <span className="font-bold text-lg tracking-tight text-ink truncate">
               FixMate
             </span>
           )}
@@ -95,7 +95,7 @@ export function DashboardSidebar({
           type="button"
           onClick={() => setIsCollapsed(!isCollapsed)}
           aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="hidden lg:flex items-center justify-center w-7 h-7 rounded-[6px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--secondary-surface)] transition-colors"
+          className="hidden lg:flex items-center justify-center w-7 h-7 rounded-control text-ink-muted hover:text-ink hover:bg-sunken transition-colors"
         >
           {isCollapsed ? (
             <ChevronRight className="w-4 h-4" />
@@ -117,10 +117,10 @@ export function DashboardSidebar({
               onClick={() => setIsMobileOpen(false)}
               title={isCollapsed ? item.label : undefined}
               className={cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-[8px] text-sm font-medium transition-colors select-none",
+                "flex items-center gap-3 px-3 py-2.5 rounded-control text-sm font-medium transition-colors select-none",
                 isActive
-                  ? "bg-[var(--primary-subtle)] text-[var(--primary)] font-semibold"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--secondary-surface)]",
+                  ? "bg-action-soft text-action font-semibold"
+                  : "text-ink-muted hover:text-ink hover:bg-sunken",
                 isCollapsed && "justify-center px-2"
               )}
             >
@@ -131,20 +131,20 @@ export function DashboardSidebar({
         })}
       </nav>
 
-      <div className="p-3 border-t border-[var(--border)] bg-[var(--secondary-surface)]/30">
+      <div className="p-3 border-t border-line bg-sunken/30">
         <div
           className={cn(
-            "flex items-center gap-3 p-2 rounded-[8px] bg-[var(--surface)] border border-[var(--border)]",
+            "flex items-center gap-3 p-2 rounded-control bg-sheet border border-line",
             isCollapsed && "justify-center p-1.5"
           )}
         >
           <Avatar src={user?.avatar} name={user?.name || "User"} size="sm" />
           {!isCollapsed && (
             <div className="flex flex-col min-w-0 flex-1">
-              <span className="text-xs font-semibold text-[var(--text-primary)] truncate">
+              <span className="text-xs font-semibold text-ink truncate">
                 {user?.name || "User"}
               </span>
-              <Badge variant={user?.role || "customer"} className="w-fit text-[10px] mt-0.5">
+              <Badge variant={user?.role || "customer"} className="w-fit text-caption mt-0.5">
                 {user?.role || "customer"}
               </Badge>
             </div>
@@ -154,7 +154,7 @@ export function DashboardSidebar({
               type="button"
               onClick={() => logout()}
               aria-label="Log out"
-              className="p-1.5 text-[var(--danger)] hover:bg-[var(--danger)]/10 rounded-[6px] transition-colors"
+              className="p-1.5 text-danger hover:bg-danger/10 rounded-control transition-colors"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -179,13 +179,13 @@ export function DashboardSidebar({
         <div
           role="dialog"
           aria-modal="true"
-          className="lg:hidden fixed inset-0 z-50 flex animate-in fade-in duration-200"
+          className="lg:hidden fixed inset-0 z-50 flex"
         >
           <div
             onClick={() => setIsMobileOpen(false)}
-            className="fixed inset-0 bg-[#111B18]/60 backdrop-blur-xs"
+            className="fixed inset-0 animate-fade-in bg-scrim"
           />
-          <div className="relative w-[280px] max-w-[80vw] h-full z-10 animate-in slide-in-from-left duration-200">
+          <div className="relative w-[280px] max-w-[80vw] h-full z-10">
             {sidebarContent}
           </div>
         </div>

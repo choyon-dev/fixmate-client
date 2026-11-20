@@ -5,17 +5,17 @@ import { Button } from "@/components/ui/Button";
 
 export function DualCtaBanner() {
   return (
-    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[var(--border)]">
+    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-line">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="p-8 sm:p-10 rounded-[16px] bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between">
+        <div className="p-8 sm:p-10 rounded-sheet bg-sheet border border-line flex flex-col justify-between">
           <div>
-            <div className="w-12 h-12 rounded-[8px] bg-[var(--primary-subtle)] text-[var(--primary)] flex items-center justify-center mb-6">
+            <div className="w-12 h-12 rounded-control bg-action-soft text-action flex items-center justify-center mb-6">
               <Wrench className="w-6 h-6" />
             </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-3">
+            <h3 className="text-xl sm:text-2xl font-bold text-ink mb-3">
               Need a Device or Appliance Repaired?
             </h3>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mb-6">
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed mb-6">
               Don&apos;t let broken hardware halt your routine. Connect with top-rated local pros, view
               transparent upfront pricing, and book online in 60 seconds.
             </p>
@@ -28,9 +28,9 @@ export function DualCtaBanner() {
           </Link>
         </div>
 
-        <div className="p-8 sm:p-10 rounded-[16px] bg-[#111B18] text-white border border-[#223129] flex flex-col justify-between">
+        <div className="p-8 sm:p-10 rounded-sheet bg-[#111B18] text-white border border-[#223129] flex flex-col justify-between">
           <div>
-            <div className="w-12 h-12 rounded-[8px] bg-[#176B48] text-white flex items-center justify-center mb-6">
+            <div className="w-12 h-12 rounded-control bg-[#176B48] text-white flex items-center justify-center mb-6">
               <Shield className="w-6 h-6" />
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">

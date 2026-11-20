@@ -1,6 +1,7 @@
 import React from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FormField, controlBorder, controlStyles, useFieldIds } from "@/components/ui/FormField";
 
 export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
@@ -10,45 +11,27 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
 }
 
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
-  (
-    {
-      className,
-      label,
-      helperText,
-      error,
-      options,
-      children,
-      id,
-      disabled,
-      ...props
-    },
-    ref
-  ) => {
-    const selectId = id || (label ? label.toLowerCase().replace(/\s+/g, "-") : undefined);
+  ({ className, label, helperText, error, options, children, id, required, ...props }, ref) => {
+    const { fieldId, messageId } = useFieldIds(id, label);
+    const hasMessage = Boolean(error || helperText);
 
     return (
-      <div className="w-full flex flex-col gap-1.5 text-left">
-        {label && (
-          <label
-            htmlFor={selectId}
-            className="text-xs font-semibold text-[var(--text-primary)] tracking-tight flex items-center justify-between"
-          >
-            <span>{label}</span>
-            {props.required && <span className="text-[var(--danger)] text-xs">*</span>}
-          </label>
-        )}
+      <FormField
+        fieldId={fieldId}
+        messageId={messageId}
+        label={label}
+        helperText={helperText}
+        error={error}
+        required={required}
+      >
         <div className="relative flex items-center">
           <select
             ref={ref}
-            id={selectId}
-            disabled={disabled}
-            className={cn(
-              "w-full h-11 pl-3.5 pr-10 rounded-[8px] border bg-[var(--surface)] text-sm text-[var(--text-primary)] appearance-none cursor-pointer transition-colors focus:outline-none focus:ring-1 focus:ring-[var(--primary)] disabled:opacity-50 disabled:bg-[var(--secondary-surface)] disabled:cursor-not-allowed",
-              error
-                ? "border-[var(--danger)] focus:border-[var(--danger)] focus:ring-[var(--danger)]"
-                : "border-[var(--border)] focus:border-[var(--primary)]",
-              className
-            )}
+            id={fieldId}
+            required={required}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={hasMessage ? messageId : undefined}
+            className={cn(controlStyles, controlBorder(error), "h-12 cursor-pointer appearance-none pl-3.5 pr-10", className)}
             {...props}
           >
             {options
@@ -59,14 +42,9 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
                 ))
               : children}
           </select>
-          <ChevronDown className="absolute right-3.5 w-4 h-4 pointer-events-none text-[var(--text-secondary)]" />
+          <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 size-4 text-ink-muted" />
         </div>
-        {error ? (
-          <span className="text-xs text-[var(--danger)] font-medium">{error}</span>
-        ) : helperText ? (
-          <span className="text-xs text-[var(--text-secondary)]">{helperText}</span>
-        ) : null}
-      </div>
+      </FormField>
     );
   }
 );

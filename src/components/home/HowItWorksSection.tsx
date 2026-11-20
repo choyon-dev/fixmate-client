@@ -34,12 +34,12 @@ export function HowItWorksSection() {
   ];
 
   return (
-    <section id="how-it-works" className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[var(--border)]">
+    <section id="how-it-works" className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-line">
       <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-12">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-3">
           How FixMate Works from Start to Finish
         </h2>
-        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+        <p className="text-sm text-ink-muted leading-relaxed">
           No uncertainty, no opaque invoices, and no surprise charges. Every single repair follows
           a standardized 4-stage workflow guaranteed by the platform.
         </p>
@@ -51,23 +51,23 @@ export function HowItWorksSection() {
           return (
             <div
               key={step.number}
-              className="relative p-6 rounded-[12px] bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between"
+              className="relative p-6 rounded-card bg-sheet border border-line flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-[8px] bg-[var(--primary-subtle)] text-[var(--primary)] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-control bg-action-soft text-action flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-2xl font-bold text-[var(--text-secondary)]/30 tabular-nums">
+                  <span className="text-2xl font-bold text-ink-muted/30 tabular-nums">
                     {step.number}
                   </span>
                 </div>
 
-                <h3 className="text-base font-semibold text-[var(--text-primary)] mb-2">
+                <h3 className="text-base font-semibold text-ink mb-2">
                   {step.title}
                 </h3>
 
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                <p className="text-xs text-ink-muted leading-relaxed">
                   {step.description}
                 </p>
               </div>

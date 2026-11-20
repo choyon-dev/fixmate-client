@@ -33,7 +33,7 @@ export function PublicFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           <div className="lg:col-span-2 flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[8px] bg-[#176B48] text-white flex items-center justify-center">
+              <div className="w-10 h-10 rounded-control bg-[#176B48] text-white flex items-center justify-center">
                 <Wrench className="w-5 h-5" />
               </div>
               <span className="font-bold text-xl tracking-tight text-white">FixMate</span>

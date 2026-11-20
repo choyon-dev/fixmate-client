@@ -79,18 +79,18 @@ export function PublicNavbar() {
         <div className="max-w-7xl mx-auto pointer-events-auto">
           <div
             className={cn(
-              "h-[64px] rounded-[16px] sm:rounded-full border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between transition-shadow",
-              isAtTop ? "shadow-md" : "shadow-xl border-[var(--primary)]/20"
+              "h-[64px] rounded-sheet sm:rounded-full border border-line bg-sheet/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between transition-shadow",
+              isAtTop ? "shadow-md" : "shadow-xl border-action/20"
             )}
           >
             <Link
               href="/"
-              className="flex items-center gap-3 select-none group focus-visible:outline-2 focus-visible:outline-[var(--primary)] rounded-[8px]"
+              className="flex items-center gap-3 select-none group focus-visible:outline-2 focus-visible:outline-action rounded-control"
             >
-              <div className="w-9 h-9 rounded-[8px] bg-[var(--primary)] text-white flex items-center justify-center transition-transform group-hover:scale-105">
+              <div className="w-9 h-9 rounded-control bg-action text-on-action flex items-center justify-center transition-transform group-hover:scale-105">
                 <Wrench className="w-5 h-5" />
               </div>
-              <span className="font-bold text-xl tracking-tight text-[var(--text-primary)]">
+              <span className="font-bold text-xl tracking-tight text-ink">
                 FixMate
               </span>
             </Link>
@@ -103,10 +103,10 @@ export function PublicNavbar() {
                     key={link.label}
                     href={link.href}
                     className={cn(
-                      "px-3.5 py-1.5 rounded-[8px] text-sm font-medium transition-colors",
+                      "px-3.5 py-1.5 rounded-control text-sm font-medium transition-colors",
                       isActive
-                        ? "text-[var(--primary)] bg-[var(--primary-subtle)]"
-                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--secondary-surface)]"
+                        ? "text-action bg-action-soft"
+                        : "text-ink-muted hover:text-ink hover:bg-sunken"
                     )}
                   >
                     {link.label}
@@ -119,28 +119,28 @@ export function PublicNavbar() {
               <button
                 type="button"
                 onClick={() => setTrackModalOpen(true)}
-                className="px-3 py-1.5 rounded-[8px] border border-[var(--border)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--secondary-surface)] transition-colors flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-control border border-line text-xs font-medium text-ink-muted hover:text-ink hover:bg-sunken transition-colors flex items-center gap-1.5"
               >
-                <Search className="w-3.5 h-3.5 text-[var(--primary)]" />
+                <Search className="w-3.5 h-3.5 text-action" />
                 <span>Track Repair</span>
               </button>
 
               <ThemeToggle />
 
               {isLoading ? (
-                <div className="w-24 h-9 bg-[var(--secondary-surface)] rounded-[8px] animate-pulse" />
+                <div className="w-24 h-9 bg-sunken rounded-control animate-pulse" />
               ) : user ? (
-                <div className="flex items-center gap-2.5 pl-2 border-l border-[var(--border)]">
+                <div className="flex items-center gap-2.5 pl-2 border-l border-line">
                   <Link
                     href={getDashboardHref()}
-                    className="flex items-center gap-2 p-1.5 rounded-[8px] hover:bg-[var(--secondary-surface)] transition-colors"
+                    className="flex items-center gap-2 p-1.5 rounded-control hover:bg-sunken transition-colors"
                   >
                     <Avatar src={user.avatar} name={user.name} size="sm" />
                     <div className="flex flex-col text-left">
-                      <span className="text-xs font-semibold text-[var(--text-primary)] leading-tight">
+                      <span className="text-xs font-semibold text-ink leading-tight">
                         {user.name}
                       </span>
-                      <Badge variant={user.role} className="w-fit text-[9px] py-0 px-1 mt-0.5">
+                      <Badge variant={user.role} className="w-fit text-caption py-0 px-1 mt-0.5">
                         {user.role}
                       </Badge>
                     </div>
@@ -158,7 +158,7 @@ export function PublicNavbar() {
                     size="sm"
                     onClick={() => logout()}
                     aria-label="Log out"
-                    className="p-2 text-[var(--danger)] hover:bg-[var(--danger)]/10"
+                    className="p-2 text-danger hover:bg-danger/10"
                   >
                     <LogOut className="w-4 h-4" />
                   </Button>
@@ -186,7 +186,7 @@ export function PublicNavbar() {
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle navigation menu"
-                className="p-2 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--secondary-surface)] transition-colors"
+                className="p-2 rounded-control border border-line bg-sheet text-ink hover:bg-sunken transition-colors"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -194,16 +194,16 @@ export function PublicNavbar() {
           </div>
 
           {mobileMenuOpen && (
-            <div className="md:hidden mt-2 p-4 rounded-[16px] border border-[var(--border)] bg-[var(--surface)]/98 backdrop-blur-lg shadow-2xl flex flex-col gap-3 animate-in fade-in slide-in-from-top-2 duration-150">
+            <div className="md:hidden mt-2 p-4 rounded-sheet border border-line bg-sheet/98 backdrop-blur-lg shadow-2xl flex flex-col gap-3 animate-in fade-in slide-in-from-top-2 duration-150">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setTrackModalOpen(true);
                 }}
-                className="w-full py-2.5 px-3.5 rounded-[8px] border border-[var(--border)] text-xs font-medium text-[var(--text-primary)] bg-[var(--secondary-surface)] flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-3.5 rounded-control border border-line text-xs font-medium text-ink bg-sunken flex items-center justify-center gap-2"
               >
-                <Search className="w-4 h-4 text-[var(--primary)]" />
+                <Search className="w-4 h-4 text-action" />
                 <span>Track Existing Repair Status</span>
               </button>
 
@@ -216,10 +216,10 @@ export function PublicNavbar() {
                       href={link.href}
                       onClick={() => setMobileMenuOpen(false)}
                       className={cn(
-                        "px-3.5 py-2.5 rounded-[8px] text-sm font-medium transition-colors",
+                        "px-3.5 py-2.5 rounded-control text-sm font-medium transition-colors",
                         isActive
-                          ? "text-[var(--primary)] bg-[var(--primary-subtle)]"
-                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--secondary-surface)]"
+                          ? "text-action bg-action-soft"
+                          : "text-ink-muted hover:text-ink hover:bg-sunken"
                       )}
                     >
                       {link.label}
@@ -228,16 +228,16 @@ export function PublicNavbar() {
                 })}
               </nav>
 
-              <div className="pt-3 border-t border-[var(--border)] flex flex-col gap-2">
+              <div className="pt-3 border-t border-line flex flex-col gap-2">
                 {user ? (
                   <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-3 p-2 bg-[var(--secondary-surface)] rounded-[8px]">
+                    <div className="flex items-center gap-3 p-2 bg-sunken rounded-control">
                       <Avatar src={user.avatar} name={user.name} size="sm" />
                       <div className="flex flex-col">
-                        <span className="text-sm font-semibold text-[var(--text-primary)]">
+                        <span className="text-sm font-semibold text-ink">
                           {user.name}
                         </span>
-                        <Badge variant={user.role} className="w-fit text-[10px] mt-0.5">
+                        <Badge variant={user.role} className="w-fit text-caption mt-0.5">
                           {user.role}
                         </Badge>
                       </div>

@@ -1,5 +1,5 @@
 import React from "react";
-import { Star, CheckCircle, Wrench } from "lucide-react";
+import { Star, CheckCircle } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 
 export function CaseStudiesSection() {
@@ -43,12 +43,12 @@ export function CaseStudiesSection() {
   ];
 
   return (
-    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[var(--border)]">
+    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-line">
       <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-12">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-3">
           Real Repairs. Real Turnaround Times.
         </h2>
-        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+        <p className="text-sm text-ink-muted leading-relaxed">
           See how our certified technicians solve critical device and appliance breakdowns for real
           customers every day.
         </p>
@@ -58,11 +58,11 @@ export function CaseStudiesSection() {
         {reviews.map((rev) => (
           <div
             key={rev.id}
-            className="p-6 rounded-[12px] bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between"
+            className="p-6 rounded-card bg-sheet border border-line flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--primary-subtle)] text-[var(--primary)]">
+                <span className="px-2.5 py-0.5 rounded-full text-caption font-semibold bg-action-soft text-action">
                   {rev.category}
                 </span>
                 <div className="flex items-center gap-1">
@@ -73,34 +73,34 @@ export function CaseStudiesSection() {
               </div>
 
               <div className="mb-3">
-                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                <h3 className="text-sm font-semibold text-ink">
                   {rev.device}
                 </h3>
-                <span className="text-[11px] text-[var(--text-secondary)]">
+                <span className="text-caption text-ink-muted">
                   Fault: {rev.issue}
                 </span>
               </div>
 
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed italic mb-6">
+              <p className="text-xs text-ink-muted leading-relaxed italic mb-6">
                 &ldquo;{rev.quote}&rdquo;
               </p>
             </div>
 
-            <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between">
+            <div className="pt-4 border-t border-line flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Avatar name={rev.customerName} size="sm" />
                 <div className="flex flex-col text-left">
-                  <span className="text-xs font-semibold text-[var(--text-primary)]">
+                  <span className="text-xs font-semibold text-ink">
                     {rev.customerName}
                   </span>
-                  <span className="text-[10px] text-[var(--primary)] flex items-center gap-1">
+                  <span className="text-caption text-action flex items-center gap-1">
                     <CheckCircle className="w-3 h-3" />
                     Verified Customer
                   </span>
                 </div>
               </div>
 
-              <span className="text-[10px] text-[var(--text-secondary)] font-medium">
+              <span className="text-caption text-ink-muted font-medium">
                 {rev.turnaround}
               </span>
             </div>

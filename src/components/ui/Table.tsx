@@ -7,9 +7,9 @@ export function Table({
   ...props
 }: React.HTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="w-full overflow-x-auto rounded-[12px] border border-[var(--border)]">
+    <div className="w-full overflow-x-auto rounded-card border border-line">
       <table
-        className={cn("w-full caption-bottom text-sm border-collapse", className)}
+        className={cn("w-full caption-bottom text-small border-collapse", className)}
         {...props}
       >
         {children}
@@ -25,7 +25,7 @@ export function TableHeader({
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
   return (
     <thead
-      className={cn("bg-[var(--secondary-surface)] border-b border-[var(--border)]", className)}
+      className={cn("bg-sunken border-b border-line", className)}
       {...props}
     >
       {children}
@@ -40,7 +40,7 @@ export function TableBody({
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
   return (
     <tbody
-      className={cn("divide-y divide-[var(--border)] bg-[var(--surface)]", className)}
+      className={cn("divide-y divide-line bg-sheet", className)}
       {...props}
     >
       {children}
@@ -56,7 +56,7 @@ export function TableRow({
   return (
     <tr
       className={cn(
-        "transition-colors hover:bg-[var(--secondary-surface)]/60 text-[var(--text-primary)]",
+        "transition-colors hover:bg-sunken/60 text-ink",
         className
       )}
       {...props}
@@ -74,7 +74,7 @@ export function TableHead({
   return (
     <th
       className={cn(
-        "h-11 px-4 text-left align-middle text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider",
+        "h-11 px-4 text-left align-middle text-small font-semibold text-ink-muted",
         className
       )}
       {...props}
@@ -91,7 +91,7 @@ export function TableCell({
 }: React.TdHTMLAttributes<HTMLTableCellElement>) {
   return (
     <td
-      className={cn("p-4 align-middle text-sm text-[var(--text-primary)]", className)}
+      className={cn("px-4 py-3 align-middle text-small text-ink", className)}
       {...props}
     >
       {children}

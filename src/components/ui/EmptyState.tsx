@@ -8,34 +8,19 @@ export interface EmptyStateProps extends React.HTMLAttributes<HTMLDivElement> {
   action?: React.ReactNode;
 }
 
-export function EmptyState({
-  icon,
-  title,
-  description,
-  action,
-  className,
-  ...props
-}: EmptyStateProps) {
+export function EmptyState({ icon, title, description, action, className, ...props }: EmptyStateProps) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center text-center p-8 sm:p-12 border border-dashed border-[var(--border)] rounded-[12px] bg-[var(--surface)]/50",
+        "flex flex-col items-center justify-center rounded-card border border-dashed border-line px-6 py-12 text-center",
         className
       )}
       {...props}
     >
-      {icon && (
-        <div className="w-12 h-12 rounded-[12px] bg-[var(--primary-subtle)] text-[var(--primary)] flex items-center justify-center mb-4">
-          {icon}
-        </div>
-      )}
-      <h3 className="text-base font-semibold text-[var(--text-primary)] tracking-tight mb-1">
-        {title}
-      </h3>
-      <p className="text-sm text-[var(--text-secondary)] max-w-sm mb-6 leading-relaxed">
-        {description}
-      </p>
-      {action && <div>{action}</div>}
+      {icon && <div className="mb-4 flex text-ink-muted [&_svg]:size-8">{icon}</div>}
+      <h3 className="text-h3 font-semibold text-ink">{title}</h3>
+      <p className="mt-1 max-w-[42ch] text-body text-ink-muted">{description}</p>
+      {action && <div className="mt-6">{action}</div>}
     </div>
   );
 }

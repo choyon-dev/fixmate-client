@@ -1,12 +1,37 @@
-import type { Metadata } from "next";
-import { Toaster } from "sonner";
+import type { Metadata, Viewport } from "next";
+import { Anek_Bangla, Hind_Siliguri } from "next/font/google";
+import { ThemedToaster } from "@/components/ui/ThemedToaster";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
+const anekBangla = Anek_Bangla({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-anek",
+  display: "swap",
+});
+
+const hindSiliguri = Hind_Siliguri({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-hind",
+  display: "swap",
+});
+
+const themeInitScript = `(function(){try{var t=localStorage.getItem("fixmate_theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
+
 export const metadata: Metadata = {
-  title: "FixMate | On-Demand Device & Appliance Repair Marketplace",
-  description: "FixMate connects customers with certified repair technicians for fast, reliable, transparent device and home appliance repairs.",
+  title: "FixMate | Device and appliance repair in Dhaka",
+  description:
+    "Book a verified technician for your phone, laptop, AC, fridge, TV or washing machine. See the price first and pay after the repair is done.",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F7F8F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#111B18" },
+  ],
 };
 
 export default function RootLayout({
@@ -15,12 +40,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="min-h-full flex flex-col antialiased">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${anekBangla.variable} ${hindSiliguri.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-dvh flex flex-col">
         <ThemeProvider>
           <AuthProvider>
             {children}
-            <Toaster richColors position="bottom-right" closeButton />
+            <ThemedToaster />
           </AuthProvider>
         </ThemeProvider>
       </body>

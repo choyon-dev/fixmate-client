@@ -9,8 +9,8 @@ export function Card({ className, size = "default", children, ...props }: CardPr
   return (
     <div
       className={cn(
-        "bg-[var(--surface)] border border-[var(--border)] text-[var(--text-primary)] transition-colors",
-        size === "large" ? "rounded-[16px]" : "rounded-[12px]",
+        "bg-sheet border border-line text-ink",
+        size === "large" ? "rounded-sheet" : "rounded-card",
         className
       )}
       {...props}
@@ -20,56 +20,31 @@ export function Card({ className, size = "default", children, ...props }: CardPr
   );
 }
 
-export function CardHeader({
-  className,
-  children,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+export function CardHeader({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div
-      className={cn("p-5 sm:p-6 border-b border-[var(--border)] flex flex-col gap-1.5", className)}
-      {...props}
-    >
+    <div className={cn("flex flex-col gap-1 p-5 sm:p-6", className)} {...props}>
       {children}
     </div>
   );
 }
 
-export function CardTitle({
-  className,
-  children,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
+export function CardTitle({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <h3
-      className={cn("text-lg font-semibold tracking-tight text-[var(--text-primary)]", className)}
-      {...props}
-    >
+    <h3 className={cn("text-h3 font-semibold text-ink", className)} {...props}>
       {children}
     </h3>
   );
 }
 
-export function CardDescription({
-  className,
-  children,
-  ...props
-}: React.HTMLAttributes<HTMLParagraphElement>) {
+export function CardDescription({ className, children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p
-      className={cn("text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed", className)}
-      {...props}
-    >
+    <p className={cn("text-small text-ink-muted", className)} {...props}>
       {children}
     </p>
   );
 }
 
-export function CardContent({
-  className,
-  children,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+export function CardContent({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div className={cn("p-5 sm:p-6", className)} {...props}>
       {children}
@@ -77,17 +52,10 @@ export function CardContent({
   );
 }
 
-export function CardFooter({
-  className,
-  children,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+export function CardFooter({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        "p-5 sm:p-6 border-t border-[var(--border)] bg-[var(--secondary-surface)]/40 rounded-b-[inherit] flex items-center justify-between gap-3",
-        className
-      )}
+      className={cn("flex items-center justify-between gap-3 border-t border-line p-5 sm:p-6", className)}
       {...props}
     >
       {children}

@@ -83,17 +83,17 @@ export function CategoryGrid() {
     <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div className="flex flex-col gap-2">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
             Explore Dedicated Repair Departments
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] max-w-xl">
+          <p className="text-sm text-ink-muted max-w-xl">
             Every technician in our network is specialized and certified in their specific category.
             Select your device type to view available services.
           </p>
         </div>
         <Link
           href="/services"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--primary)] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-action hover:underline"
         >
           <span>View all categories</span>
           <ArrowRight className="w-4 h-4" />
@@ -107,26 +107,26 @@ export function CategoryGrid() {
             <Link
               key={cat.id}
               href={cat.link}
-              className="group p-5 rounded-[12px] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--primary)]/50 hover:shadow-md transition-all flex flex-col justify-between"
+              className="group p-5 rounded-card bg-sheet border border-line hover:border-action/50 hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="w-11 h-11 rounded-[8px] bg-[var(--primary-subtle)] text-[var(--primary)] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                <div className="w-11 h-11 rounded-control bg-action-soft text-action flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--primary)] transition-colors mb-1.5">
+                <h3 className="text-base font-semibold text-ink group-hover:text-action transition-colors mb-1.5">
                   {cat.name}
                 </h3>
-                <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed mb-4">
+                <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed mb-4">
                   {cat.description}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">
-                <div className="flex items-center gap-1 text-[var(--text-secondary)]">
+              <div className="pt-3 border-t border-line flex items-center justify-between text-xs">
+                <div className="flex items-center gap-1 text-ink-muted">
                   <Clock className="w-3.5 h-3.5" />
                   <span>{cat.estimatedTime}</span>
                 </div>
-                <span className="font-semibold text-[var(--text-primary)] tabular-nums">
+                <span className="font-semibold text-ink tabular-nums">
                   From ${cat.startingPrice}
                 </span>
               </div>

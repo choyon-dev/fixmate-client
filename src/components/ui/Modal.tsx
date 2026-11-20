@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useId } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useDismissableLayer } from "@/lib/useDismissableLayer";
 
 export interface ModalProps {
   isOpen: boolean;
@@ -14,81 +15,58 @@ export interface ModalProps {
   maxWidth?: "sm" | "md" | "lg" | "xl";
 }
 
-export function Modal({
-  isOpen,
-  onClose,
-  title,
-  description,
-  children,
-  footer,
-  maxWidth = "md",
-}: ModalProps) {
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        onClose();
-      }
-    };
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen, onClose]);
+const maxWidthStyles = {
+  sm: "max-w-md",
+  md: "max-w-lg",
+  lg: "max-w-2xl",
+  xl: "max-w-4xl",
+};
+
+export function Modal({ isOpen, onClose, title, description, children, footer, maxWidth = "md" }: ModalProps) {
+  const titleId = useId();
+  const descriptionId = useId();
+  const panelRef = useDismissableLayer<HTMLDivElement>({ isOpen, onClose, trapFocus: true, lockScroll: true });
 
   if (!isOpen) return null;
 
-  const maxWidthStyles = {
-    sm: "max-w-md",
-    md: "max-w-lg",
-    lg: "max-w-2xl",
-    xl: "max-w-4xl",
-  };
-
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200"
-    >
+    <div className="fixed inset-0 z-70 flex items-end justify-center p-0 sm:items-center sm:p-6">
+      <div aria-hidden onClick={onClose} className="fixed inset-0 animate-fade-in bg-scrim" />
       <div
-        onClick={onClose}
-        className="fixed inset-0 bg-[#111B18]/70 backdrop-blur-xs transition-opacity"
-      />
-      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={description ? descriptionId : undefined}
+        tabIndex={-1}
         className={cn(
-          "relative w-full bg-[var(--surface)] border border-[var(--border)] rounded-[16px] shadow-xl overflow-hidden z-10 flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150",
+          "relative z-10 flex max-h-[90dvh] w-full animate-rise-in flex-col overflow-hidden rounded-t-sheet border border-line bg-sheet shadow-float sm:rounded-sheet",
           maxWidthStyles[maxWidth]
         )}
       >
-        <div className="flex items-start justify-between p-5 sm:p-6 border-b border-[var(--border)]">
-          <div className="flex flex-col gap-1 pr-4">
-            <h2
-              id="modal-title"
-              className="text-lg font-semibold tracking-tight text-[var(--text-primary)]"
-            >
+        <div className="flex items-start justify-between gap-4 p-5 sm:p-6">
+          <div className="flex flex-col gap-1">
+            <h2 id={titleId} className="font-display text-h3 font-semibold text-ink">
               {title}
             </h2>
             {description && (
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)]">{description}</p>
+              <p id={descriptionId} className="text-small text-ink-muted">
+                {description}
+              </p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
-            className="p-1.5 rounded-[8px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--secondary-surface)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
+            aria-label="Close"
+            className="-mr-2 -mt-1 flex size-11 shrink-0 items-center justify-center rounded-control text-ink-muted transition-colors hover:bg-sunken hover:text-ink"
           >
-            <X className="w-5 h-5" />
+            <X aria-hidden className="size-5" />
           </button>
         </div>
-        <div className="p-5 sm:p-6 overflow-y-auto flex-1">{children}</div>
+        <div className="flex-1 overflow-y-auto px-5 pb-5 sm:px-6 sm:pb-6">{children}</div>
         {footer && (
-          <div className="p-4 sm:p-5 border-t border-[var(--border)] bg-[var(--secondary-surface)]/50 flex items-center justify-end gap-3 rounded-b-[16px]">
+          <div className="flex flex-col-reverse gap-3 border-t border-line p-4 sm:flex-row sm:justify-end sm:p-5">
             {footer}
           </div>
         )}

@@ -18,8 +18,8 @@ export function Avatar({
   ...props
 }: AvatarProps) {
   const sizeStyles = {
-    sm: "w-8 h-8 text-xs",
-    md: "w-10 h-10 text-sm",
+    sm: "w-8 h-8 text-caption",
+    md: "w-10 h-10 text-small",
     lg: "w-12 h-12 text-base",
     xl: "w-16 h-16 text-lg",
   };
@@ -43,7 +43,7 @@ export function Avatar({
     <div className={cn("relative inline-block shrink-0", className)} {...props}>
       <div
         className={cn(
-          "rounded-full overflow-hidden flex items-center justify-center font-semibold bg-[var(--primary-subtle)] text-[var(--primary)] border border-[var(--border)]",
+          "rounded-full overflow-hidden flex items-center justify-center font-semibold bg-action-soft text-action border border-line",
           sizeStyles[size]
         )}
       >
@@ -62,11 +62,11 @@ export function Avatar({
       {status && (
         <span
           className={cn(
-            "absolute bottom-0 right-0 rounded-full border-2 border-[var(--surface)]",
+            "absolute bottom-0 right-0 rounded-full border-2 border-sheet",
             statusDotSizes[size],
-            status === "online" && "bg-[var(--success)]",
-            status === "offline" && "bg-[var(--text-secondary)]",
-            status === "busy" && "bg-[var(--danger)]"
+            status === "online" && "bg-status-done",
+            status === "offline" && "bg-ink-muted",
+            status === "busy" && "bg-danger"
           )}
         />
       )}
