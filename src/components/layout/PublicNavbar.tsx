@@ -1,317 +1,311 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { Wrench, Menu, X, LayoutDashboard, LogOut, ArrowRight, Search } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ChevronDown, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { ThemeToggle } from "@/context/ThemeContext";
-import { Button } from "@/components/ui/Button";
+import { buttonStyles } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Avatar } from "@/components/ui/Avatar";
-import { Modal } from "@/components/ui/Modal";
-import { Input } from "@/components/ui/Input";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { Container } from "@/components/ui/Container";
+import { Wordmark } from "@/components/layout/Wordmark";
+import { useDismissableLayer } from "@/lib/useDismissableLayer";
+import type { User } from "@/lib/api";
 import { cn } from "@/lib/utils";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/about", label: "About" },
+];
+
+const roleLabels: Record<User["role"], string> = {
+  customer: "Customer",
+  technician: "Technician",
+  admin: "Admin",
+};
+
+function dashboardHref(role: User["role"]) {
+  return `/dashboard/${role}`;
+}
+
+function isLinkActive(pathname: string, href: string) {
+  if (href.includes("#")) return false;
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+}
+
+function useHasScrolled() {
+  return useSyncExternalStore(
+    subscribeToScroll,
+    () => window.scrollY > 8,
+    () => false
+  );
+}
+
+function AccountMenu({ user, onSignOut }: { user: User; onSignOut: () => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
+  const menuRef = useDismissableLayer<HTMLDivElement>({ isOpen, onClose: close });
+
+  const itemStyles =
+    "flex h-11 w-full items-center gap-3 rounded-control px-3 text-small font-medium text-ink transition-colors hover:bg-sunken";
+
+  return (
+    <div ref={menuRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        aria-label={`Account menu for ${user.name}`}
+        className="flex h-11 items-center gap-1.5 rounded-full pl-1 pr-2 transition-colors hover:bg-sunken"
+      >
+        <Avatar src={user.image} name={user.name} size="sm" />
+        <ChevronDown aria-hidden className={cn("size-4 text-ink-muted transition-transform duration-150", isOpen && "rotate-180")} />
+      </button>
+
+      {isOpen && (
+        <div
+          role="menu"
+          className="absolute right-0 top-[calc(100%+8px)] z-50 w-72 animate-rise-in rounded-sheet border border-line bg-sheet p-2 shadow-float"
+        >
+          <div className="flex items-center gap-3 px-3 pb-3 pt-2">
+            <Avatar src={user.image} name={user.name} size="md" />
+            <div className="flex min-w-0 flex-col gap-1">
+              <p className="truncate text-small font-semibold text-ink">{user.name}</p>
+              <p className="truncate text-caption text-ink-muted">{user.email}</p>
+              <Badge variant={user.role} className="w-fit">
+                {roleLabels[user.role]}
+              </Badge>
+            </div>
+          </div>
+          <div className="my-1 h-px bg-line" />
+          <Link role="menuitem" href={dashboardHref(user.role)} onClick={close} className={itemStyles}>
+            <LayoutDashboard aria-hidden className="size-[18px] text-ink-muted" />
+            Dashboard
+          </Link>
+          <Link role="menuitem" href="/dashboard/profile" onClick={close} className={itemStyles}>
+            <UserRound aria-hidden className="size-[18px] text-ink-muted" />
+            Update profile
+          </Link>
+          <div className="my-1 h-px bg-line" />
+          <button
+            role="menuitem"
+            type="button"
+            onClick={() => {
+              close();
+              onSignOut();
+            }}
+            className={itemStyles}
+          >
+            <LogOut aria-hidden className="size-[18px] text-ink-muted" />
+            Sign out
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MobilePanel({
+  isOpen,
+  onClose,
+  pathname,
+  user,
+  onSignOut,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  pathname: string;
+  user: User | null;
+  onSignOut: () => void;
+}) {
+  const panelRef = useDismissableLayer<HTMLDivElement>({ isOpen, onClose, trapFocus: true, lockScroll: true });
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-60 lg:hidden">
+      <div aria-hidden onClick={onClose} className="absolute inset-0 animate-fade-in bg-scrim" />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        className="absolute inset-y-0 right-0 flex w-full max-w-sm animate-slide-in-right flex-col bg-ground shadow-float"
+      >
+        <div className="flex h-16 items-center justify-between border-b border-line px-4">
+          <Wordmark onClick={onClose} />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className={buttonStyles({ variant: "icon" })}
+          >
+            <X aria-hidden className="size-5" />
+          </button>
+        </div>
+
+        <nav aria-label="Main" className="flex flex-col px-2 py-4">
+          {navLinks.map((link) => {
+            const active = isLinkActive(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={onClose}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex h-14 items-center rounded-control px-3 font-display text-h3 font-semibold transition-colors hover:bg-sunken",
+                  active ? "text-action" : "text-ink"
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="mt-auto flex flex-col gap-3 border-t border-line p-4">
+          {user ? (
+            <>
+              <div className="flex items-center gap-3 pb-1">
+                <Avatar src={user.image} name={user.name} size="md" />
+                <div className="flex min-w-0 flex-col gap-1">
+                  <p className="truncate text-small font-semibold text-ink">{user.name}</p>
+                  <Badge variant={user.role} className="w-fit">
+                    {roleLabels[user.role]}
+                  </Badge>
+                </div>
+              </div>
+              <Link href={dashboardHref(user.role)} onClick={onClose} className={buttonStyles({ size: "lg" })}>
+                Dashboard
+              </Link>
+              <div className="grid grid-cols-2 gap-3">
+                <Link
+                  href="/dashboard/profile"
+                  onClick={onClose}
+                  className={buttonStyles({ variant: "secondary", size: "lg" })}
+                >
+                  Profile
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onSignOut();
+                  }}
+                  className={buttonStyles({ variant: "secondary", size: "lg" })}
+                >
+                  Sign out
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <Link href="/sign-up" onClick={onClose} className={buttonStyles({ size: "lg" })}>
+                Sign up
+              </Link>
+              <Link href="/sign-in" onClick={onClose} className={buttonStyles({ variant: "secondary", size: "lg" })}>
+                Sign in
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function PublicNavbar() {
   const pathname = usePathname();
-  const router = useRouter();
   const { user, logout, isLoading } = useAuth();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [trackModalOpen, setTrackModalOpen] = useState(false);
-  const [trackingId, setTrackingId] = useState("");
-  const [isVisible, setIsVisible] = useState(true);
-  const [isAtTop, setIsAtTop] = useState(true);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const hasScrolled = useHasScrolled();
 
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setIsAtTop(currentScrollY < 20);
-
-      if (currentScrollY > 80 && currentScrollY > lastScrollY) {
-        setIsVisible(false);
-      } else {
-        setIsVisible(true);
-      }
-      lastScrollY = currentScrollY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navLinks = [
-    { href: "/services", label: "Browse Services" },
-    { href: "/#service-modes", label: "Service Modes" },
-    { href: "/#how-it-works", label: "How It Works" },
-    { href: "/sign-up?role=technician", label: "For Technicians" },
-    { href: "/about", label: "About" },
-  ];
-
-  const getDashboardHref = () => {
-    if (!user) return "/dashboard/customer";
-    if (user.role === "admin") return "/dashboard/admin";
-    if (user.role === "technician") return "/dashboard/technician";
-    return "/dashboard/customer";
-  };
-
-  const handleTrackSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!trackingId.trim()) return;
-    setTrackModalOpen(false);
-    if (user) {
-      router.push(`/dashboard/customer/bookings?id=${encodeURIComponent(trackingId.trim())}`);
-    } else {
-      router.push(`/sign-in?redirect=${encodeURIComponent(`/dashboard/customer/bookings?id=${trackingId.trim()}`)}`);
-    }
+  const handleSignOut = () => {
+    void logout();
   };
 
   return (
-    <>
-      <header
-        className={cn(
-          "fixed top-3 sm:top-4 inset-x-0 z-50 transition-all duration-300 ease-in-out pointer-events-none px-4 sm:px-6 lg:px-8",
-          isVisible ? "translate-y-0 opacity-100" : "-translate-y-[150%] opacity-0"
-        )}
-      >
-        <div className="max-w-7xl mx-auto pointer-events-auto">
-          <div
-            className={cn(
-              "h-[64px] rounded-sheet sm:rounded-full border border-line bg-sheet/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between transition-shadow",
-              isAtTop ? "shadow-md" : "shadow-xl border-action/20"
-            )}
-          >
-            <Link
-              href="/"
-              className="flex items-center gap-3 select-none group focus-visible:outline-2 focus-visible:outline-action rounded-control"
-            >
-              <div className="w-9 h-9 rounded-control bg-action text-on-action flex items-center justify-center transition-transform group-hover:scale-105">
-                <Wrench className="w-5 h-5" />
-              </div>
-              <span className="font-bold text-xl tracking-tight text-ink">
-                FixMate
-              </span>
-            </Link>
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b bg-ground transition-[border-color,box-shadow] duration-150 ease-settle",
+        hasScrolled ? "border-line shadow-float" : "border-transparent"
+      )}
+    >
+      <Container className="flex h-16 items-center gap-8 lg:h-[72px]">
+        <Wordmark />
 
-            <nav className="hidden lg:flex items-center gap-1">
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href;
-                return (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className={cn(
-                      "px-3.5 py-1.5 rounded-control text-sm font-medium transition-colors",
-                      isActive
-                        ? "text-action bg-action-soft"
-                        : "text-ink-muted hover:text-ink hover:bg-sunken"
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="hidden md:flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setTrackModalOpen(true)}
-                className="px-3 py-1.5 rounded-control border border-line text-xs font-medium text-ink-muted hover:text-ink hover:bg-sunken transition-colors flex items-center gap-1.5"
-              >
-                <Search className="w-3.5 h-3.5 text-action" />
-                <span>Track Repair</span>
-              </button>
-
-              <ThemeToggle />
-
-              {isLoading ? (
-                <div className="w-24 h-9 bg-sunken rounded-control animate-pulse" />
-              ) : user ? (
-                <div className="flex items-center gap-2.5 pl-2 border-l border-line">
-                  <Link
-                    href={getDashboardHref()}
-                    className="flex items-center gap-2 p-1.5 rounded-control hover:bg-sunken transition-colors"
-                  >
-                    <Avatar src={user.avatar} name={user.name} size="sm" />
-                    <div className="flex flex-col text-left">
-                      <span className="text-xs font-semibold text-ink leading-tight">
-                        {user.name}
-                      </span>
-                      <Badge variant={user.role} className="w-fit text-caption py-0 px-1 mt-0.5">
-                        {user.role}
-                      </Badge>
-                    </div>
-                  </Link>
-
-                  <Link href={getDashboardHref()}>
-                    <Button variant="outline" size="sm" className="gap-1.5 text-xs">
-                      <LayoutDashboard className="w-3.5 h-3.5" />
-                      Dashboard
-                    </Button>
-                  </Link>
-
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => logout()}
-                    aria-label="Log out"
-                    className="p-2 text-danger hover:bg-danger/10"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </Button>
-                </div>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <Link href="/sign-in">
-                    <Button variant="ghost" size="sm">
-                      Sign In
-                    </Button>
-                  </Link>
-                  <Link href="/services">
-                    <Button variant="primary" size="sm" className="gap-1.5">
-                      Book a Repair
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Button>
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            <div className="flex items-center gap-2 md:hidden">
-              <ThemeToggle />
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Toggle navigation menu"
-                className="p-2 rounded-control border border-line bg-sheet text-ink hover:bg-sunken transition-colors"
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
-            </div>
-          </div>
-
-          {mobileMenuOpen && (
-            <div className="md:hidden mt-2 p-4 rounded-sheet border border-line bg-sheet/98 backdrop-blur-lg shadow-2xl flex flex-col gap-3 animate-in fade-in slide-in-from-top-2 duration-150">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setTrackModalOpen(true);
-                }}
-                className="w-full py-2.5 px-3.5 rounded-control border border-line text-xs font-medium text-ink bg-sunken flex items-center justify-center gap-2"
-              >
-                <Search className="w-4 h-4 text-action" />
-                <span>Track Existing Repair Status</span>
-              </button>
-
-              <nav className="flex flex-col gap-1">
-                {navLinks.map((link) => {
-                  const isActive = pathname === link.href;
-                  return (
-                    <Link
-                      key={link.label}
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={cn(
-                        "px-3.5 py-2.5 rounded-control text-sm font-medium transition-colors",
-                        isActive
-                          ? "text-action bg-action-soft"
-                          : "text-ink-muted hover:text-ink hover:bg-sunken"
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <div className="pt-3 border-t border-line flex flex-col gap-2">
-                {user ? (
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-3 p-2 bg-sunken rounded-control">
-                      <Avatar src={user.avatar} name={user.name} size="sm" />
-                      <div className="flex flex-col">
-                        <span className="text-sm font-semibold text-ink">
-                          {user.name}
-                        </span>
-                        <Badge variant={user.role} className="w-fit text-caption mt-0.5">
-                          {user.role}
-                        </Badge>
-                      </div>
-                    </div>
-                    <Link href={getDashboardHref()} onClick={() => setMobileMenuOpen(false)}>
-                      <Button variant="outline" size="sm" className="w-full gap-2 justify-center">
-                        <LayoutDashboard className="w-4 h-4" />
-                        Open Dashboard
-                      </Button>
-                    </Link>
-                    <Button
-                      variant="danger"
-                      size="sm"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        logout();
-                      }}
-                      className="w-full justify-center"
-                    >
-                      Log Out
-                    </Button>
-                  </div>
-                ) : (
-                  <div className="flex flex-col gap-2">
-                    <Link href="/sign-in" onClick={() => setMobileMenuOpen(false)}>
-                      <Button variant="outline" size="sm" className="w-full justify-center">
-                        Sign In
-                      </Button>
-                    </Link>
-                    <Link href="/services" onClick={() => setMobileMenuOpen(false)}>
-                      <Button variant="primary" size="sm" className="w-full justify-center gap-2">
-                        Book a Repair
-                        <ArrowRight className="w-4 h-4" />
-                      </Button>
-                    </Link>
-                  </div>
+        <nav aria-label="Main" className="hidden h-full items-center gap-1 lg:flex">
+          {navLinks.map((link) => {
+            const active = isLinkActive(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative flex h-11 items-center rounded-control px-3 text-small font-semibold transition-colors hover:text-ink",
+                  "after:absolute after:inset-x-3 after:-bottom-[14px] after:h-0.5 after:rounded-full after:transition-colors",
+                  active ? "text-ink after:bg-action" : "text-ink-muted after:bg-transparent"
                 )}
-              </div>
-            </div>
-          )}
-        </div>
-      </header>
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
 
-      <Modal
-        isOpen={trackModalOpen}
-        onClose={() => setTrackModalOpen(false)}
-        title="Track Repair Status"
-        description="Enter your Booking ID or customer email to view real-time repair progress and technician notes."
-        maxWidth="sm"
-      >
-        <form onSubmit={handleTrackSubmit} className="flex flex-col gap-4">
-          <Input
-            label="Booking ID or Device Serial"
-            placeholder="e.g., 673... or FM-8942"
-            value={trackingId}
-            onChange={(e) => setTrackingId(e.target.value)}
-            required
-            autoFocus
-          />
-          <div className="flex justify-end gap-2 pt-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setTrackModalOpen(false)}
-            >
-              Cancel
-            </Button>
-            <Button type="submit" variant="primary" size="sm">
-              Check Status
-            </Button>
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <ThemeToggle />
+
+          <div className="hidden items-center gap-2 lg:flex">
+            {isLoading ? (
+              <Skeleton className="h-9 w-40" />
+            ) : user ? (
+              <AccountMenu user={user} onSignOut={handleSignOut} />
+            ) : (
+              <>
+                <Link href="/sign-in" className={buttonStyles({ variant: "ghost" })}>
+                  Sign in
+                </Link>
+                <Link href="/sign-up" className={buttonStyles()}>
+                  Sign up
+                </Link>
+              </>
+            )}
           </div>
-        </form>
-      </Modal>
-    </>
+
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={isMenuOpen}
+            className={cn(buttonStyles({ variant: "icon" }), "lg:hidden")}
+          >
+            <Menu aria-hidden className="size-5" />
+          </button>
+        </div>
+      </Container>
+
+      <MobilePanel
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        pathname={pathname}
+        user={user}
+        onSignOut={handleSignOut}
+      />
+    </header>
   );
 }

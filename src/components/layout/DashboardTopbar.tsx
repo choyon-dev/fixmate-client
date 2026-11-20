@@ -79,7 +79,7 @@ export function DashboardTopbar({ onMobileMenuToggle }: DashboardTopbarProps) {
             href="/dashboard/profile"
             className="flex items-center gap-2.5 p-1 rounded-control hover:bg-sunken transition-colors"
           >
-            <Avatar src={user?.avatar} name={user?.name || "User"} size="sm" />
+            <Avatar src={user?.image} name={user?.name || "User"} size="sm" />
             <div className="hidden md:flex flex-col text-left">
               <span className="text-xs font-semibold text-ink leading-tight">
                 {user?.name}

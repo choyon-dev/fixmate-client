@@ -138,7 +138,7 @@ export function DashboardSidebar({
             isCollapsed && "justify-center p-1.5"
           )}
         >
-          <Avatar src={user?.avatar} name={user?.name || "User"} size="sm" />
+          <Avatar src={user?.image} name={user?.name || "User"} size="sm" />
           {!isCollapsed && (
             <div className="flex flex-col min-w-0 flex-1">
               <span className="text-xs font-semibold text-ink truncate">

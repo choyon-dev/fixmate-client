@@ -4,7 +4,8 @@ export interface User {
   email: string;
   role: "customer" | "technician" | "admin";
   phone?: string;
-  avatar?: string;
+  image?: string;
+  area?: string;
   address?: string;
   skills?: string[];
   bio?: string;
@@ -44,6 +45,7 @@ export interface Service {
   status?: "pending" | "approved" | "rejected";
   isAvailable: boolean;
   rating?: number;
+  averageRating?: number;
   reviewCount?: number;
   reviews?: Review[];
   createdAt: string;
