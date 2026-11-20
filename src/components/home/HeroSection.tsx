@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { Pause, Play, Search } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { JobTicket } from "@/components/repair/JobTicket";
 import { api } from "@/lib/api";
 import { repairCategories } from "@/lib/catalog";
 import { usePrefersReducedMotion } from "@/lib/useMediaQuery";
@@ -16,15 +15,6 @@ interface PublicStats {
   technicians: number;
   completedJobs: number;
 }
-
-const sampleTicket = {
-  ticketNumber: "FM-2481",
-  device: "Samsung inverter fridge",
-  fault: "Stopped cooling, compressor clicks",
-  area: "Mirpur, Dhaka",
-  technicianName: "Karim Hossain",
-  amount: 60,
-};
 
 function plural(count: number, word: string) {
   return `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -47,7 +37,7 @@ function HeroVideo() {
   }, [isPaused]);
 
   return (
-    <div className="relative aspect-video overflow-hidden rounded-sheet bg-sunken lg:aspect-[5/4]">
+    <div className="relative aspect-video overflow-hidden rounded-sheet bg-sunken lg:aspect-5/4">
       <video
         ref={videoRef}
         className="size-full object-cover"
@@ -101,7 +91,7 @@ export function HeroSection() {
   };
 
   return (
-    <section aria-labelledby="hero-title" className="pb-16 pt-10 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-20">
+    <section aria-labelledby="hero-title" className="pb-16 pt-10 sm:pt-14 lg:pb-24 lg:pt-20">
       <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="flex flex-col gap-6 lg:col-span-6">
           <h1 id="hero-title" className="max-w-[16ch] font-display text-display font-semibold text-ink">
@@ -167,15 +157,8 @@ export function HeroSection() {
           </p>
         </div>
 
-        <div className="relative lg:col-span-6">
+        <div className="lg:col-span-6">
           <HeroVideo />
-          <JobTicket
-            ticket={sampleTicket}
-            startIndex={1}
-            advanceTo={2}
-            caption="Sample ticket"
-            className="relative z-10 mx-4 -mt-16 sm:absolute sm:-bottom-10 sm:right-6 sm:mx-0 sm:mt-0 sm:w-[320px] lg:-bottom-10 lg:-left-6 lg:right-auto"
-          />
         </div>
       </Container>
     </section>
