@@ -1,139 +1,109 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  Smartphone,
-  Laptop,
-  Wind,
-  Snowflake,
-  Tv,
-  RefreshCw,
-  Zap,
-  ArrowRight,
-  Clock,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import { Section, SectionHeader } from "@/components/ui/Container";
+import { api, type Service } from "@/lib/api";
+import { categoryHref, repairCategories } from "@/lib/catalog";
+import { formatPrice } from "@/lib/utils";
+
+const reasons = [
+  {
+    title: "Technicians are reviewed first",
+    description: "Our team checks every service before it goes live, so you only see approved listings.",
+  },
+  {
+    title: "The price comes before the visit",
+    description: "Each service shows a starting price. The technician confirms the final amount when the job is done.",
+  },
+  {
+    title: "You pay after the repair",
+    description: "Payment opens only once the job is marked complete, and you pay by card through Stripe.",
+  },
+];
+
+function lowestPrices(services: Service[]) {
+  const prices: Record<string, number> = {};
+  for (const service of services) {
+    const current = prices[service.category];
+    if (current === undefined || service.basePrice < current) {
+      prices[service.category] = service.basePrice;
+    }
+  }
+  return prices;
+}
 
 export function CategoryGrid() {
-  const categories = [
-    {
-      id: "Smartphone",
-      name: "Smartphone & Tablet",
-      description: "OLED displays, battery replacement, charging port rework, and water recovery.",
-      startingPrice: 45,
-      estimatedTime: "1-2 hours",
-      icon: Smartphone,
-      link: "/services?category=Smartphone",
-    },
-    {
-      id: "Laptop & PC",
-      name: "Laptop & Computer",
-      description: "Chip-level motherboard repair, liquid damage restoration, thermal cleaning, and SSD upgrades.",
-      startingPrice: 65,
-      estimatedTime: "2-4 hours",
-      icon: Laptop,
-      link: "/services?category=Laptop+%26+PC",
-    },
-    {
-      id: "AC",
-      name: "Air Conditioning",
-      description: "Master cleaning, gas recharge, cooling efficiency check, and compressor capacitor diagnostics.",
-      startingPrice: 50,
-      estimatedTime: "1-2 hours",
-      icon: Wind,
-      link: "/services?category=AC",
-    },
-    {
-      id: "Refrigerator",
-      name: "Refrigerator & Freezer",
-      description: "Inverter compressor troubleshooting, cooling coils, thermostat calibration, and gas leak sealing.",
-      startingPrice: 60,
-      estimatedTime: "Same-day",
-      icon: Snowflake,
-      link: "/services?category=Refrigerator",
-    },
-    {
-      id: "TV",
-      name: "Television & Audio",
-      description: "4K and OLED panel diagnostics, backlight bar replacement, logic boards, and sound repair.",
-      startingPrice: 55,
-      estimatedTime: "2-3 hours",
-      icon: Tv,
-      link: "/services?category=TV",
-    },
-    {
-      id: "Washing Machine",
-      name: "Washing Machine",
-      description: "Drainage pump replacement, motor carbon brushes, drum bearing alignment, and board error clearing.",
-      startingPrice: 50,
-      estimatedTime: "2-3 hours",
-      icon: RefreshCw,
-      link: "/services?category=Washing+Machine",
-    },
-    {
-      id: "Electrical",
-      name: "Electrical & Power",
-      description: "Circuit breaker diagnostics, short-circuit troubleshooting, voltage stabilizer repairs, and rewiring.",
-      startingPrice: 40,
-      estimatedTime: "1-2 hours",
-      icon: Zap,
-      link: "/services?category=Electrical",
-    },
-  ];
+  const [prices, setPrices] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    let isActive = true;
+    api
+      .get<{ services?: Service[] }>("/services?limit=60")
+      .then((res) => {
+        if (isActive) setPrices(lowestPrices(res.services ?? []));
+      })
+      .catch(() => undefined);
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   return (
-    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-        <div className="flex flex-col gap-2">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-            Explore Dedicated Repair Departments
-          </h2>
-          <p className="text-sm text-ink-muted max-w-xl">
-            Every technician in our network is specialized and certified in their specific category.
-            Select your device type to view available services.
-          </p>
-        </div>
-        <Link
-          href="/services"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-action hover:underline"
-        >
-          <span>View all categories</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-        {categories.map((cat) => {
-          const Icon = cat.icon;
-          return (
-            <Link
-              key={cat.id}
-              href={cat.link}
-              className="group p-5 rounded-card bg-sheet border border-line hover:border-action/50 hover:shadow-md transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-11 h-11 rounded-control bg-action-soft text-action flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-semibold text-ink group-hover:text-action transition-colors mb-1.5">
-                  {cat.name}
-                </h3>
-                <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed mb-4">
-                  {cat.description}
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-line flex items-center justify-between text-xs">
-                <div className="flex items-center gap-1 text-ink-muted">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{cat.estimatedTime}</span>
-                </div>
-                <span className="font-semibold text-ink tabular-nums">
-                  From ${cat.startingPrice}
+    <Section aria-labelledby="categories-title" containerClassName="grid gap-14 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-7">
+        <SectionHeader
+          id="categories-title"
+          title="Repair categories"
+          description="Pick what is broken to see the technicians who fix it."
+        />
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {repairCategories.map(({ value, label, icon: Icon }) => (
+            <li key={value}>
+              <Link
+                href={categoryHref(value)}
+                className="group flex h-full min-h-28 flex-col justify-between gap-4 rounded-card border border-line bg-sheet p-4 transition-colors duration-150 hover:border-action"
+              >
+                <Icon aria-hidden className="size-6 text-action" strokeWidth={1.75} />
+                <span className="flex flex-col gap-0.5">
+                  <span className="text-body font-semibold text-ink">{label}</span>
+                  <span className="min-h-5 text-small text-ink-muted tabular-nums">
+                    {prices[value] !== undefined ? `From ${formatPrice(prices[value])}` : ""}
+                  </span>
                 </span>
-              </div>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              href="/services"
+              className="group flex h-full min-h-28 flex-col justify-between gap-4 rounded-card border border-dashed border-line-strong p-4 transition-colors duration-150 hover:border-action hover:bg-sheet"
+            >
+              <ArrowRight aria-hidden className="size-6 text-action transition-transform duration-150 group-hover:translate-x-0.5" strokeWidth={1.75} />
+              <span className="flex flex-col gap-0.5">
+                <span className="text-body font-semibold text-ink">All services</span>
+                <span className="text-small text-ink-muted">Browse everything</span>
+              </span>
             </Link>
-          );
-        })}
+          </li>
+        </ul>
       </div>
-    </section>
+
+      <div className="lg:col-span-5 lg:pt-1">
+        <h2 className="font-display text-h2 font-semibold text-ink">Why people book on FixMate</h2>
+        <ul className="mt-8 flex flex-col gap-7">
+          {reasons.map((reason) => (
+            <li key={reason.title} className="flex gap-4">
+              <Check aria-hidden className="mt-1 size-5 shrink-0 text-action" strokeWidth={2.5} />
+              <div className="flex flex-col gap-1">
+                <h3 className="text-body font-semibold text-ink">{reason.title}</h3>
+                <p className="max-w-[44ch] text-body text-ink-muted">{reason.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
   );
 }

@@ -2,13 +2,10 @@ import React from "react";
 import { PublicNavbar } from "@/components/layout/PublicNavbar";
 import { PublicFooter } from "@/components/layout/PublicFooter";
 import { HeroSection } from "@/components/home/HeroSection";
-import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { FeaturedServices } from "@/components/home/FeaturedServices";
-import { ServiceModesSection } from "@/components/home/ServiceModesSection";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
-import { TrustMatrixSection } from "@/components/home/TrustMatrixSection";
-import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
-import { DualCtaBanner } from "@/components/home/DualCtaBanner";
+import { CategoryGrid } from "@/components/home/CategoryGrid";
+import { TechnicianBand } from "@/components/home/TechnicianBand";
 
 export default function HomePage() {
   return (
@@ -16,13 +13,10 @@ export default function HomePage() {
       <PublicNavbar />
       <main id="main" className="flex-1">
         <HeroSection />
-        <CategoryGrid />
         <FeaturedServices />
-        <ServiceModesSection />
         <HowItWorksSection />
-        <TrustMatrixSection />
-        <CaseStudiesSection />
-        <DualCtaBanner />
+        <CategoryGrid />
+        <TechnicianBand />
       </main>
       <PublicFooter />
     </div>

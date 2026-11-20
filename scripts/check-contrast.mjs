@@ -36,6 +36,8 @@ const textPairs = [
   ["action", "ground"],
   ["action", "sheet"],
   ["action", "action-soft"],
+  ["ink", "action-soft"],
+  ["ink-muted", "action-soft"],
   ["on-action", "action"],
   ["on-action", "action-hover"],
   ["on-deep", "deep"],

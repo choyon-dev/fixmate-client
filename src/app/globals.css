@@ -22,6 +22,7 @@
   --on-danger: #FFFFFF;
   --scrim: rgb(17 27 24 / 0.55);
   --shadow-float-value: 0 1px 2px rgb(23 37 31 / 0.06), 0 10px 28px rgb(23 37 31 / 0.10);
+  --ticket-shadow: drop-shadow(0 14px 28px rgb(23 37 31 / 0.16));
 
   --status-requested: #2F6AAE;
   --status-requested-fill: #E6EFF9;
@@ -59,6 +60,7 @@
   --on-danger: #2A0F0F;
   --scrim: rgb(5 10 8 / 0.7);
   --shadow-float-value: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.45);
+  --ticket-shadow: drop-shadow(0 16px 32px rgb(0 0 0 / 0.5));
 
   --status-requested: #93C1F0;
   --status-requested-fill: #1D3247;
@@ -179,6 +181,22 @@
 
 @utility py-section {
   padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+}
+
+@utility ticket-shadow {
+  filter: var(--ticket-shadow);
+}
+
+@utility ticket-notched {
+  --notch-y: calc(100% - 4.5rem);
+  -webkit-mask-image:
+    radial-gradient(circle 9px at 0 var(--notch-y), transparent 8.5px, #000 9px),
+    radial-gradient(circle 9px at 100% var(--notch-y), transparent 8.5px, #000 9px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 9px at 0 var(--notch-y), transparent 8.5px, #000 9px),
+    radial-gradient(circle 9px at 100% var(--notch-y), transparent 8.5px, #000 9px);
+  mask-composite: intersect;
 }
 
 @utility px-gutter {
