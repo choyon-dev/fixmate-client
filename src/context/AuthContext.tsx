@@ -23,55 +23,68 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+interface StoredSession {
+  user: User | null;
+  token: string | null;
+}
+
+const EMPTY_SESSION: StoredSession = { user: null, token: null };
+
+function syncSessionCookies(authToken: string | null, role: string | null) {
+  if (authToken && role) {
+    document.cookie = `fixmate_token=${authToken}; path=/; max-age=604800; SameSite=Lax`;
+    document.cookie = `fixmate_role=${role}; path=/; max-age=604800; SameSite=Lax`;
+  } else {
+    document.cookie = "fixmate_token=; path=/; max-age=0; SameSite=Lax";
+    document.cookie = "fixmate_role=; path=/; max-age=0; SameSite=Lax";
+  }
+}
+
+async function resolveStoredSession(): Promise<StoredSession> {
+  const storedToken = localStorage.getItem("fixmate_token");
+  if (!storedToken) {
+    return EMPTY_SESSION;
+  }
+
+  try {
+    const res = await api.get<ApiResponse<User>>("/auth/me");
+    return res.user ? { user: res.user, token: storedToken } : EMPTY_SESSION;
+  } catch {
+    localStorage.removeItem("fixmate_token");
+    return EMPTY_SESSION;
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const router = useRouter();
 
-  const syncSessionCookies = (authToken: string | null, role: string | null) => {
-    if (authToken && role) {
-      document.cookie = `fixmate_token=${authToken}; path=/; max-age=604800; SameSite=Lax`;
-      document.cookie = `fixmate_role=${role}; path=/; max-age=604800; SameSite=Lax`;
-    } else {
-      document.cookie = "fixmate_token=; path=/; max-age=0; SameSite=Lax";
-      document.cookie = "fixmate_role=; path=/; max-age=0; SameSite=Lax";
-    }
-  };
-
-  const refreshUser = useCallback(async (): Promise<User | null> => {
-    try {
-      const storedToken = localStorage.getItem("fixmate_token");
-      if (!storedToken) {
-        setUser(null);
-        setToken(null);
-        syncSessionCookies(null, null);
-        setIsLoading(false);
-        return null;
-      }
-
-      setToken(storedToken);
-      const res = await api.get<ApiResponse<User>>("/auth/me");
-      if (res.user) {
-        setUser(res.user);
-        syncSessionCookies(storedToken, res.user.role);
-        return res.user;
-      }
-      return null;
-    } catch {
-      localStorage.removeItem("fixmate_token");
-      setUser(null);
-      setToken(null);
-      syncSessionCookies(null, null);
-      return null;
-    } finally {
-      setIsLoading(false);
-    }
+  const applySession = useCallback((session: StoredSession) => {
+    setUser(session.user);
+    setToken(session.token);
+    syncSessionCookies(session.token, session.user?.role ?? null);
+    setIsLoading(false);
   }, []);
 
+  const refreshUser = useCallback(async (): Promise<User | null> => {
+    const session = await resolveStoredSession();
+    applySession(session);
+    return session.user;
+  }, [applySession]);
+
   useEffect(() => {
-    refreshUser();
-  }, [refreshUser]);
+    let isActive = true;
+    resolveStoredSession().then((session) => {
+      if (isActive) {
+        applySession(session);
+      }
+    });
+    return () => {
+      isActive = false;
+    };
+  }, [applySession]);
 
   const login = async (credentials: { email: string; password: string }): Promise<User> => {
     const res = await api.post<ApiResponse<User>>("/auth/login", credentials);
