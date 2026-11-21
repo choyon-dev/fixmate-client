@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ThemeToggle } from "@/context/ThemeContext";
 import { Container } from "@/components/ui/Container";
 import { FoundationSections } from "./_parts/FoundationSections";
+import { ActionSections } from "./_parts/ActionSections";
 
 export const metadata: Metadata = {
   title: "Component kit | FixMate",
@@ -27,6 +28,7 @@ export default function KitPage() {
         <ThemeToggle />
       </header>
       <FoundationSections />
+      <ActionSections />
     </Container>
   );
 }

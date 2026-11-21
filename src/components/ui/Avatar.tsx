@@ -1,75 +1,52 @@
 import React from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { cva, type VariantProps } from "@/lib/variants";
 
-export interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
-  src?: string | null;
-  name?: string;
-  size?: "sm" | "md" | "lg" | "xl";
-  status?: "online" | "offline" | "busy";
+const avatarVariants = cva(
+  "relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full bg-yellow-soft font-bold text-ink",
+  {
+    variants: {
+      size: {
+        sm: "size-8 text-caption",
+        md: "size-9.5 text-small",
+        lg: "size-12.5 text-body",
+        xl: "size-16 text-h3",
+      },
+    },
+    defaultVariants: { size: "md" },
+  }
+);
+
+const pixelSizes = { sm: 32, md: 38, lg: 50, xl: 64 } as const;
+
+export function initialsFor(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  return (parts[0] ?? "FM").slice(0, 2).toUpperCase();
 }
 
-export function Avatar({
-  src,
-  name = "User",
-  size = "md",
-  status,
-  className,
-  ...props
-}: AvatarProps) {
-  const sizeStyles = {
-    sm: "w-8 h-8 text-caption",
-    md: "w-10 h-10 text-small",
-    lg: "w-12 h-12 text-base",
-    xl: "w-16 h-16 text-lg",
-  };
+export interface AvatarProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children">, VariantProps<typeof avatarVariants> {
+  src?: string | null;
+  name?: string;
+  label?: string;
+}
 
-  const statusDotSizes = {
-    sm: "w-2 h-2",
-    md: "w-2.5 h-2.5",
-    lg: "w-3 h-3",
-    xl: "w-3.5 h-3.5",
-  };
-
-  const getInitials = (n: string) => {
-    const parts = n.trim().split(" ");
-    if (parts.length >= 2) {
-      return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
-    }
-    return n.slice(0, 2).toUpperCase() || "FM";
-  };
-
+export function Avatar({ src, name = "FixMate user", label, size, className, ...props }: AvatarProps) {
+  const pixels = pixelSizes[size ?? "md"];
   return (
-    <div className={cn("relative inline-block shrink-0", className)} {...props}>
-      <div
-        className={cn(
-          "rounded-full overflow-hidden flex items-center justify-center font-semibold bg-action-soft text-action border border-line",
-          sizeStyles[size]
-        )}
-      >
-        {src ? (
-          <Image
-            src={src}
-            alt={name}
-            width={64}
-            height={64}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <span>{getInitials(name)}</span>
-        )}
-      </div>
-      {status && (
-        <span
-          className={cn(
-            "absolute bottom-0 right-0 rounded-full border-2 border-sheet",
-            statusDotSizes[size],
-            status === "online" && "bg-status-done",
-            status === "offline" && "bg-ink-muted",
-            status === "busy" && "bg-danger"
-          )}
-        />
+    <span
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={cn(avatarVariants({ size }), className)}
+      {...props}
+    >
+      {src ? (
+        <Image src={src} alt="" width={pixels} height={pixels} className="size-full object-cover" />
+      ) : (
+        initialsFor(name)
       )}
-    </div>
+    </span>
   );
 }

@@ -29,6 +29,8 @@ const twMerge = extendTailwindMerge({
         "on-deep-muted",
         "deep-line",
         "scrim",
+        "overlay",
+        "on-overlay",
         "focus",
         "danger",
         "danger-soft",

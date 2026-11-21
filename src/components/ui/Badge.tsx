@@ -1,6 +1,7 @@
 import React from "react";
 import {
   Ban,
+  BadgeCheck,
   CircleCheck,
   CircleDashed,
   CircleDot,
@@ -11,27 +12,35 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { cva, type VariantProps } from "@/lib/variants";
 
-export type BadgeTone =
-  | "requested"
-  | "accepted"
-  | "progress"
-  | "done"
-  | "rejected"
-  | "neutral"
-  | "action";
+export const badgeVariants = cva(
+  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-semibold tabular-nums [&_svg]:shrink-0",
+  {
+    variants: {
+      tone: {
+        requested: "bg-status-requested-fill text-status-requested",
+        accepted: "bg-status-accepted-fill text-status-accepted",
+        progress: "bg-status-progress-fill text-status-progress",
+        done: "bg-status-done-fill text-status-done",
+        rejected: "bg-status-rejected-fill text-status-rejected",
+        neutral: "bg-status-neutral-fill text-status-neutral",
+        brand: "bg-brand-soft text-brand",
+        new: "bg-yellow-soft text-ink",
+        overlay: "bg-overlay text-on-overlay",
+      },
+      size: {
+        sm: "h-6 px-2.5 text-caption [&_svg]:size-3.5",
+        md: "h-7 px-3 text-small [&_svg]:size-[15px]",
+      },
+    },
+    defaultVariants: { tone: "neutral", size: "md" },
+  }
+);
 
-const toneStyles: Record<BadgeTone, string> = {
-  requested: "bg-status-requested-fill text-status-requested",
-  accepted: "bg-status-accepted-fill text-status-accepted",
-  progress: "bg-status-progress-fill text-status-progress",
-  done: "bg-status-done-fill text-status-done",
-  rejected: "bg-status-rejected-fill text-status-rejected",
-  neutral: "bg-status-neutral-fill text-status-neutral",
-  action: "bg-action-soft text-action",
-};
+export type BadgeTone = NonNullable<VariantProps<typeof badgeVariants>["tone"]>;
 
-const variantTones: Record<string, BadgeTone> = {
+const legacyVariantTones: Record<string, BadgeTone> = {
   requested: "requested",
   accepted: "accepted",
   "in-progress": "progress",
@@ -43,32 +52,22 @@ const variantTones: Record<string, BadgeTone> = {
   unpaid: "neutral",
   pending: "progress",
   customer: "neutral",
-  technician: "action",
+  technician: "brand",
   admin: "accepted",
   default: "neutral",
 };
 
-export type BadgeVariant = keyof typeof variantTones;
-
-interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: BadgeVariant | string;
-  tone?: BadgeTone;
+export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {
   icon?: LucideIcon;
+  variant?: string;
 }
 
-export function Badge({ variant = "default", tone, icon: Icon, className, children, ...props }: BadgeProps) {
-  const resolvedTone = tone ?? variantTones[variant.toLowerCase().replace(/\s+/g, "-")] ?? "neutral";
-
+export function Badge({ tone, size, icon: Icon, variant, className, children, ...props }: BadgeProps) {
+  const resolvedTone =
+    tone ?? (variant ? legacyVariantTones[variant.toLowerCase().replace(/\s+/g, "-")] : undefined) ?? "neutral";
   return (
-    <span
-      className={cn(
-        "inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-caption font-semibold whitespace-nowrap tabular-nums",
-        toneStyles[resolvedTone],
-        className
-      )}
-      {...props}
-    >
-      {Icon && <Icon aria-hidden className="size-3.5 shrink-0" strokeWidth={2.25} />}
+    <span className={cn(badgeVariants({ tone: resolvedTone, size }), className)} {...props}>
+      {Icon && <Icon aria-hidden strokeWidth={2.25} />}
       {children}
     </span>
   );
@@ -96,14 +95,33 @@ const statusMap: Record<JobStatus, { label: string; tone: BadgeTone; icon: Lucid
   paid: { label: "Paid", tone: "done", icon: CircleCheck },
   unpaid: { label: "Unpaid", tone: "neutral", icon: CircleDashed },
   pending: { label: "Pending review", tone: "progress", icon: Clock },
-  approved: { label: "Approved", tone: "done", icon: CircleCheck },
+  approved: { label: "Approved", tone: "done", icon: BadgeCheck },
 };
 
-export function StatusBadge({ status, className }: { status: JobStatus; className?: string }) {
+export function StatusBadge({
+  status,
+  size,
+  className,
+}: {
+  status: JobStatus;
+  size?: VariantProps<typeof badgeVariants>["size"];
+  className?: string;
+}) {
   const entry = statusMap[status];
   return (
-    <Badge tone={entry.tone} icon={entry.icon} className={className}>
+    <Badge tone={entry.tone} icon={entry.icon} size={size} className={className}>
       {entry.label}
+    </Badge>
+  );
+}
+
+const roleLabels = { customer: "Customer", technician: "Technician", admin: "Admin" } as const;
+const roleTones: Record<keyof typeof roleLabels, BadgeTone> = { customer: "neutral", technician: "new", admin: "accepted" };
+
+export function RoleBadge({ role, className }: { role: keyof typeof roleLabels; className?: string }) {
+  return (
+    <Badge tone={roleTones[role]} size="sm" className={className}>
+      {roleLabels[role]}
     </Badge>
   );
 }

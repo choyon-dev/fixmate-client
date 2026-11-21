@@ -27,6 +27,8 @@
   --on-deep-muted: #B7D3C5;
   --deep-line: #24563F;
   --scrim: rgb(8 24 17 / 0.55);
+  --overlay: rgb(255 255 255 / 0.94);
+  --on-overlay: #10231B;
   --shadow-lift-value: 0 1px 2px rgb(16 35 27 / 0.06), 0 14px 36px rgb(16 35 27 / 0.12);
   --ticket-shadow: drop-shadow(0 14px 28px rgb(16 35 27 / 0.16));
 
@@ -118,6 +120,8 @@
   --color-on-deep-muted: var(--on-deep-muted);
   --color-deep-line: var(--deep-line);
   --color-scrim: var(--scrim);
+  --color-overlay: var(--overlay);
+  --color-on-overlay: var(--on-overlay);
   --color-focus: var(--focus);
   --color-danger: var(--red);
   --color-danger-soft: var(--red-soft);
