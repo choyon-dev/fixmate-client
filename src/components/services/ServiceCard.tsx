@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,7 +8,8 @@ import { Avatar } from "@/components/ui/Avatar";
 import { buttonStyles } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import type { Service } from "@/lib/api";
-import { categoryFor } from "@/lib/catalog";
+import { CategoryIcon } from "@/lib/icons";
+import { findCategory, useCategories } from "@/lib/useCategories";
 import { formatPrice } from "@/lib/utils";
 
 function shortArea(area?: string) {
@@ -15,8 +18,8 @@ function shortArea(area?: string) {
 }
 
 export function ServiceCard({ service }: { service: Service }) {
-  const category = categoryFor(service.category);
-  const CategoryIcon = category?.icon;
+  const { categories } = useCategories();
+  const category = findCategory(categories, service.category);
   const isHomeVisit = service.serviceMode === "Home Visit";
   const ModeIcon = isHomeVisit ? House : Store;
   const rating = service.averageRating ?? service.rating ?? 0;
@@ -38,7 +41,7 @@ export function ServiceCard({ service }: { service: Service }) {
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-muted">
           <span className="inline-flex items-center gap-1.5">
-            {CategoryIcon && <CategoryIcon aria-hidden className="size-4" />}
+            {category && <CategoryIcon name={category.icon} aria-hidden className="size-4" />}
             {category?.label ?? service.category}
           </span>
           <span className="inline-flex items-center gap-1.5">

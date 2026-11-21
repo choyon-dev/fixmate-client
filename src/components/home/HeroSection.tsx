@@ -6,7 +6,7 @@ import { Pause, Play, Search } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { api } from "@/lib/api";
-import { repairCategories } from "@/lib/catalog";
+import { useCategories } from "@/lib/useCategories";
 import { usePrefersReducedMotion } from "@/lib/useMediaQuery";
 import { cn } from "@/lib/utils";
 
@@ -67,6 +67,7 @@ export function HeroSection() {
   const [searchTerm, setSearchTerm] = useState("");
   const [category, setCategory] = useState("");
   const [stats, setStats] = useState<PublicStats | null>(null);
+  const { categories } = useCategories();
 
   useEffect(() => {
     let isActive = true;
@@ -135,7 +136,7 @@ export function HeroSection() {
               )}
             >
               <option value="">All categories</option>
-              {repairCategories.map((item) => (
+              {categories.map((item) => (
                 <option key={item.value} value={item.value}>
                   {item.label}
                 </option>

@@ -4,7 +4,9 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Wordmark } from "@/components/layout/Wordmark";
 import { FacebookLogo, LinkedInLogo, XLogo, YouTubeLogo } from "@/components/layout/SocialIcons";
-import { categoryHref, contactDetails, repairCategories } from "@/lib/catalog";
+import { FooterCategories } from "@/components/layout/FooterCategories";
+import { FooterColumn, footerLinkStyles } from "@/components/layout/footerParts";
+import { contactDetails } from "@/lib/catalog";
 
 const exploreLinks = [
   { href: "/", label: "Home" },
@@ -19,18 +21,6 @@ const socialLinks = [
   { href: "https://linkedin.com", label: "FixMate on LinkedIn", icon: LinkedInLogo },
   { href: "https://youtube.com", label: "FixMate on YouTube", icon: YouTubeLogo },
 ];
-
-const linkStyles =
-  "inline-flex min-h-8 items-center rounded-control text-small text-on-deep-muted transition-colors hover:text-on-deep";
-
-function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <h2 className="text-small font-semibold text-on-deep">{title}</h2>
-      {children}
-    </div>
-  );
-}
 
 export function PublicFooter() {
   return (
@@ -65,7 +55,7 @@ export function PublicFooter() {
               <ul className="flex flex-col gap-1">
                 {exploreLinks.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className={linkStyles}>
+                    <Link href={link.href} className={footerLinkStyles}>
                       {link.label}
                     </Link>
                   </li>
@@ -75,17 +65,7 @@ export function PublicFooter() {
           </div>
 
           <div className="lg:col-span-3">
-            <FooterColumn title="Repair categories">
-              <ul className="flex flex-col gap-1">
-                {repairCategories.map((category) => (
-                  <li key={category.value}>
-                    <Link href={categoryHref(category.value)} className={linkStyles}>
-                      {category.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </FooterColumn>
+            <FooterCategories />
           </div>
 
           <div className="col-span-2 lg:col-span-3">

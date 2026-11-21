@@ -13,7 +13,9 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { Container } from "@/components/ui/Container";
 import { Wordmark } from "@/components/layout/Wordmark";
 import { useDismissableLayer } from "@/lib/useDismissableLayer";
-import { categoryHref, repairCategories } from "@/lib/catalog";
+import { categoryHref } from "@/lib/catalog";
+import { CategoryIcon } from "@/lib/icons";
+import { useCategories } from "@/lib/useCategories";
 import type { User } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -97,30 +99,46 @@ function categoryItemStyles(active: boolean) {
   );
 }
 
+function AllServicesLink({ active }: { active: boolean }) {
+  return (
+    <li>
+      <Link href="/services" aria-current={active ? "page" : undefined} className={categoryItemStyles(active)}>
+        <LayoutGrid aria-hidden className="size-4" strokeWidth={1.75} />
+        All services
+      </Link>
+    </li>
+  );
+}
+
+function CategoryChipSkeletons() {
+  return (
+    <>
+      {[88, 104, 120, 96, 64, 128].map((width, index) => (
+        <li key={index} aria-hidden>
+          <Skeleton className="h-9" style={{ width }} />
+        </li>
+      ))}
+    </>
+  );
+}
+
 function CategoryLinks() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { status, categories } = useCategories();
   const onServices = pathname === "/services";
   const activeCategory = onServices ? searchParams.get("category") : null;
 
   return (
     <>
-      <li>
-        <Link
-          href="/services"
-          aria-current={onServices && !activeCategory ? "page" : undefined}
-          className={categoryItemStyles(onServices && !activeCategory)}
-        >
-          <LayoutGrid aria-hidden className="size-4" strokeWidth={1.75} />
-          All services
-        </Link>
-      </li>
-      {repairCategories.map(({ value, label, icon: Icon }) => {
+      <AllServicesLink active={onServices && !activeCategory} />
+      {status === "loading" && <CategoryChipSkeletons />}
+      {categories.map(({ value, label, icon }) => {
         const active = activeCategory === value;
         return (
           <li key={value}>
             <Link href={categoryHref(value)} aria-current={active ? "page" : undefined} className={categoryItemStyles(active)}>
-              <Icon aria-hidden className={cn("size-4", active ? "text-action" : "text-ink-muted")} strokeWidth={1.75} />
+              <CategoryIcon name={icon} aria-hidden className={cn("size-4", active ? "text-action" : "text-ink-muted")} strokeWidth={1.75} />
               {label}
             </Link>
           </li>
@@ -133,20 +151,8 @@ function CategoryLinks() {
 function CategoryLinksFallback() {
   return (
     <>
-      <li>
-        <Link href="/services" className={categoryItemStyles(false)}>
-          <LayoutGrid aria-hidden className="size-4" strokeWidth={1.75} />
-          All services
-        </Link>
-      </li>
-      {repairCategories.map(({ value, label, icon: Icon }) => (
-        <li key={value}>
-          <Link href={categoryHref(value)} className={categoryItemStyles(false)}>
-            <Icon aria-hidden className="size-4 text-ink-muted" strokeWidth={1.75} />
-            {label}
-          </Link>
-        </li>
-      ))}
+      <AllServicesLink active={false} />
+      <CategoryChipSkeletons />
     </>
   );
 }

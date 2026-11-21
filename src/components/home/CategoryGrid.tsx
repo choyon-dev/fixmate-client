@@ -1,11 +1,15 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { Section, SectionHeader } from "@/components/ui/Container";
-import { api, type Service } from "@/lib/api";
-import { categoryHref, repairCategories } from "@/lib/catalog";
+import { categoryHref } from "@/lib/catalog";
+import { CategoryIcon } from "@/lib/icons";
+import { useCategories } from "@/lib/useCategories";
 import { formatPrice } from "@/lib/utils";
 
 const reasons = [
@@ -23,33 +27,70 @@ const reasons = [
   },
 ];
 
-function lowestPrices(services: Service[]) {
-  const prices: Record<string, number> = {};
-  for (const service of services) {
-    const current = prices[service.category];
-    if (current === undefined || service.basePrice < current) {
-      prices[service.category] = service.basePrice;
-    }
+const tileStyles =
+  "group flex h-full min-h-28 flex-col justify-between gap-4 rounded-card border p-4 transition-colors duration-150";
+
+function CategoryTiles() {
+  const { status, categories, retry } = useCategories();
+
+  if (status === "error") {
+    return (
+      <EmptyState
+        title="Categories could not be loaded"
+        description="The category list did not respond. Check your connection and try again."
+        action={
+          <Button variant="secondary" onClick={retry}>
+            Try again
+          </Button>
+        }
+      />
+    );
   }
-  return prices;
+
+  return (
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-busy={status === "loading"}>
+      {status === "loading"
+        ? Array.from({ length: 7 }, (_, index) => (
+            <li key={index} aria-hidden>
+              <Skeleton className="h-28 rounded-card" />
+            </li>
+          ))
+        : categories.map(({ value, label, icon, startingPrice }) => {
+            return (
+              <li key={value}>
+                <Link href={categoryHref(value)} className={`${tileStyles} border-line bg-sheet hover:border-action`}>
+                  <CategoryIcon name={icon} aria-hidden className="size-6 text-action" strokeWidth={1.75} />
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-body font-semibold text-ink">{label}</span>
+                    <span className="text-small text-ink-muted tabular-nums">
+                      {startingPrice === null ? "No services yet" : `From ${formatPrice(startingPrice)}`}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+      <li>
+        <Link
+          href="/services"
+          className={`${tileStyles} border-dashed border-line-strong hover:border-action hover:bg-sheet`}
+        >
+          <ArrowRight
+            aria-hidden
+            className="size-6 text-action transition-transform duration-150 group-hover:translate-x-0.5"
+            strokeWidth={1.75}
+          />
+          <span className="flex flex-col gap-0.5">
+            <span className="text-body font-semibold text-ink">All services</span>
+            <span className="text-small text-ink-muted">Browse everything</span>
+          </span>
+        </Link>
+      </li>
+    </ul>
+  );
 }
 
 export function CategoryGrid() {
-  const [prices, setPrices] = useState<Record<string, number>>({});
-
-  useEffect(() => {
-    let isActive = true;
-    api
-      .get<{ services?: Service[] }>("/services?limit=60")
-      .then((res) => {
-        if (isActive) setPrices(lowestPrices(res.services ?? []));
-      })
-      .catch(() => undefined);
-    return () => {
-      isActive = false;
-    };
-  }, []);
-
   return (
     <Section aria-labelledby="categories-title" containerClassName="grid gap-14 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-7">
@@ -58,36 +99,7 @@ export function CategoryGrid() {
           title="Repair categories"
           description="Pick what is broken to see the technicians who fix it."
         />
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {repairCategories.map(({ value, label, icon: Icon }) => (
-            <li key={value}>
-              <Link
-                href={categoryHref(value)}
-                className="group flex h-full min-h-28 flex-col justify-between gap-4 rounded-card border border-line bg-sheet p-4 transition-colors duration-150 hover:border-action"
-              >
-                <Icon aria-hidden className="size-6 text-action" strokeWidth={1.75} />
-                <span className="flex flex-col gap-0.5">
-                  <span className="text-body font-semibold text-ink">{label}</span>
-                  <span className="min-h-5 text-small text-ink-muted tabular-nums">
-                    {prices[value] !== undefined ? `From ${formatPrice(prices[value])}` : ""}
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-          <li>
-            <Link
-              href="/services"
-              className="group flex h-full min-h-28 flex-col justify-between gap-4 rounded-card border border-dashed border-line-strong p-4 transition-colors duration-150 hover:border-action hover:bg-sheet"
-            >
-              <ArrowRight aria-hidden className="size-6 text-action transition-transform duration-150 group-hover:translate-x-0.5" strokeWidth={1.75} />
-              <span className="flex flex-col gap-0.5">
-                <span className="text-body font-semibold text-ink">All services</span>
-                <span className="text-small text-ink-muted">Browse everything</span>
-              </span>
-            </Link>
-          </li>
-        </ul>
+        <CategoryTiles />
       </div>
 
       <div className="lg:col-span-5 lg:pt-1">
