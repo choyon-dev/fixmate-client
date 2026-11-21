@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { BadgeCheck, Wallet, Wrench } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { HeroIntro } from "@/components/patterns/HeroIntro";
+import { MotifHeading } from "@/components/patterns/MotifHeading";
 import { SearchPill } from "@/components/patterns/SearchPill";
 import { StatChip } from "@/components/patterns/StatChip";
 import { VideoFrame } from "@/components/patterns/VideoFrame";
@@ -37,11 +37,16 @@ export function HeroSection() {
 
   return (
     <section aria-labelledby="hero-title" className="pb-6 pt-10 sm:pt-14 lg:pb-10 lg:pt-16">
-      <Container className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
+      <Container className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
         <div className="flex flex-col">
-          <HeroIntro
-            titleId="hero-title"
-            title="Broken? Let's fix that."
+          <MotifHeading
+            id="hero-title"
+            size="hero"
+            lines={[
+              { text: "Good technicians,", shape: "dot" },
+              { text: "fair prices,", shape: "arch" },
+              { text: "pay when it works.", shape: "diamond" },
+            ]}
           />
           <SearchPill className="mt-7" />
           <div className="mt-5 flex min-h-9 flex-wrap gap-2.5">
