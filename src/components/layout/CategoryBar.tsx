@@ -24,13 +24,31 @@ function ChipSkeletons() {
   );
 }
 
-function CategoryChips({ activeCategory, onServices }: { activeCategory: string | null; onServices: boolean }) {
+function hrefFor(baseParams: URLSearchParams | null, category: string | null) {
+  if (!baseParams) return category ? categoryHref(category) : "/services";
+  const params = new URLSearchParams(baseParams);
+  params.delete("page");
+  if (category) params.set("category", category);
+  else params.delete("category");
+  const query = params.toString();
+  return query ? `/services?${query}` : "/services";
+}
+
+function CategoryChips({
+  activeCategory,
+  onServices,
+  baseParams,
+}: {
+  activeCategory: string | null;
+  onServices: boolean;
+  baseParams: URLSearchParams | null;
+}) {
   const { status, categories } = useCategories();
 
   return (
     <>
       <li>
-        <ChipLink href="/services" active={onServices && !activeCategory} icon={<LayoutGrid aria-hidden />}>
+        <ChipLink href={hrefFor(baseParams, null)} active={onServices && !activeCategory} icon={<LayoutGrid aria-hidden />}>
           All services
         </ChipLink>
       </li>
@@ -38,7 +56,7 @@ function CategoryChips({ activeCategory, onServices }: { activeCategory: string 
       {categories.map((category) => (
         <li key={category.value}>
           <ChipLink
-            href={categoryHref(category.value)}
+            href={hrefFor(baseParams, category.value)}
             active={activeCategory === category.value}
             icon={<CategoryIcon name={category.icon} aria-hidden />}
           >
@@ -54,7 +72,13 @@ function CategoryChipsFromUrl() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const onServices = pathname === "/services";
-  return <CategoryChips onServices={onServices} activeCategory={onServices ? searchParams.get("category") : null} />;
+  return (
+    <CategoryChips
+      onServices={onServices}
+      activeCategory={onServices ? searchParams.get("category") : null}
+      baseParams={onServices ? new URLSearchParams(searchParams.toString()) : null}
+    />
+  );
 }
 
 export function CategoryBar() {
@@ -62,7 +86,7 @@ export function CategoryBar() {
     <nav aria-label="Repair categories" className="border-b-2 border-line">
       <Container>
         <ul className="-mx-2 flex h-14 items-center gap-1 overflow-x-auto px-2 no-scrollbar">
-          <Suspense fallback={<CategoryChips onServices={false} activeCategory={null} />}>
+          <Suspense fallback={<CategoryChips onServices={false} activeCategory={null} baseParams={null} />}>
             <CategoryChipsFromUrl />
           </Suspense>
         </ul>
