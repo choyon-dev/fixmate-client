@@ -13,7 +13,7 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, fieldClassName, label, helperText, error, leadingIcon, trailingIcon, size, id, required, ...props }, ref) => {
+  ({ className, fieldClassName, label, helperText, error, leadingIcon, trailingIcon, size, id, required, "aria-describedby": describedBy, ...props }, ref) => {
     const { fieldId, messageId } = useFieldIds(id, label);
     const hasMessage = Boolean(error || helperText);
 
@@ -38,7 +38,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={fieldId}
             required={required}
             aria-invalid={error ? true : undefined}
-            aria-describedby={hasMessage ? messageId : undefined}
+            aria-describedby={[hasMessage ? messageId : null, describedBy].filter(Boolean).join(" ") || undefined}
             className={cn(
               controlVariants({ invalid: Boolean(error), size }),
               leadingIcon && "pl-11.5",

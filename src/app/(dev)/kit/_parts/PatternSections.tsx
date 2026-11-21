@@ -11,6 +11,7 @@ import { FeatureItem } from "@/components/patterns/FeatureItem";
 import { HeroIntro } from "@/components/patterns/HeroIntro";
 import { StrikeHeading } from "@/components/patterns/StrikeHeading";
 import { BrokenDeviceIllustration } from "@/components/patterns/BrokenDeviceIllustration";
+import { AuthShell } from "@/components/patterns/AuthShell";
 import { VideoFrame } from "@/components/patterns/VideoFrame";
 import { CtaBand } from "@/components/patterns/CtaBand";
 import type { Service } from "@/lib/api";
@@ -63,6 +64,12 @@ export function PatternSections() {
 
       <KitSection id="strike-heading" title="Strike heading">
         <StrikeHeading problems={["Cracked", "leaking", "dead", "noisy"]} resolution="Consider it fixed." />
+      </KitSection>
+
+      <KitSection id="auth-shell" title="Auth shell">
+        <AuthShell title="Welcome back" description="Sign in to book and track your repairs." className="max-w-md">
+          <p className="text-small text-muted">Form goes here.</p>
+        </AuthShell>
       </KitSection>
 
       <KitSection id="illustration" title="Illustration">

@@ -4,6 +4,9 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { Checkbox, Radio, Switch } from "@/components/ui/Choice";
+import { ChoiceCardGroup } from "@/components/ui/ChoiceCard";
+import { PasswordChecklist } from "@/components/ui/PasswordChecklist";
+import { UserRound, Wrench } from "lucide-react";
 import { KitRow, KitSection } from "./KitSection";
 
 export function FormSections() {
@@ -36,6 +39,19 @@ export function FormSections() {
           <Radio name="kit-role" label="Customer" defaultChecked />
           <Radio name="kit-role" label="Technician" />
         </fieldset>
+      </KitRow>
+      <ChoiceCardGroup
+        name="kit-choice"
+        legend="Choice cards (role picker)"
+        value="customer"
+        onValueChange={() => undefined}
+        options={[
+          { value: "customer", title: "I need a repair", description: "Book technicians and track your jobs.", icon: <UserRound /> },
+          { value: "technician", title: "I fix things", description: "List services and take repair requests.", icon: <Wrench /> },
+        ]}
+      />
+      <KitRow label="Password checklist: partly met">
+        <PasswordChecklist value="fixmate" />
       </KitRow>
       <KitRow label="Switches">
         <Switch label="Available for bookings" defaultChecked />
