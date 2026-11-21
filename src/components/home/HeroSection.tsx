@@ -41,7 +41,7 @@ export function HeroSection() {
         <div className="flex flex-col">
           <HeroIntro
             titleId="hero-title"
-            title="Broken phone, warm fridge, noisy AC? We send someone who fixes it."
+            title="Broken? Let's fix that."
           />
           <SearchPill className="mt-7" />
           <div className="mt-5 flex min-h-9 flex-wrap gap-2.5">
