@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
@@ -10,6 +12,8 @@ import { UserRound, Wrench } from "lucide-react";
 import { KitRow, KitSection } from "./KitSection";
 
 export function FormSections() {
+  const [role, setRole] = useState("customer");
+
   return (
     <KitSection id="forms" title="Form controls">
       <div className="grid gap-5 md:grid-cols-2">
@@ -43,8 +47,8 @@ export function FormSections() {
       <ChoiceCardGroup
         name="kit-choice"
         legend="Choice cards (role picker)"
-        value="customer"
-        onValueChange={() => undefined}
+        value={role}
+        onValueChange={setRole}
         options={[
           { value: "customer", title: "I need a repair", description: "Book technicians and track your jobs.", icon: <UserRound /> },
           { value: "technician", title: "I fix things", description: "List services and take repair requests.", icon: <Wrench /> },
