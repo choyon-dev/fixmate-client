@@ -6,7 +6,6 @@ import { api } from "@/lib/api";
 export interface ServiceCategory {
   value: string;
   label: string;
-  labelBn: string;
   icon: string;
   serviceCount: number;
   startingPrice: number | null;

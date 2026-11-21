@@ -33,7 +33,6 @@ const typeScale = [
   ["Body", "text-body", "See the price before anyone visits, and pay only once the repair is done."],
   ["Small", "text-small text-muted", "Mirpur & Dhanmondi, Dhaka"],
   ["Caption", "text-caption text-muted", "Updated 2 hours ago"],
-  ["Bangla", "font-head text-h3 font-bold", "ঢাকার যাচাই করা টেকনিশিয়ান"],
   ["Numbers", "font-head text-h2 font-extrabold tabular-nums", "$1,250 · FM-2481"],
 ];
 
@@ -57,7 +56,7 @@ export function FoundationSections() {
           {typeScale.map(([name, classes, sample]) => (
             <div key={name} className="flex flex-col gap-1 border-b border-line py-3 sm:flex-row sm:items-baseline sm:gap-6">
               <code className="w-28 shrink-0 text-caption text-muted">{name}</code>
-              <span className={classes} lang={name === "Bangla" ? "bn" : undefined}>
+              <span className={classes}>
                 {sample}
               </span>
             </div>

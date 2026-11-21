@@ -6,14 +6,14 @@ import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
 const balooDa = Baloo_Da_2({
-  subsets: ["latin", "bengali"],
+  subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-baloo",
   display: "swap",
 });
 
 const hindSiliguri = Hind_Siliguri({
-  subsets: ["latin", "bengali"],
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-hind",
   display: "swap",

@@ -40,7 +40,6 @@ function CategoryTiles() {
               <CategoryTile
                 href={categoryHref(category.value)}
                 label={category.label}
-                labelBn={category.labelBn}
                 icon={category.icon}
                 startingPrice={category.startingPrice}
                 tone={categoryTone(index)}

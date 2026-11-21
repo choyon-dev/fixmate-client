@@ -27,7 +27,6 @@ export function categoryTone(index: number) {
 export function CategoryTile({
   href,
   label,
-  labelBn,
   icon,
   startingPrice,
   tone = "brand",
@@ -35,7 +34,6 @@ export function CategoryTile({
 }: {
   href: string;
   label: string;
-  labelBn?: string;
   icon: string;
   startingPrice: number | null;
   tone?: (typeof toneCycle)[number];
@@ -48,11 +46,6 @@ export function CategoryTile({
       </span>
       <span className="flex flex-col">
         <span className="font-head text-[1.3125rem] font-bold leading-tight text-ink">{label}</span>
-        {labelBn && (
-          <span lang="bn" className="text-small text-muted">
-            {labelBn}
-          </span>
-        )}
       </span>
       <span className="mt-auto text-small font-semibold text-brand tabular-nums">
         {startingPrice === null ? "No services yet" : `From ${formatPrice(startingPrice)}`}

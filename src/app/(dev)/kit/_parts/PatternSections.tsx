@@ -8,8 +8,8 @@ import { AllServicesTile, CategoryTile, CategoryTileSkeleton, categoryTone } fro
 import { StepCard } from "@/components/patterns/StepCard";
 import { StatChip } from "@/components/patterns/StatChip";
 import { FeatureItem } from "@/components/patterns/FeatureItem";
-import { HeroPanel } from "@/components/patterns/HeroPanel";
-import { MediaMosaic } from "@/components/patterns/MediaMosaic";
+import { HeroIntro } from "@/components/patterns/HeroIntro";
+import { VideoFrame } from "@/components/patterns/VideoFrame";
 import { CtaBand } from "@/components/patterns/CtaBand";
 import type { Service } from "@/lib/api";
 import { KitRow, KitSection } from "./KitSection";
@@ -32,48 +32,31 @@ const sampleService: Service = {
 };
 
 const sampleCategories = [
-  { value: "Smartphone", label: "Smartphone", labelBn: "স্মার্টফোন", icon: "smartphone", startingPrice: 45 },
-  { value: "AC", label: "Air conditioner", labelBn: "এসি", icon: "air-vent", startingPrice: 40 },
-  { value: "TV", label: "TV", labelBn: "টিভি", icon: "tv", startingPrice: null },
+  { value: "Smartphone", label: "Smartphone", icon: "smartphone", startingPrice: 45 },
+  { value: "AC", label: "Air conditioner", icon: "air-vent", startingPrice: 40 },
+  { value: "TV", label: "TV", icon: "tv", startingPrice: null },
 ];
 
 export function PatternSections() {
   return (
     <>
       <KitSection id="hero-patterns" title="Hero patterns">
-        <HeroPanel>
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-            <div className="flex flex-col gap-6">
-              <p className="font-head text-h3 font-bold">Hero panel with search pill and stat chips</p>
-              <SearchPill tone="onDeep" />
-              <div className="flex flex-wrap gap-2.5">
-                <StatChip tone="onDeep" icon={<BadgeCheck aria-hidden />}>
-                  <strong>2</strong> verified technicians
-                </StatChip>
-                <StatChip tone="onDeep" icon={<Wrench aria-hidden />}>
-                  <strong>14</strong> services
-                </StatChip>
-                <StatChip tone="onDeep" icon={<Wallet aria-hidden />}>
-                  Pay after repair
-                </StatChip>
-              </div>
+        <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+          <div className="flex flex-col gap-6">
+            <HeroIntro title="Hero intro with search pill and stat chips" lede="The headline, intro text and search used at the top of a page." />
+            <SearchPill />
+            <div className="flex flex-wrap gap-2.5">
+              <StatChip icon={<BadgeCheck aria-hidden />}>
+                <strong>2</strong> verified technicians
+              </StatChip>
+              <StatChip icon={<Wrench aria-hidden />}>
+                <strong>14</strong> services
+              </StatChip>
+              <StatChip icon={<Wallet aria-hidden />}>Pay after repair</StatChip>
             </div>
-            <MediaMosaic
-              videoSrc="/videos/Technician_repairing_appliances.mp4"
-              posterSrc="/videos/hero-poster.jpg"
-              images={[
-                { src: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80", alt: "An electrician testing a wall socket" },
-                { src: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=80", alt: "A smartphone on a workbench" },
-              ]}
-            />
           </div>
-        </HeroPanel>
-        <KitRow label="Search pill on a normal background, stat chip">
-          <SearchPill className="w-full max-w-xl" />
-          <StatChip icon={<BadgeCheck aria-hidden />}>
-            <strong>2</strong> verified technicians
-          </StatChip>
-        </KitRow>
+          <VideoFrame src="/videos/Technician_repairing_appliances.mp4" poster="/videos/hero-poster.jpg" />
+        </div>
       </KitSection>
 
       <KitSection id="service-patterns" title="Service and category patterns">
