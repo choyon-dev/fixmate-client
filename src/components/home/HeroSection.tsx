@@ -42,7 +42,6 @@ export function HeroSection() {
           <HeroIntro
             titleId="hero-title"
             title="Broken phone, warm fridge, noisy AC? We send someone who fixes it."
-            lede="Book a verified technician at home or at their shop. You see the price first, and you pay only after the repair is done."
           />
           <SearchPill className="mt-7" />
           <div className="mt-5 flex min-h-9 flex-wrap gap-2.5">
