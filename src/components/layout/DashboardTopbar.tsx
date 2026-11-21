@@ -33,27 +33,27 @@ export function DashboardTopbar({ onMobileMenuToggle }: DashboardTopbarProps) {
   const breadcrumbs = getBreadcrumbs();
 
   return (
-    <header className="sticky top-0 z-20 h-[68px] w-full bg-sheet border-b border-line px-4 sm:px-6 flex items-center justify-between transition-colors">
+    <header className="sticky top-0 z-20 h-[68px] w-full bg-surface border-b border-line px-4 sm:px-6 flex items-center justify-between transition-colors">
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onMobileMenuToggle}
           aria-label="Open mobile sidebar"
-          className="lg:hidden p-2 rounded-control border border-line text-ink-muted hover:text-ink hover:bg-sunken transition-colors"
+          className="lg:hidden p-2 rounded-control border border-line text-muted hover:text-ink hover:bg-sunken transition-colors"
         >
           <Menu className="w-5 h-5" />
         </button>
 
-        <nav aria-label="Breadcrumbs" className="hidden sm:flex items-center gap-1.5 text-xs">
+        <nav aria-label="Breadcrumbs" className="hidden sm:flex items-center gap-1.5 text-caption">
           <Link
             href="/dashboard"
-            className="text-ink-muted hover:text-ink transition-colors font-medium"
+            className="text-muted hover:text-ink transition-colors font-medium"
           >
             Dashboard
           </Link>
           {breadcrumbs.slice(1).map((crumb) => (
             <React.Fragment key={crumb.url}>
-              <ChevronRight className="w-3.5 h-3.5 text-ink-muted/50" />
+              <ChevronRight className="w-3.5 h-3.5 text-muted/50" />
               {crumb.isLast ? (
                 <span className="font-semibold text-ink">
                   {crumb.label}
@@ -61,7 +61,7 @@ export function DashboardTopbar({ onMobileMenuToggle }: DashboardTopbarProps) {
               ) : (
                 <Link
                   href={crumb.url}
-                  className="text-ink-muted hover:text-ink transition-colors"
+                  className="text-muted hover:text-ink transition-colors"
                 >
                   {crumb.label}
                 </Link>
@@ -81,7 +81,7 @@ export function DashboardTopbar({ onMobileMenuToggle }: DashboardTopbarProps) {
           >
             <Avatar src={user?.image} name={user?.name || "User"} size="sm" />
             <div className="hidden md:flex flex-col text-left">
-              <span className="text-xs font-semibold text-ink leading-tight">
+              <span className="text-caption font-semibold text-ink leading-tight">
                 {user?.name}
               </span>
               <Badge variant={user?.role || "customer"} className="w-fit text-caption py-0 px-1.5 mt-0.5">

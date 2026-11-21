@@ -9,6 +9,7 @@ import { Price } from "@/components/ui/Price";
 import { Logo } from "@/components/ui/Logo";
 import { PatternStrip } from "@/components/ui/PatternStrip";
 import { TextLink } from "@/components/ui/TextLink";
+import { NavItem } from "@/components/ui/NavItem";
 import { KitRow, KitSection } from "./KitSection";
 
 const statuses: JobStatus[] = ["requested", "accepted", "in-progress", "completed", "rejected", "cancelled", "paid", "unpaid", "pending", "approved"];
@@ -58,6 +59,25 @@ export function ActionSections() {
           <Button variant="inverse">Inverse on deep</Button>
           <IconButton label="Pause" variant="inverse" icon={<Plus aria-hidden />} />
           <Price amount={110} label="Starting at" tone="inverse" />
+        </div>
+      </KitSection>
+
+      <KitSection id="nav-items" title="Navigation items">
+        <KitRow label="Header size: active and default">
+          <NavItem href="#nav-items" active>
+            Home
+          </NavItem>
+          <NavItem href="#nav-items">Services</NavItem>
+          <NavItem href="#nav-items">How it works</NavItem>
+        </KitRow>
+        <div className="flex max-w-sm flex-col gap-1">
+          <p className="text-small font-semibold text-muted">Menu size, used in the phone menu and dashboard</p>
+          <NavItem href="#nav-items" size="lg" active>
+            Home
+          </NavItem>
+          <NavItem href="#nav-items" size="lg">
+            Services
+          </NavItem>
         </div>
       </KitSection>
 

@@ -140,18 +140,8 @@
   --color-status-neutral: var(--status-neutral);
   --color-status-neutral-fill: var(--status-neutral-fill);
 
-  --color-ground: var(--canvas);
-  --color-sheet: var(--surface);
-  --color-ink-muted: var(--muted);
-  --color-action: var(--brand);
-  --color-action-hover: var(--brand-hover);
-  --color-on-action: var(--on-brand);
-  --color-action-soft: var(--brand-soft);
-  --color-danger-solid: var(--red);
-
   --font-sans: var(--font-hind), ui-sans-serif, system-ui, sans-serif;
   --font-head: var(--font-baloo), var(--font-hind), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-baloo), var(--font-hind), ui-sans-serif, system-ui, sans-serif;
 
   --text-display: clamp(2.375rem, 1.55rem + 3.2vw, 4.125rem);
   --text-display--line-height: 1;
@@ -175,7 +165,6 @@
   --radius-sheet: 28px;
 
   --shadow-lift: var(--shadow-lift-value);
-  --shadow-float: var(--shadow-lift-value);
 
   --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
 

@@ -10,7 +10,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-ground text-ink">
+    <div className="min-h-screen bg-canvas text-ink">
       <DashboardSidebar
         isCollapsed={isCollapsed}
         setIsCollapsed={setIsCollapsed}

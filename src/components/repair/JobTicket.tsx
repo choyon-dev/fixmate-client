@@ -54,22 +54,22 @@ export function JobTicket({
     <div className={cn("ticket-shadow", className)}>
       <article
         aria-label={caption ? `${caption}: ${ticket.device}` : ticket.device}
-        className="ticket-notched rounded-sheet border border-line bg-sheet"
+        className="ticket-notched rounded-sheet border border-line bg-surface"
       >
         <div className="flex flex-col gap-4 p-5">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-caption text-ink-muted">
+            <p className="text-caption text-muted">
               {caption && <span>{caption} </span>}
-              <span className="font-display font-semibold text-ink tabular-nums">{ticket.ticketNumber}</span>
+              <span className="font-head font-semibold text-ink tabular-nums">{ticket.ticketNumber}</span>
             </p>
             <span aria-live="polite">
               <StatusBadge key={current.status} status={current.status} className="animate-fade-in" />
             </span>
           </div>
           <div className="flex flex-col gap-1">
-            <h3 className="font-display text-h3 font-semibold text-ink">{ticket.device}</h3>
-            <p className="text-small text-ink-muted">{ticket.fault}</p>
-            <p className="flex items-center gap-1.5 text-small text-ink-muted">
+            <h3 className="font-head text-h3 font-semibold text-ink">{ticket.device}</h3>
+            <p className="text-small text-muted">{ticket.fault}</p>
+            <p className="flex items-center gap-1.5 text-small text-muted">
               <MapPin aria-hidden className="size-3.5" />
               {ticket.area}
             </p>
@@ -80,13 +80,13 @@ export function JobTicket({
           <div className="flex items-center gap-2.5">
             <Avatar name={ticket.technicianName} size="sm" />
             <div className="flex flex-col">
-              <span className="text-caption text-ink-muted">Technician</span>
+              <span className="text-caption text-muted">Technician</span>
               <span className="text-small font-semibold text-ink">{ticket.technicianName}</span>
             </div>
           </div>
           <div className="flex flex-col items-end">
-            <span className="text-caption text-ink-muted">Quoted</span>
-            <span className="font-display text-h3 font-semibold text-ink tabular-nums">{formatPrice(ticket.amount)}</span>
+            <span className="text-caption text-muted">Quoted</span>
+            <span className="font-head text-h3 font-semibold text-ink tabular-nums">{formatPrice(ticket.amount)}</span>
           </div>
         </div>
       </article>
