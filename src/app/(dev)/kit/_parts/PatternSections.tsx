@@ -10,6 +10,7 @@ import { StatChip } from "@/components/patterns/StatChip";
 import { FeatureItem } from "@/components/patterns/FeatureItem";
 import { HeroIntro } from "@/components/patterns/HeroIntro";
 import { StrikeHeading } from "@/components/patterns/StrikeHeading";
+import { BrokenDeviceIllustration } from "@/components/patterns/BrokenDeviceIllustration";
 import { VideoFrame } from "@/components/patterns/VideoFrame";
 import { CtaBand } from "@/components/patterns/CtaBand";
 import type { Service } from "@/lib/api";
@@ -62,6 +63,12 @@ export function PatternSections() {
 
       <KitSection id="strike-heading" title="Strike heading">
         <StrikeHeading problems={["Cracked", "leaking", "dead", "noisy"]} resolution="Consider it fixed." />
+      </KitSection>
+
+      <KitSection id="illustration" title="Illustration">
+        <div className="w-60">
+          <BrokenDeviceIllustration />
+        </div>
       </KitSection>
 
       <KitSection id="service-patterns" title="Service and category patterns">
