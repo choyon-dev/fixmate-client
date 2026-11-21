@@ -40,6 +40,7 @@ export interface Service {
   image: string;
   technicianName?: string;
   technicianEmail?: string;
+  technician?: TechnicianProfile;
   technicianId?: string | { _id: string; name: string; avatar?: string; rating?: number; reviewCount?: number };
   approvalStatus?: "pending" | "approved" | "rejected";
   status?: "pending" | "approved" | "rejected";
@@ -52,43 +53,72 @@ export interface Service {
   updatedAt?: string;
 }
 
+export type BookingStatus = "requested" | "accepted" | "rejected" | "in-progress" | "completed" | "cancelled";
+
+export interface BookingStatusChange {
+  status: BookingStatus;
+  changedAt: string;
+  changedBy: string;
+}
+
+export interface BookingReview {
+  rating: number;
+  comment?: string;
+  createdAt: string;
+}
+
 export interface Booking {
   _id: string;
-  customerId: string | { _id: string; name: string; email: string; phone?: string; avatar?: string };
-  technicianId: string | { _id: string; name: string; email: string; phone?: string; avatar?: string };
-  serviceId: string | { _id: string; title: string; image: string; basePrice: number; category: string };
-  preferredDate: string;
-  preferredTimeSlot: string;
-  address: string;
-  deviceModel: string;
-  issueDescription: string;
-  status: "requested" | "accepted" | "in-progress" | "completed" | "rejected" | "cancelled";
+  serviceId: string;
+  serviceTitle: string;
+  serviceImage: string;
+  category: string;
   basePrice: number;
-  finalPrice?: number;
+  technicianName: string;
+  technicianEmail: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  address: string;
+  preferredDate: string;
+  problemDescription: string;
+  status: BookingStatus;
+  finalAmount?: number;
   paymentStatus: "unpaid" | "paid";
-  customerNotes?: string;
-  technicianNotes?: string;
-  cancellationReason?: string;
+  statusHistory: BookingStatusChange[];
+  review?: BookingReview;
   createdAt: string;
   updatedAt?: string;
 }
 
 export interface Payment {
   _id: string;
-  bookingId: string | { _id: string; deviceModel: string; preferredDate: string };
-  customerId: string | { _id: string; name: string; email: string };
-  technicianId: string | { _id: string; name: string };
-  serviceId: string | { _id: string; title: string };
+  bookingId: string;
+  serviceTitle: string;
+  customerName: string;
+  customerEmail: string;
+  technicianName: string;
+  technicianEmail: string;
   amount: number;
-  status: "succeeded" | "failed" | "pending";
-  stripePaymentIntentId: string;
-  paymentMethod: string;
+  currency?: string;
+  transactionId: string;
+  stripeSessionId: string;
+  paymentStatus: "paid";
+  paidAt?: string;
   createdAt: string;
+}
+
+export interface TechnicianProfile {
+  name: string;
+  image?: string;
+  area?: string;
+  bio?: string;
 }
 
 export interface ApiResponse<T = unknown> {
   success: boolean;
   message?: string;
+  error?: string;
   data?: T;
   user?: User;
   token?: string;
@@ -150,7 +180,7 @@ async function request<T>(
   }
 
   if (!response.ok) {
-    const errorMsg = data.message || "An unexpected error occurred";
+    const errorMsg = data.error || data.message || "Something went wrong. Please try again.";
     throw new ApiError(errorMsg, response.status, data.errors);
   }
 
