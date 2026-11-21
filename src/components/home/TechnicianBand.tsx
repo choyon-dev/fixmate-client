@@ -5,7 +5,7 @@ import { CtaBand } from "@/components/patterns/CtaBand";
 
 export function TechnicianBand() {
   return (
-    <Section aria-labelledby="technician-band-title" className="pt-0">
+    <Section aria-labelledby="technician-band-title">
       <CtaBand
         id="technician-band-title"
         title="Fix things for a living?"
