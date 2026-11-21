@@ -1,17 +1,19 @@
 import React from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { FormField, controlBorder, controlStyles, useFieldIds } from "@/components/ui/FormField";
+import { FormField, controlVariants, useFieldIds, type ControlSize } from "@/components/ui/FormField";
 
-export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "size"> {
   label?: string;
   helperText?: string;
   error?: string;
   options?: { value: string; label: string }[];
+  size?: ControlSize;
+  fieldClassName?: string;
 }
 
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, label, helperText, error, options, children, id, required, ...props }, ref) => {
+  ({ className, fieldClassName, label, helperText, error, options, size, children, id, required, ...props }, ref) => {
     const { fieldId, messageId } = useFieldIds(id, label);
     const hasMessage = Boolean(error || helperText);
 
@@ -23,6 +25,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         helperText={helperText}
         error={error}
         required={required}
+        className={fieldClassName}
       >
         <div className="relative flex items-center">
           <select
@@ -31,7 +34,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             required={required}
             aria-invalid={error ? true : undefined}
             aria-describedby={hasMessage ? messageId : undefined}
-            className={cn(controlStyles, controlBorder(error), "h-12 cursor-pointer appearance-none pl-3.5 pr-10", className)}
+            className={cn(controlVariants({ invalid: Boolean(error), size }), "cursor-pointer appearance-none pr-11", className)}
             {...props}
           >
             {options
@@ -42,7 +45,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
                 ))
               : children}
           </select>
-          <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 size-4 text-ink-muted" />
+          <ChevronDown aria-hidden className="pointer-events-none absolute right-4 size-5 text-muted" />
         </div>
       </FormField>
     );

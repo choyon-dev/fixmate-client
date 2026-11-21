@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
+import { cva, type VariantProps } from "@/lib/variants";
 
 export interface FieldMessageProps {
   label?: string;
@@ -8,17 +9,68 @@ export interface FieldMessageProps {
   required?: boolean;
 }
 
-export const controlStyles =
-  "w-full rounded-control border bg-sheet text-body text-ink transition-colors duration-150 ease-settle focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-action disabled:cursor-not-allowed disabled:bg-sunken disabled:opacity-60";
+export const controlVariants = cva(
+  "w-full rounded-control border-2 bg-surface text-body text-ink transition-[border-color,box-shadow] duration-150 ease-settle placeholder:text-muted focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:bg-sunken disabled:opacity-60",
+  {
+    variants: {
+      invalid: {
+        true: "border-red focus:border-red focus:ring-red-soft",
+        false: "border-line-strong hover:border-ink focus:border-brand focus:ring-brand-soft",
+      },
+      size: {
+        md: "h-12.5 px-4",
+        lg: "h-14 px-4.5",
+      },
+    },
+    defaultVariants: { invalid: false, size: "md" },
+  }
+);
 
-export function controlBorder(error?: string) {
-  return error ? "border-danger" : "border-line-strong hover:border-ink-muted";
-}
+export type ControlSize = NonNullable<VariantProps<typeof controlVariants>["size"]>;
 
 export function useFieldIds(id: string | undefined, label: string | undefined) {
   const generatedId = React.useId();
   const fieldId = id ?? (label ? `${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${generatedId}` : generatedId);
   return { fieldId, messageId: `${fieldId}-message` };
+}
+
+export function FieldLabel({
+  htmlFor,
+  required,
+  children,
+}: {
+  htmlFor: string;
+  required?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <label htmlFor={htmlFor} className="text-small font-semibold text-ink">
+      {children}
+      {required && (
+        <span aria-hidden className="ml-0.5 text-red">
+          *
+        </span>
+      )}
+    </label>
+  );
+}
+
+export function FieldMessage({ id, error, helperText }: { id: string; error?: string; helperText?: string }) {
+  if (error) {
+    return (
+      <p id={id} role="alert" className="text-small font-semibold text-red">
+        {error}
+      </p>
+    );
+  }
+  if (helperText) {
+    return (
+      <p id={id} className="text-small text-muted">
+        {helperText}
+      </p>
+    );
+  }
+  return null;
 }
 
 export function FormField({
@@ -39,25 +91,12 @@ export function FormField({
   return (
     <div className={cn("flex w-full flex-col gap-1.5 text-left", className)}>
       {label && (
-        <label htmlFor={fieldId} className="text-small font-semibold text-ink">
+        <FieldLabel htmlFor={fieldId} required={required}>
           {label}
-          {required && (
-            <span aria-hidden className="ml-0.5 text-danger">
-              *
-            </span>
-          )}
-        </label>
+        </FieldLabel>
       )}
       {children}
-      {error ? (
-        <p id={messageId} role="alert" className="text-small font-medium text-danger">
-          {error}
-        </p>
-      ) : helperText ? (
-        <p id={messageId} className="text-small text-ink-muted">
-          {helperText}
-        </p>
-      ) : null}
+      <FieldMessage id={messageId} error={error} helperText={helperText} />
     </div>
   );
 }

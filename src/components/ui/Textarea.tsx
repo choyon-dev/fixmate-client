@@ -1,15 +1,16 @@
 import React from "react";
 import { cn } from "@/lib/utils";
-import { FormField, controlBorder, controlStyles, useFieldIds } from "@/components/ui/FormField";
+import { FormField, controlVariants, useFieldIds } from "@/components/ui/FormField";
 
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   helperText?: string;
   error?: string;
+  fieldClassName?: string;
 }
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, label, helperText, error, id, required, rows = 4, ...props }, ref) => {
+  ({ className, fieldClassName, label, helperText, error, id, required, rows = 4, ...props }, ref) => {
     const { fieldId, messageId } = useFieldIds(id, label);
     const hasMessage = Boolean(error || helperText);
 
@@ -21,6 +22,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         helperText={helperText}
         error={error}
         required={required}
+        className={fieldClassName}
       >
         <textarea
           ref={ref}
@@ -29,7 +31,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={hasMessage ? messageId : undefined}
-          className={cn(controlStyles, controlBorder(error), "min-h-28 resize-y px-3.5 py-3", className)}
+          className={cn(controlVariants({ invalid: Boolean(error) }), "h-auto min-h-28 resize-y py-3", className)}
           {...props}
         />
       </FormField>

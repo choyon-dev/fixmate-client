@@ -1,17 +1,19 @@
 import React from "react";
 import { cn } from "@/lib/utils";
-import { FormField, controlBorder, controlStyles, useFieldIds } from "@/components/ui/FormField";
+import { FormField, controlVariants, useFieldIds, type ControlSize } from "@/components/ui/FormField";
 
-export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   label?: string;
   helperText?: string;
   error?: string;
   leadingIcon?: React.ReactNode;
   trailingIcon?: React.ReactNode;
+  size?: ControlSize;
+  fieldClassName?: string;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, helperText, error, leadingIcon, trailingIcon, id, required, ...props }, ref) => {
+  ({ className, fieldClassName, label, helperText, error, leadingIcon, trailingIcon, size, id, required, ...props }, ref) => {
     const { fieldId, messageId } = useFieldIds(id, label);
     const hasMessage = Boolean(error || helperText);
 
@@ -23,10 +25,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         helperText={helperText}
         error={error}
         required={required}
+        className={fieldClassName}
       >
         <div className="relative flex items-center">
           {leadingIcon && (
-            <span aria-hidden className="pointer-events-none absolute left-3.5 flex text-ink-muted">
+            <span aria-hidden className="pointer-events-none absolute left-4 flex text-muted [&_svg]:size-5">
               {leadingIcon}
             </span>
           )}
@@ -37,16 +40,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={error ? true : undefined}
             aria-describedby={hasMessage ? messageId : undefined}
             className={cn(
-              controlStyles,
-              controlBorder(error),
-              "h-12 px-3.5",
-              leadingIcon && "pl-10",
-              trailingIcon && "pr-10",
+              controlVariants({ invalid: Boolean(error), size }),
+              leadingIcon && "pl-11.5",
+              trailingIcon && "pr-11.5",
               className
             )}
             {...props}
           />
-          {trailingIcon && <span className="absolute right-3.5 flex text-ink-muted">{trailingIcon}</span>}
+          {trailingIcon && <span className="absolute right-4 flex text-muted [&_svg]:size-5">{trailingIcon}</span>}
         </div>
       </FormField>
     );

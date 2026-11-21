@@ -4,6 +4,7 @@ import { ThemeToggle } from "@/context/ThemeContext";
 import { Container } from "@/components/ui/Container";
 import { FoundationSections } from "./_parts/FoundationSections";
 import { ActionSections } from "./_parts/ActionSections";
+import { FormSections } from "./_parts/FormSections";
 
 export const metadata: Metadata = {
   title: "Component kit | FixMate",
@@ -29,6 +30,7 @@ export default function KitPage() {
       </header>
       <FoundationSections />
       <ActionSections />
+      <FormSections />
     </Container>
   );
 }
