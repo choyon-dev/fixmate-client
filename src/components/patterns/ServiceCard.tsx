@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, House, Store } from "lucide-react";
+import { Clock } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card, CardBody, CardFooter, CardMedia, CardMediaBadge, CardTitle } from "@/components/ui/Card";
@@ -14,6 +14,7 @@ import { TechnicianSummary } from "@/components/patterns/TechnicianSummary";
 import type { Service } from "@/lib/api";
 import { CategoryIcon } from "@/lib/icons";
 import { findCategory, useCategories } from "@/lib/useCategories";
+import { findServiceMode, useFilterOptions } from "@/lib/useFilterOptions";
 
 function MetaItem({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -27,7 +28,8 @@ function MetaItem({ icon, children }: { icon: React.ReactNode; children: React.R
 export function ServiceCard({ service }: { service: Service }) {
   const { categories } = useCategories();
   const category = findCategory(categories, service.category);
-  const isHomeVisit = service.serviceMode === "Home Visit";
+  const { options } = useFilterOptions();
+  const mode = findServiceMode(options, service.serviceMode);
   const href = `/services/${service._id}`;
 
   return (
@@ -43,9 +45,7 @@ export function ServiceCard({ service }: { service: Service }) {
       </CardMedia>
       <CardBody inset="framed">
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-small text-muted">
-          <MetaItem icon={isHomeVisit ? <House aria-hidden /> : <Store aria-hidden />}>
-            {isHomeVisit ? "Home visit" : "Shop drop-off"}
-          </MetaItem>
+          <MetaItem icon={<CategoryIcon name={mode?.icon} aria-hidden />}>{mode?.label ?? service.serviceMode}</MetaItem>
           {service.estimatedDuration && <MetaItem icon={<Clock aria-hidden />}>{service.estimatedDuration}</MetaItem>}
         </div>
         <CardTitle className="line-clamp-2 text-[1.375rem] leading-tight">
