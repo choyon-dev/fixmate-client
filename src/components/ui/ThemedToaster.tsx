@@ -13,10 +13,10 @@ export function ThemedToaster() {
       toastOptions={{
         className: "font-sans",
         style: {
-          background: "var(--sheet)",
+          background: "var(--surface)",
           color: "var(--ink)",
           border: "1px solid var(--line)",
-          borderRadius: "12px",
+          borderRadius: "16px",
         },
       }}
     />

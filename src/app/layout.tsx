@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Bangla, Hind_Siliguri } from "next/font/google";
+import { Baloo_Da_2, Hind_Siliguri } from "next/font/google";
 import { ThemedToaster } from "@/components/ui/ThemedToaster";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
-const anekBangla = Anek_Bangla({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-anek",
+const balooDa = Baloo_Da_2({
+  subsets: ["latin", "bengali"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-baloo",
   display: "swap",
 });
 
 const hindSiliguri = Hind_Siliguri({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  subsets: ["latin", "bengali"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-hind",
   display: "swap",
 });
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F8F5" },
-    { media: "(prefers-color-scheme: dark)", color: "#111B18" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0C1813" },
   ],
 };
 
@@ -43,7 +43,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${anekBangla.variable} ${hindSiliguri.variable}`}
+      className={`${balooDa.variable} ${hindSiliguri.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

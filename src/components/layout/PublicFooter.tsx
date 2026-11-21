@@ -24,7 +24,7 @@ const socialLinks = [
 
 export function PublicFooter() {
   return (
-    <footer className="bg-deep text-on-deep [--action:var(--on-deep)]">
+    <footer className="bg-deep text-on-deep">
       <Container className="pb-8 pt-16 sm:pt-20">
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-12">
           <div className="col-span-2 flex max-w-sm flex-col gap-4 lg:col-span-4">
