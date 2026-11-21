@@ -7,6 +7,7 @@ import { ActionSections } from "./_parts/ActionSections";
 import { FormSections } from "./_parts/FormSections";
 import { FeedbackSections } from "./_parts/FeedbackSections";
 import { CardSections } from "./_parts/CardSections";
+import { PatternSections } from "./_parts/PatternSections";
 
 export const metadata: Metadata = {
   title: "Component kit | FixMate",
@@ -35,6 +36,7 @@ export default function KitPage() {
       <FormSections />
       <FeedbackSections />
       <CardSections />
+      <PatternSections />
     </Container>
   );
 }

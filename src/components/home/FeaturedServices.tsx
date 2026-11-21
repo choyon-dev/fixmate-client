@@ -6,7 +6,7 @@ import { ArrowRight, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Section, SectionHeader } from "@/components/ui/Container";
-import { ServiceCard, ServiceCardSkeleton } from "@/components/services/ServiceCard";
+import { ServiceCard, ServiceCardSkeleton } from "@/components/patterns/ServiceCard";
 import { api, type Service } from "@/lib/api";
 
 type LoadState = { status: "loading" } | { status: "error" } | { status: "ready"; services: Service[] };

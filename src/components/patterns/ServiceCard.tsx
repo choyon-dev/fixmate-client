@@ -1,0 +1,89 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Clock, House, Store } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
+import { ButtonLink } from "@/components/ui/Button";
+import { Card, CardBody, CardFooter, CardMedia, CardMediaBadge, CardTitle } from "@/components/ui/Card";
+import { Price } from "@/components/ui/Price";
+import { Rating } from "@/components/ui/Rating";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { TechnicianSummary } from "@/components/patterns/TechnicianSummary";
+import type { Service } from "@/lib/api";
+import { CategoryIcon } from "@/lib/icons";
+import { findCategory, useCategories } from "@/lib/useCategories";
+
+function MetaItem({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 [&_svg]:size-4.5">
+      {icon}
+      {children}
+    </span>
+  );
+}
+
+export function ServiceCard({ service }: { service: Service }) {
+  const { categories } = useCategories();
+  const category = findCategory(categories, service.category);
+  const isHomeVisit = service.serviceMode === "Home Visit";
+  const href = `/services/${service._id}`;
+
+  return (
+    <Card variant="framed" as="article" fullHeight>
+      <CardMedia framed>
+        <Image src={service.image} alt="" fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw" />
+        <CardMediaBadge>
+          <Badge tone="overlay">
+            {category && <CategoryIcon name={category.icon} aria-hidden />}
+            {category?.label ?? service.category}
+          </Badge>
+        </CardMediaBadge>
+      </CardMedia>
+      <CardBody inset="framed">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-small text-muted">
+          <MetaItem icon={isHomeVisit ? <House aria-hidden /> : <Store aria-hidden />}>
+            {isHomeVisit ? "Home visit" : "Shop drop-off"}
+          </MetaItem>
+          {service.estimatedDuration && <MetaItem icon={<Clock aria-hidden />}>{service.estimatedDuration}</MetaItem>}
+        </div>
+        <CardTitle className="line-clamp-2 text-[1.375rem] leading-tight">
+          <Link href={href} className="rounded-control hover:text-brand">
+            {service.title}
+          </Link>
+        </CardTitle>
+        <div className="flex items-center justify-between gap-3">
+          <TechnicianSummary name={service.technicianName ?? "FixMate technician"} area={service.serviceArea} />
+          <Rating value={service.averageRating ?? 0} count={service.reviewCount ?? 0} size="sm" />
+        </div>
+        <CardFooter>
+          <Price amount={service.basePrice} label="Starting at" />
+          <ButtonLink href={href} variant="secondary" size="sm" aria-label={`View details for ${service.title}`}>
+            View details
+          </ButtonLink>
+        </CardFooter>
+      </CardBody>
+    </Card>
+  );
+}
+
+export function ServiceCardSkeleton() {
+  return (
+    <div aria-hidden className="flex h-full flex-col gap-3 rounded-[24px] border-2 border-line p-2.5">
+      <Skeleton className="aspect-[4/3] rounded-2xl" />
+      <div className="flex flex-col gap-3 px-2 pb-1.5 pt-2">
+        <Skeleton shape="line" className="w-2/5" />
+        <Skeleton shape="line" className="h-6 w-4/5" />
+        <div className="flex items-center gap-2.5">
+          <Skeleton shape="circle" className="size-9.5" />
+          <Skeleton shape="line" className="w-1/3" />
+        </div>
+        <div className="mt-2 flex items-center justify-between border-t-2 border-dotted border-line pt-3.5">
+          <Skeleton shape="line" className="h-8 w-20" />
+          <Skeleton className="h-9.5 w-28 rounded-[10px]" />
+        </div>
+      </div>
+    </div>
+  );
+}
