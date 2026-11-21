@@ -10,3 +10,31 @@ export function HeroPanel({ children, className }: { children: React.ReactNode; 
     </div>
   );
 }
+
+export function HeroIntro({
+  kicker,
+  kickerLang,
+  title,
+  titleId,
+  lede,
+}: {
+  kicker?: string;
+  kickerLang?: string;
+  title: string;
+  titleId?: string;
+  lede?: string;
+}) {
+  return (
+    <div className="flex flex-col">
+      {kicker && (
+        <p lang={kickerLang} className="text-[1.125rem] font-medium text-yellow">
+          {kicker}
+        </p>
+      )}
+      <h1 id={titleId} className="mt-2.5 font-head text-display font-extrabold text-on-deep">
+        {title}
+      </h1>
+      {lede && <p className="mt-4.5 max-w-[46ch] text-[1.125rem] text-on-deep-muted">{lede}</p>}
+    </div>
+  );
+}

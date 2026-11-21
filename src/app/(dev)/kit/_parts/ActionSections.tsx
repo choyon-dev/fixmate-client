@@ -8,6 +8,7 @@ import { Rating } from "@/components/ui/Rating";
 import { Price } from "@/components/ui/Price";
 import { Logo } from "@/components/ui/Logo";
 import { PatternStrip } from "@/components/ui/PatternStrip";
+import { TextLink } from "@/components/ui/TextLink";
 import { KitRow, KitSection } from "./KitSection";
 
 const statuses: JobStatus[] = ["requested", "accepted", "in-progress", "completed", "rejected", "cancelled", "paid", "unpaid", "pending", "approved"];
@@ -34,6 +35,7 @@ export function ActionSections() {
           <ButtonLink href="#buttons" variant="secondary" rightIcon={<ArrowRight aria-hidden className="size-4" />}>
             Link styled as button
           </ButtonLink>
+          <TextLink href="#buttons">View all services</TextLink>
         </KitRow>
         <KitRow label="States: loading, disabled">
           <Button isLoading>Paying</Button>

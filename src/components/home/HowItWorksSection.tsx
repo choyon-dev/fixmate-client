@@ -1,35 +1,48 @@
 import React from "react";
 import { Section, SectionHeader } from "@/components/ui/Container";
-import { StepList } from "@/components/repair/StatusTrack";
+import { StepCard, type StepAccent } from "@/components/patterns/StepCard";
+import type { JobStatus } from "@/components/ui/Badge";
 
-const steps = [
+const steps: { title: string; description: string; status: JobStatus; accent: StepAccent }[] = [
   {
-    label: "Find a service",
-    description: "Search by device or problem, compare starting prices and pick a technician near you.",
+    title: "Find a service",
+    description: "Search for your device or problem and pick a technician near you.",
+    status: "requested",
+    accent: "yellow",
   },
   {
-    label: "Send a request",
-    description: "Choose a date, add your address and describe what is wrong in a few words.",
+    title: "Send a request",
+    description: "Choose a date, add your address and tell them what is wrong.",
+    status: "accepted",
+    accent: "red",
   },
   {
-    label: "Technician fixes it",
-    description: "They accept the job, visit you or take the device in, and update the status as they work.",
+    title: "Technician fixes it",
+    description: "At your home or their shop, with updates as the work goes on.",
+    status: "in-progress",
+    accent: "green",
   },
   {
-    label: "Pay after completion",
-    description: "Pay by card once the job is marked complete. Your receipt stays in your account.",
+    title: "Pay after completion",
+    description: "Pay by card once it is fixed. Your invoice stays in your account.",
+    status: "paid",
+    accent: "solid",
   },
 ];
 
 export function HowItWorksSection() {
   return (
-    <Section id="how-it-works" aria-labelledby="how-it-works-title" className="scroll-mt-16 border-y border-line">
+    <Section id="how-it-works" tone="sunken" aria-labelledby="how-it-works-title" className="scroll-mt-16">
       <SectionHeader
         id="how-it-works-title"
         title="How FixMate works"
-        description="Every repair follows the same four steps, and you can see which one your job is on at any time."
+        description="Four simple steps. Your booking always shows which one it is on."
       />
-      <StepList steps={steps} />
+      <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {steps.map((step, index) => (
+          <StepCard key={step.title} number={index + 1} {...step} />
+        ))}
+      </ol>
     </Section>
   );
 }

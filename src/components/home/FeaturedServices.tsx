@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Wrench } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Wrench } from "lucide-react";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Section, SectionHeader } from "@/components/ui/Container";
+import { TextLink } from "@/components/ui/TextLink";
 import { ServiceCard, ServiceCardSkeleton } from "@/components/patterns/ServiceCard";
 import { api, type Service } from "@/lib/api";
 
@@ -39,20 +39,12 @@ export function FeaturedServices() {
   }, []);
 
   return (
-    <Section aria-labelledby="latest-services-title" className="pt-0">
+    <Section aria-labelledby="latest-services-title">
       <SectionHeader
         id="latest-services-title"
         title="Latest services"
-        description="Newly approved repairs from technicians across Dhaka, with the starting price shown upfront."
-        action={
-          <Link
-            href="/services"
-            className="inline-flex h-11 items-center gap-2 rounded-control text-small font-semibold text-action hover:text-action-hover"
-          >
-            View all services
-            <ArrowRight aria-hidden className="size-4" />
-          </Link>
-        }
+        description="Freshly approved repairs from technicians around Dhaka."
+        action={<TextLink href="/services">View all services</TextLink>}
       />
 
       {state.status === "error" ? (
@@ -67,17 +59,13 @@ export function FeaturedServices() {
         />
       ) : state.status === "ready" && state.services.length === 0 ? (
         <EmptyState
-          icon={<Wrench aria-hidden />}
+          icon={<Wrench />}
           title="No services yet"
-          description="Technicians are adding their services now. Check back soon, or join as a technician."
-          action={
-            <Link href="/sign-up?role=technician" className="text-small font-semibold text-action hover:text-action-hover">
-              Join as a technician
-            </Link>
-          }
+          description="Technicians are adding their services now. Check back soon, or list your own."
+          action={<ButtonLink href="/sign-up?role=technician">Join as a technician</ButtonLink>}
         />
       ) : (
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy={state.status === "loading"}>
+        <ul className="grid gap-5.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6.5" aria-busy={state.status === "loading"}>
           {state.status === "loading"
             ? Array.from({ length: 6 }, (_, index) => (
                 <li key={index}>
