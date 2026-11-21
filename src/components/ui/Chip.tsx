@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -65,5 +67,38 @@ export function ChipLink({ active, outlined, size, icon, className, children, ..
       {icon}
       {children}
     </Link>
+  );
+}
+
+export function RemovableChip({
+  label,
+  removeLabel,
+  onRemove,
+  className,
+}: {
+  label: string;
+  removeLabel: string;
+  onRemove: () => void;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex h-9 shrink-0 items-center gap-1 rounded-full border-2 border-brand bg-brand-soft pl-3.5 pr-1 text-small font-semibold text-brand",
+        className
+      )}
+    >
+      {label}
+      <button
+        type="button"
+        onClick={onRemove}
+        aria-label={removeLabel}
+        className="grid size-7 place-items-center rounded-full transition-colors hover:bg-brand hover:text-on-brand"
+      >
+        <svg aria-hidden viewBox="0 0 24 24" className="size-3.5 fill-none stroke-current" strokeWidth={2.5} strokeLinecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </span>
   );
 }

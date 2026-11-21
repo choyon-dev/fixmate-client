@@ -13,6 +13,9 @@ import { Modal } from "@/components/ui/Modal";
 import { Pagination } from "@/components/ui/Pagination";
 import { SegmentedControl, TabPanel, Tabs } from "@/components/ui/Tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/Table";
+import { SearchField } from "@/components/ui/SearchField";
+import { RemovableChip } from "@/components/ui/Chip";
+import { Sheet } from "@/components/ui/Sheet";
 import { KitRow, KitSection } from "./KitSection";
 
 export function FeedbackSections() {
@@ -20,6 +23,9 @@ export function FeedbackSections() {
   const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(2);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [chips, setChips] = useState(["Air conditioner", "Home visit"]);
 
   return (
     <>
@@ -56,6 +62,28 @@ export function FeedbackSections() {
         </KitRow>
         <KitRow label="Pagination">
           <Pagination page={page} totalPages={8} onPageChange={setPage} />
+        </KitRow>
+      </KitSection>
+
+      <KitSection id="search" title="Search and filter controls">
+        <KitRow label="Search field (searches 400ms after typing stops; Enter searches now)">
+          <SearchField label="Search repairs" placeholder="Search repairs" value={query} onSearch={setQuery} className="w-full max-w-md" />
+          <span className="text-small text-muted">Last search: {query || "none"}</span>
+        </KitRow>
+        <KitRow label="Removable chips">
+          {chips.map((chip) => (
+            <RemovableChip key={chip} label={chip} removeLabel={`Remove ${chip} filter`} onRemove={() => setChips(chips.filter((item) => item !== chip))} />
+          ))}
+          {chips.length === 0 && (
+            <Button variant="ghost" size="sm" onClick={() => setChips(["Air conditioner", "Home visit"])}>
+              Restore chips
+            </Button>
+          )}
+        </KitRow>
+        <KitRow label="Bottom sheet">
+          <Button variant="secondary" onClick={() => setIsSheetOpen(true)}>
+            Open sheet
+          </Button>
         </KitRow>
       </KitSection>
 
@@ -172,6 +200,19 @@ export function FeedbackSections() {
           </TableBody>
         </Table>
       </KitSection>
+
+      <Sheet
+        isOpen={isSheetOpen}
+        onClose={() => setIsSheetOpen(false)}
+        title="Filters"
+        footer={
+          <Button fullWidth size="lg" onClick={() => setIsSheetOpen(false)}>
+            Show results
+          </Button>
+        }
+      >
+        <p className="text-base text-muted">Filter controls go here.</p>
+      </Sheet>
 
       <Modal
         isOpen={isModalOpen}
