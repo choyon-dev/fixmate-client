@@ -53,7 +53,7 @@ const twMerge = extendTailwindMerge({
       font: ["head"],
       ease: ["settle"],
       container: ["page"],
-      animate: ["fade-in", "rise-in", "slide-in-right", "shimmer"],
+      animate: ["fade-in", "rise-in", "slide-in-right", "shimmer", "strike"],
     },
   },
 });

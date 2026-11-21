@@ -9,7 +9,7 @@ import { StepCard } from "@/components/patterns/StepCard";
 import { StatChip } from "@/components/patterns/StatChip";
 import { FeatureItem } from "@/components/patterns/FeatureItem";
 import { HeroIntro } from "@/components/patterns/HeroIntro";
-import { Motif, MotifHeading } from "@/components/patterns/MotifHeading";
+import { StrikeHeading } from "@/components/patterns/StrikeHeading";
 import { VideoFrame } from "@/components/patterns/VideoFrame";
 import { CtaBand } from "@/components/patterns/CtaBand";
 import type { Service } from "@/lib/api";
@@ -60,19 +60,8 @@ export function PatternSections() {
         </div>
       </KitSection>
 
-      <KitSection id="motif-heading" title="Motif heading">
-        <MotifHeading
-          lines={[
-            { text: "Good technicians,", shape: "dot" },
-            { text: "fair prices,", shape: "arch" },
-            { text: "pay when it works.", shape: "diamond" },
-          ]}
-        />
-        <KitRow label="Motifs from the rickshaw strip">
-          <Motif shape="dot" className="size-8" />
-          <Motif shape="arch" className="size-8" />
-          <Motif shape="diamond" className="size-8" />
-        </KitRow>
+      <KitSection id="strike-heading" title="Strike heading">
+        <StrikeHeading problems={["Cracked", "leaking", "dead", "noisy"]} resolution="Consider it fixed." />
       </KitSection>
 
       <KitSection id="service-patterns" title="Service and category patterns">
