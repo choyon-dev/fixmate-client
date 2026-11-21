@@ -13,9 +13,9 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main" className="flex-1">
         <HeroSection />
-        <FeaturedServices />
-        <HowItWorksSection />
         <CategoryGrid />
+        <HowItWorksSection />
+        <FeaturedServices />
         <TechnicianBand />
       </main>
       <SiteFooter />

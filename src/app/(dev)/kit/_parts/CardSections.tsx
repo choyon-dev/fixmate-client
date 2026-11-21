@@ -4,6 +4,7 @@ import { ArrowRight, Smartphone } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card, CardBody, CardFooter, CardMedia, CardMediaBadge, CardText, CardTitle } from "@/components/ui/Card";
+import { CardGrid } from "@/components/ui/CardGrid";
 import { Section, SectionHeader } from "@/components/ui/Container";
 import { Price } from "@/components/ui/Price";
 import { KitSection } from "./KitSection";
@@ -54,6 +55,24 @@ export function CardSections() {
             </CardBody>
           </Card>
         </div>
+      </KitSection>
+
+      <KitSection id="card-grid" title="Card grid">
+        <p className="text-small text-muted">Grid on tablet and desktop. On phones it becomes a swipeable rail that shows a peek of the next card.</p>
+        <CardGrid
+          mobile="rail"
+          label="Example cards"
+          items={["First", "Second", "Third", "Fourth"]}
+          getKey={(item) => item}
+          renderItem={(item) => (
+            <Card variant="interactive" fullHeight>
+              <CardBody>
+                <CardTitle>{item} card</CardTitle>
+                <CardText>Same height as its neighbours.</CardText>
+              </CardBody>
+            </Card>
+          )}
+        />
       </KitSection>
 
       <KitSection id="sections" title="Section tones">

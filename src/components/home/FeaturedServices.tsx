@@ -6,6 +6,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Section, SectionHeader } from "@/components/ui/Container";
 import { TextLink } from "@/components/ui/TextLink";
+import { CardGrid } from "@/components/ui/CardGrid";
 import { ServiceCard, ServiceCardSkeleton } from "@/components/patterns/ServiceCard";
 import { api, type Service } from "@/lib/api";
 
@@ -65,19 +66,14 @@ export function FeaturedServices() {
           action={<ButtonLink href="/sign-up?role=technician">Join as a technician</ButtonLink>}
         />
       ) : (
-        <ul className="grid gap-5.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6.5" aria-busy={state.status === "loading"}>
-          {state.status === "loading"
-            ? Array.from({ length: 6 }, (_, index) => (
-                <li key={index}>
-                  <ServiceCardSkeleton />
-                </li>
-              ))
-            : state.services.map((service) => (
-                <li key={service._id}>
-                  <ServiceCard service={service} />
-                </li>
-              ))}
-        </ul>
+        <CardGrid
+          mobile="rail"
+          label="Latest services"
+          busy={state.status === "loading"}
+          items={state.status === "ready" ? state.services : Array.from({ length: 6 }, () => null)}
+          getKey={(service, index) => service?._id ?? index}
+          renderItem={(service) => (service ? <ServiceCard service={service} /> : <ServiceCardSkeleton />)}
+        />
       )}
     </Section>
   );

@@ -55,7 +55,9 @@ export function ServiceCard({ service }: { service: Service }) {
         </CardTitle>
         <div className="flex items-center justify-between gap-3">
           <TechnicianSummary name={service.technicianName ?? "FixMate technician"} area={service.serviceArea} />
-          <Rating value={service.averageRating ?? 0} count={service.reviewCount ?? 0} size="sm" />
+          {(service.reviewCount ?? 0) > 0 && (
+            <Rating value={service.averageRating ?? 0} count={service.reviewCount ?? 0} size="sm" />
+          )}
         </div>
         <CardFooter>
           <Price amount={service.basePrice} label="Starting at" />
