@@ -225,6 +225,14 @@
   padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.25rem);
 }
 
+@utility pt-section {
+  padding-top: clamp(3.5rem, 2.5rem + 4vw, 6.25rem);
+}
+
+@utility pb-section {
+  padding-bottom: clamp(3.5rem, 2.5rem + 4vw, 6.25rem);
+}
+
 @utility px-gutter {
   padding-inline: 1.25rem;
   @media (width >= 64rem) {
