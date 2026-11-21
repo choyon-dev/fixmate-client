@@ -11,12 +11,13 @@ export function ThemedToaster() {
       position="bottom-right"
       closeButton
       toastOptions={{
-        className: "font-sans",
-        style: {
-          background: "var(--surface)",
-          color: "var(--ink)",
-          border: "1px solid var(--line)",
-          borderRadius: "16px",
+        unstyled: false,
+        classNames: {
+          toast: "!rounded-2xl !border-0 !bg-deep !text-on-deep !font-sans !text-base !shadow-lift",
+          description: "!text-on-deep-muted",
+          icon: "!text-yellow",
+          closeButton: "!bg-deep !text-on-deep !border-deep-line",
+          actionButton: "!bg-yellow !text-on-yellow !font-semibold",
         },
       }}
     />

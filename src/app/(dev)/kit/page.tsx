@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { FoundationSections } from "./_parts/FoundationSections";
 import { ActionSections } from "./_parts/ActionSections";
 import { FormSections } from "./_parts/FormSections";
+import { FeedbackSections } from "./_parts/FeedbackSections";
 
 export const metadata: Metadata = {
   title: "Component kit | FixMate",
@@ -31,6 +32,7 @@ export default function KitPage() {
       <FoundationSections />
       <ActionSections />
       <FormSections />
+      <FeedbackSections />
     </Container>
   );
 }
