@@ -1,6 +1,6 @@
 import React from "react";
-import { PublicNavbar } from "@/components/layout/PublicNavbar";
-import { PublicFooter } from "@/components/layout/PublicFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { HeroSection } from "@/components/home/HeroSection";
 import { FeaturedServices } from "@/components/home/FeaturedServices";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
@@ -10,7 +10,7 @@ import { TechnicianBand } from "@/components/home/TechnicianBand";
 export default function HomePage() {
   return (
     <div className="flex min-h-dvh flex-col">
-      <PublicNavbar />
+      <SiteHeader />
       <main id="main" className="flex-1">
         <HeroSection />
         <FeaturedServices />
@@ -18,7 +18,7 @@ export default function HomePage() {
         <CategoryGrid />
         <TechnicianBand />
       </main>
-      <PublicFooter />
+      <SiteFooter />
     </div>
   );
 }

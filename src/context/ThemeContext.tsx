@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 import { Sun, Moon } from "lucide-react";
+import { IconButton } from "@/components/ui/Button";
 
 type Theme = "light" | "dark";
 
@@ -83,18 +84,16 @@ export function useTheme() {
   return context;
 }
 
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle({ className }: { className?: string }) {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
 
   return (
-    <button
-      type="button"
+    <IconButton
+      label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={toggleTheme}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className={`inline-flex size-11 items-center justify-center rounded-control text-ink-muted transition-colors duration-150 hover:bg-sunken hover:text-ink ${className}`}
-    >
-      {isDark ? <Sun aria-hidden className="size-[18px]" /> : <Moon aria-hidden className="size-[18px]" />}
-    </button>
+      className={className}
+      icon={isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
+    />
   );
 }

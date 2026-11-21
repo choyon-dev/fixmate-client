@@ -1,12 +1,12 @@
 import React from "react";
 
 export const footerLinkStyles =
-  "inline-flex min-h-8 items-center rounded-control text-small text-on-deep-muted transition-colors hover:text-on-deep";
+  "inline-flex min-h-9 items-center rounded-control text-base text-on-deep-muted transition-colors hover:text-yellow";
 
 export function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-3">
-      <h2 className="text-small font-semibold text-on-deep">{title}</h2>
+    <div className="flex flex-col gap-2.5">
+      <h2 className="font-head text-[1.125rem] font-bold text-on-deep">{title}</h2>
       {children}
     </div>
   );

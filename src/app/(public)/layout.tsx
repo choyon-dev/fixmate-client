@@ -1,6 +1,6 @@
 import React from "react";
-import { PublicNavbar } from "@/components/layout/PublicNavbar";
-import { PublicFooter } from "@/components/layout/PublicFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 
 export default function PublicLayout({
   children,
@@ -9,9 +9,9 @@ export default function PublicLayout({
 }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <PublicNavbar />
+      <SiteHeader />
       <main id="main" className="flex-1">{children}</main>
-      <PublicFooter />
+      <SiteFooter />
     </div>
   );
 }
