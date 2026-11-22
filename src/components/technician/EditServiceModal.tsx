@@ -10,21 +10,7 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
 import { api, uploadToImgBB, type Service, type ApiResponse } from "@/lib/api";
-
-const CATEGORY_OPTIONS = [
-  { value: "Smartphone", label: "Smartphone" },
-  { value: "Laptop & PC", label: "Laptop & PC" },
-  { value: "AC", label: "Air Conditioner (AC)" },
-  { value: "Refrigerator", label: "Refrigerator" },
-  { value: "TV", label: "Television (TV)" },
-  { value: "Washing Machine", label: "Washing Machine" },
-  { value: "Electrical", label: "Electrical" },
-];
-
-const SERVICE_MODE_OPTIONS = [
-  { value: "Home Visit", label: "Home Visit (Technician visits client)" },
-  { value: "Shop Drop-off", label: "Shop Drop-off (Client drops off device)" },
-];
+import { useFilterOptions } from "@/lib/useFilterOptions";
 
 interface EditServiceModalProps {
   isOpen: boolean;
@@ -42,8 +28,11 @@ export function EditServiceModal({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("AC");
-  const [serviceMode, setServiceMode] = useState("Home Visit");
+  const { options } = useFilterOptions();
+  const categoryOptions = options?.categories.map(({ value, label }) => ({ value, label })) ?? [];
+  const serviceModeOptions = options?.serviceModes.map(({ value, label }) => ({ value, label })) ?? [];
+  const [category, setCategory] = useState(service?.category ?? "");
+  const [serviceMode, setServiceMode] = useState(service?.serviceMode ?? "");
   const [serviceArea, setServiceArea] = useState("");
   const [basePrice, setBasePrice] = useState("");
   const [estimatedDuration, setEstimatedDuration] = useState("");
@@ -57,8 +46,8 @@ export function EditServiceModal({
   if (service && service !== syncedService) {
     setSyncedService(service);
     setTitle(service.title || "");
-    setCategory(service.category || "AC");
-    setServiceMode(service.serviceMode || "Home Visit");
+    setCategory(service.category);
+    setServiceMode(service.serviceMode);
     setServiceArea(service.serviceArea || "");
     setBasePrice(String(service.basePrice || ""));
     setEstimatedDuration(service.estimatedDuration || "");
@@ -83,9 +72,7 @@ export function EditServiceModal({
       setImage(url);
       toast.success("Image uploaded to ImgBB successfully");
     } catch {
-      const preview = URL.createObjectURL(file);
-      setImage(preview);
-      toast.success("Image loaded for preview");
+      toast.error("The photo could not be uploaded. Paste an image link instead.");
     } finally {
       setIsUploadingImage(false);
     }
@@ -194,7 +181,7 @@ export function EditServiceModal({
               label="Category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              options={CATEGORY_OPTIONS}
+              options={categoryOptions}
             />
           </div>
 
@@ -203,7 +190,7 @@ export function EditServiceModal({
               label="Service Mode"
               value={serviceMode}
               onChange={(e) => setServiceMode(e.target.value)}
-              options={SERVICE_MODE_OPTIONS}
+              options={serviceModeOptions}
             />
           </div>
 

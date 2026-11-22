@@ -2,6 +2,7 @@ export interface FilterOption {
   value: string;
   label: string;
   icon?: string;
+  defaultImage?: string;
   serviceCount?: number;
 }
 

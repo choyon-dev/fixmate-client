@@ -128,16 +128,21 @@ export function CompleteJobModal({
 
         <div>
           <Input
-            label="Final Amount to Charge (USD)"
+            label="Final amount to charge (USD)"
             type="number"
             min="1"
+            max={booking.maxFinalAmount}
             step="1"
             value={finalAmount}
             onChange={(e) => setFinalAmount(e.target.value)}
             placeholder="e.g. 75"
             required
             leadingIcon={<DollarSign className="size-4" />}
-            helperText="Customer will pay this exact amount via Stripe Checkout."
+            helperText={
+              booking.maxFinalAmount
+                ? `The customer pays this amount. Up to ${formatPrice(booking.maxFinalAmount)} for this service.`
+                : "The customer pays this amount."
+            }
           />
         </div>
       </form>

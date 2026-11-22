@@ -19,39 +19,20 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
 import { api, uploadToImgBB, type Service, type ApiResponse } from "@/lib/api";
-
-const CATEGORY_OPTIONS = [
-  { value: "Smartphone", label: "Smartphone" },
-  { value: "Laptop & PC", label: "Laptop & PC" },
-  { value: "AC", label: "Air Conditioner (AC)" },
-  { value: "Refrigerator", label: "Refrigerator" },
-  { value: "TV", label: "Television (TV)" },
-  { value: "Washing Machine", label: "Washing Machine" },
-  { value: "Electrical", label: "Electrical" },
-];
-
-const SERVICE_MODE_OPTIONS = [
-  { value: "Home Visit", label: "Home Visit (Technician visits client)" },
-  { value: "Shop Drop-off", label: "Shop Drop-off (Client drops off device)" },
-];
-
-const DEFAULT_IMAGE_BY_CATEGORY: Record<string, string> = {
-  Smartphone: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80",
-  "Laptop & PC": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80",
-  AC: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80",
-  Refrigerator: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=800&q=80",
-  TV: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80",
-  "Washing Machine": "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80",
-  Electrical: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80",
-};
+import { useFilterOptions } from "@/lib/useFilterOptions";
 
 export default function AddServicePage() {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("AC");
-  const [serviceMode, setServiceMode] = useState("Home Visit");
+  const { options } = useFilterOptions();
+  const categoryOptions = options?.categories.map(({ value, label }) => ({ value, label })) ?? [];
+  const serviceModeOptions = options?.serviceModes.map(({ value, label }) => ({ value, label })) ?? [];
+  const [chosenCategory, setCategory] = useState("");
+  const [chosenServiceMode, setServiceMode] = useState("");
+  const category = chosenCategory || categoryOptions[0]?.value || "";
+  const serviceMode = chosenServiceMode || serviceModeOptions[0]?.value || "";
   const [serviceArea, setServiceArea] = useState("");
   const [basePrice, setBasePrice] = useState("");
   const [estimatedDuration, setEstimatedDuration] = useState("");
@@ -61,12 +42,8 @@ export default function AddServicePage() {
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleCategoryChange = (newCat: string) => {
-    setCategory(newCat);
-    if (!image || Object.values(DEFAULT_IMAGE_BY_CATEGORY).includes(image)) {
-      setImage(DEFAULT_IMAGE_BY_CATEGORY[newCat] || "");
-    }
-  };
+  const categoryDefaultImage = options?.categories.find((option) => option.value === category)?.defaultImage ?? "";
+  const previewImage = image.trim() || categoryDefaultImage;
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -83,9 +60,7 @@ export default function AddServicePage() {
       setImage(url);
       toast.success("Image uploaded to ImgBB successfully");
     } catch {
-      const preview = URL.createObjectURL(file);
-      setImage(preview);
-      toast.success("Image loaded for preview");
+      toast.error("The photo could not be uploaded. Paste an image link instead.");
     } finally {
       setIsUploadingImage(false);
     }
@@ -111,19 +86,17 @@ export default function AddServicePage() {
       return;
     }
 
-    const resolvedImage = image.trim() || DEFAULT_IMAGE_BY_CATEGORY[category] || "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80";
-
     setIsSubmitting(true);
     try {
       await api.post<ApiResponse<{ service: Service }>>("/services", {
         title: title.trim(),
         category,
         serviceMode,
-        serviceArea: serviceArea.trim() || "All Service Areas",
+        serviceArea: serviceArea.trim() || undefined,
         basePrice: Number(basePrice),
         estimatedDuration: estimatedDuration.trim(),
         description: description.trim(),
-        image: resolvedImage,
+        image: image.trim() || undefined,
       });
 
       toast.success("New service listing submitted for approval!");
@@ -174,8 +147,8 @@ export default function AddServicePage() {
               <Select
                 label="Category"
                 value={category}
-                onChange={(e) => handleCategoryChange(e.target.value)}
-                options={CATEGORY_OPTIONS}
+                onChange={(e) => setCategory(e.target.value)}
+                options={categoryOptions}
               />
             </div>
 
@@ -184,7 +157,7 @@ export default function AddServicePage() {
                 label="Service Mode"
                 value={serviceMode}
                 onChange={(e) => setServiceMode(e.target.value)}
-                options={SERVICE_MODE_OPTIONS}
+                options={serviceModeOptions}
               />
             </div>
           </div>
@@ -224,7 +197,7 @@ export default function AddServicePage() {
               onChange={(e) => setServiceArea(e.target.value)}
               placeholder="e.g. Mirpur, Dhanmondi & Mohammadpur"
               leadingIcon={<MapPin className="size-4" />}
-              helperText="Locations where you offer this service."
+              helperText="Leave empty to use the area from your profile."
             />
           </div>
 
@@ -248,7 +221,7 @@ export default function AddServicePage() {
               onChange={(e) => setImage(e.target.value)}
               placeholder="https://images.unsplash.com/..."
               leadingIcon={<Camera className="size-4" />}
-              helperText="Paste an image link or use the upload button below."
+              helperText="Leave empty to use the standard photo for this category."
             />
 
             <div className="flex items-center gap-4">
@@ -269,11 +242,12 @@ export default function AddServicePage() {
               >
                 Upload Photo via ImgBB
               </Button>
-              {image && (
+              {previewImage && (
                 <div className="relative size-14 rounded-control overflow-hidden border border-line bg-sunken shrink-0">
                   <Image
-                    src={image}
-                    alt="Service Preview"
+                    src={previewImage}
+                    alt="Service preview"
+                    unoptimized
                     fill
                     className="object-cover"
                     sizes="56px"
@@ -290,6 +264,7 @@ export default function AddServicePage() {
               size="md"
               leftIcon={<PlusCircle className="size-4" />}
               isLoading={isSubmitting}
+              disabled={!category || !serviceMode}
             >
               Submit Service for Approval
             </Button>

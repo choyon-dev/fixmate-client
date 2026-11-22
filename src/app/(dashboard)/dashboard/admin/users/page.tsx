@@ -25,6 +25,7 @@ import {
   TableCell,
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { api, type User, type ApiResponse } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
@@ -39,13 +40,13 @@ export default function ManageUsersPage() {
 
   const [roleModalUser, setRoleModalUser] = useState<User | null>(null);
 
-  const { isLoading } = useRemoteLoad([page, searchQuery], async (isCurrent) => {
+  const debouncedSearch = useDebouncedValue(searchQuery, 300);
+  const { isLoading } = useRemoteLoad([page, debouncedSearch], async (isCurrent) => {
     try {
       const params = new URLSearchParams();
       params.set("page", String(page));
-      params.set("limit", "10");
-      if (searchQuery.trim()) {
-        params.set("search", searchQuery.trim());
+      if (debouncedSearch.trim()) {
+        params.set("search", debouncedSearch.trim());
       }
 
       const res = await api.get<

@@ -21,10 +21,19 @@ export interface ServiceReviewsResult {
   }>;
 }
 
+export class ApiStatusError extends Error {
+  constructor(
+    readonly status: number,
+    path: string
+  ) {
+    super(`Request to ${path} failed with status ${status}`);
+  }
+}
+
 async function getJson<T>(path: string, init: RequestInit & { next?: { revalidate?: number } }): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, init);
   if (!response.ok) {
-    throw new Error(`Request to ${path} failed with status ${response.status}`);
+    throw new ApiStatusError(response.status, path);
   }
   return response.json() as Promise<T>;
 }
@@ -49,10 +58,11 @@ export async function fetchLatestServices() {
 
 export async function fetchServiceById(id: string): Promise<Service | null> {
   try {
-    const data = await getJson<{ success: boolean; service: Service }>(`/services/${id}`, { cache: "no-store" });
+    const data = await getJson<{ success: boolean; service: Service }>(`/services/${encodeURIComponent(id)}`, { cache: "no-store" });
     return data.service || null;
-  } catch {
-    return null;
+  } catch (err) {
+    if (err instanceof ApiStatusError && (err.status === 404 || err.status === 400)) return null;
+    throw err;
   }
 }
 

@@ -85,6 +85,7 @@ export interface Booking {
   problemDescription: string;
   status: BookingStatus;
   finalAmount?: number;
+  maxFinalAmount?: number;
   paymentStatus: "unpaid" | "paid";
   statusHistory: BookingStatusChange[];
   review?: BookingReview;
