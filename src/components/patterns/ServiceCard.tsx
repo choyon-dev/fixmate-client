@@ -28,7 +28,7 @@ export function ServiceCard({ service, size = "default", showTechnician = false 
   const category = findCategory(categories, service.category);
   const { options } = useFilterOptions();
   const mode = findServiceMode(options, service.serviceMode);
-  const href = `/services/${service._id}`;
+  const href = `/services/${service.slug || service._id}`;
 
   return (
     <Card variant="framed" as="article" fullHeight>

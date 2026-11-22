@@ -22,7 +22,7 @@ export function BookingActionCard({ service }: { service: Service }) {
 
   const handleActionClick = () => {
     if (!user) {
-      router.push(`/sign-in?redirect=/services/${service._id}`);
+      router.push(`/sign-in?redirect=/services/${service.slug || service._id}`);
       return;
     }
     if (isCustomer) {
