@@ -48,7 +48,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-dvh flex flex-col">
+      <body suppressHydrationWarning className="min-h-dvh flex flex-col">
         <ThemeProvider>
           <AuthProvider>
             {children}
