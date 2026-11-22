@@ -2,6 +2,14 @@
 
 Production-grade Next.js App Router client application for the FixMate repair marketplace, built with React 19, Tailwind CSS v4, and Turbopack.
 
+* **Live Deployment**: `https://fixmatelive.netlify.app`
+* **Production API**: `https://fixmate-server-rv88.onrender.com/api`
+
+### Test Accounts
+* **Admin**: `admin@fixmate.io` / `Admin@123456`
+* **Technician**: `tech.rahim@fixmate.io` / `Tech@123456`
+* **Customer**: `customer@fixmate.io` / `Cust@123456`
+
 ---
 
 ## 1. Architecture & Routing Directory
