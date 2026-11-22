@@ -76,3 +76,23 @@ Run type checks and production compilation:
 ```bash
 npm run build
 ```
+
+### Environment
+
+| Variable | Purpose |
+| :--- | :--- |
+| `NEXT_PUBLIC_API_URL` | The API base, for example `https://your-api.example.com/api`. Server rendering calls it directly, and the browser reaches it through the `/api` rewrite in `next.config.ts`, so the session cookie stays on the site's own domain. |
+| `NEXT_PUBLIC_IMGBB_API_KEY` | ImgBB key for photo uploads. Uploads are disabled when it is missing. |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key. |
+
+The session lives only in the HttpOnly `token` cookie set by the API. The client never stores the token.
+
+### Smoke tests
+
+With the client and API running, and the seeded test accounts available:
+
+```bash
+npm run test:smoke
+```
+
+The suite signs in as every role, opens every dashboard page, checks role guards, sign out, the services list, filters, details and real 404s. It uses the installed Chrome; set `SMOKE_BASE_URL` to test another address.
