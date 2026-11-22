@@ -1,13 +1,24 @@
 import type { Service } from "@/lib/api";
 import { serviceQueryToParams, type ServiceFilterOptions, type ServiceQuery } from "@/lib/serviceQuery";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+const API_BASE = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000/api";
 
 export interface ServiceListResult {
   services: Service[];
   total: number;
   totalPages: number;
   currentPage: number;
+}
+
+export interface ServiceReviewsResult {
+  totalReviews: number;
+  averageRating: number;
+  reviews: Array<{
+    customerName: string;
+    rating: number;
+    comment?: string;
+    createdAt: string;
+  }>;
 }
 
 async function getJson<T>(path: string, init: RequestInit & { next?: { revalidate?: number } }): Promise<T> {
@@ -34,4 +45,43 @@ export async function fetchServiceList(query: ServiceQuery, options: ServiceFilt
 export async function fetchLatestServices() {
   const data = await getJson<{ services: Service[] }>("/services/featured", { next: { revalidate: 120 } });
   return data.services;
+}
+
+export async function fetchServiceById(id: string): Promise<Service | null> {
+  try {
+    const data = await getJson<{ success: boolean; service: Service }>(`/services/${id}`, { cache: "no-store" });
+    return data.service || null;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchServiceReviews(id: string): Promise<ServiceReviewsResult> {
+  try {
+    const data = await getJson<{
+      success: boolean;
+      totalReviews: number;
+      averageRating: number;
+      reviews: Array<{ customerName: string; rating: number; comment?: string; createdAt: string }>;
+    }>(`/services/${id}/reviews`, { next: { revalidate: 60 } });
+    return {
+      totalReviews: data.totalReviews ?? 0,
+      averageRating: data.averageRating ?? 0,
+      reviews: data.reviews ?? [],
+    };
+  } catch {
+    return { totalReviews: 0, averageRating: 0, reviews: [] };
+  }
+}
+
+export async function fetchRelatedServices(category: string, excludeId: string, limit = 4): Promise<Service[]> {
+  try {
+    const params = new URLSearchParams();
+    if (category) params.set("category", category);
+    params.set("limit", String(limit + 1));
+    const data = await getJson<{ success: boolean; services: Service[] }>(`/services?${params}`, { next: { revalidate: 120 } });
+    return (data.services || []).filter((s) => s._id !== excludeId).slice(0, limit);
+  } catch {
+    return [];
+  }
 }
