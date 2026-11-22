@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { DashboardShell } from "@/components/layout/DashboardShell";
-import { Skeleton } from "@/components/ui/Skeleton";
+import { OverviewSkeleton } from "@/components/dashboard/DashboardSkeleton";
 
 export default function DashboardLayout({
   children,
@@ -47,19 +47,9 @@ export default function DashboardLayout({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-canvas p-6 flex flex-col gap-6 max-w-[1500px] mx-auto">
-        <div className="flex items-center justify-between pb-4 border-b border-line">
-          <Skeleton className="h-9 w-48 rounded-control" />
-          <Skeleton className="h-9 w-24 rounded-control" />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Skeleton className="h-32 rounded-card" />
-          <Skeleton className="h-32 rounded-card" />
-          <Skeleton className="h-32 rounded-card" />
-          <Skeleton className="h-32 rounded-card" />
-        </div>
-        <Skeleton className="h-96 rounded-card" />
-      </div>
+      <DashboardShell>
+        <OverviewSkeleton />
+      </DashboardShell>
     );
   }
 

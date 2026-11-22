@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { CustomerBookingCard } from "@/components/dashboard/CustomerBookingCard";
 import { CancelBookingModal } from "@/components/dashboard/CancelBookingModal";
 import { SubmitReviewModal } from "@/components/dashboard/SubmitReviewModal";
@@ -210,11 +211,7 @@ export default function CustomerBookingsPage() {
       </div>
 
       {isLoading ? (
-        <div className="flex flex-col gap-4">
-          <Skeleton className="h-24 rounded-card" />
-          <Skeleton className="h-24 rounded-card" />
-          <Skeleton className="h-24 rounded-card" />
-        </div>
+        <TableSkeleton rows={5} />
       ) : filteredBookings.length === 0 ? (
         <EmptyState
           icon={<Wrench className="size-6 text-brand" />}

@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { StatMetricCard } from "@/components/dashboard/StatMetricCard";
+import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { CancelBookingModal } from "@/components/dashboard/CancelBookingModal";
 import { SubmitReviewModal } from "@/components/dashboard/SubmitReviewModal";
 import { CustomerBookingCard } from "@/components/dashboard/CustomerBookingCard";
@@ -152,31 +153,35 @@ export default function CustomerDashboardOverview() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatMetricCard
           label="Total Requests"
-          value={isLoading ? "-" : totalRequests}
+          value={totalRequests}
           subtext="All repair submissions"
           icon={CalendarCheck}
           tone="neutral"
+          isLoading={isLoading}
         />
         <StatMetricCard
           label="Active Jobs"
-          value={isLoading ? "-" : activeJobs}
+          value={activeJobs}
           subtext="Under diagnosis & repair"
           icon={Clock}
           tone="progress"
+          isLoading={isLoading}
         />
         <StatMetricCard
           label="Completed Jobs"
-          value={isLoading ? "-" : completedJobs}
+          value={completedJobs}
           subtext="Successfully serviced"
           icon={CheckCircle2}
           tone="done"
+          isLoading={isLoading}
         />
         <StatMetricCard
           label="Total Spent"
-          value={isLoading ? "-" : formatPrice(totalSpent)}
+          value={formatPrice(totalSpent)}
           subtext="Verified payments"
           icon={DollarSign}
           tone="brand"
+          isLoading={isLoading}
         />
       </div>
 
@@ -203,11 +208,7 @@ export default function CustomerDashboardOverview() {
         </div>
 
         {isLoading ? (
-          <div className="flex flex-col gap-3">
-            <Skeleton className="h-20 rounded-card" />
-            <Skeleton className="h-20 rounded-card" />
-            <Skeleton className="h-20 rounded-card" />
-          </div>
+          <TableSkeleton rows={4} />
         ) : bookings.length === 0 ? (
           <EmptyState
             icon={<Wrench className="size-6 text-brand" />}

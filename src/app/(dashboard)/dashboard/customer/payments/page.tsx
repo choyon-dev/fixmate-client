@@ -13,6 +13,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { StatMetricCard } from "@/components/dashboard/StatMetricCard";
+import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { DownloadInvoiceButton } from "@/components/dashboard/DownloadInvoiceButton";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
@@ -99,17 +100,19 @@ export default function CustomerPaymentsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <StatMetricCard
           label="Total Settled"
-          value={isLoading ? "-" : formatPrice(totalSpent)}
+          value={formatPrice(totalSpent)}
           subtext="Processed via Stripe"
           icon={DollarSign}
           tone="brand"
+          isLoading={isLoading}
         />
         <StatMetricCard
           label="Completed Invoices"
-          value={isLoading ? "-" : payments.length}
+          value={payments.length}
           subtext="Successful payments"
           icon={CheckCircle2}
           tone="done"
+          isLoading={isLoading}
         />
         <StatMetricCard
           label="Payment Gateway"
@@ -117,6 +120,7 @@ export default function CustomerPaymentsPage() {
           subtext="Secured 256-bit encryption"
           icon={CreditCard}
           tone="neutral"
+          isLoading={isLoading}
         />
       </div>
 
@@ -141,11 +145,7 @@ export default function CustomerPaymentsPage() {
       </div>
 
       {isLoading ? (
-        <div className="flex flex-col gap-4">
-          <Skeleton className="h-20 rounded-card" />
-          <Skeleton className="h-20 rounded-card" />
-          <Skeleton className="h-20 rounded-card" />
-        </div>
+        <TableSkeleton rows={4} />
       ) : filteredPayments.length === 0 ? (
         <EmptyState
           icon={<Receipt className="size-6 text-brand" />}

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { type LucideIcon } from "lucide-react";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { cn } from "@/lib/utils";
 
 interface StatMetricCardProps {
@@ -10,6 +11,7 @@ interface StatMetricCardProps {
   subtext?: string;
   icon: LucideIcon;
   tone?: "brand" | "done" | "progress" | "neutral";
+  isLoading?: boolean;
   className?: string;
 }
 
@@ -42,8 +44,29 @@ export function StatMetricCard({
   subtext,
   icon: Icon,
   tone = "neutral",
+  isLoading = false,
   className,
 }: StatMetricCardProps) {
+  if (isLoading) {
+    return (
+      <div
+        className={cn(
+          "flex flex-col justify-between rounded-card border-2 border-line bg-surface p-5",
+          className
+        )}
+      >
+        <div className="flex items-center justify-between gap-3">
+          <Skeleton className="h-4 w-28 rounded-full" />
+          <Skeleton className="size-10 rounded-control shrink-0" />
+        </div>
+        <div className="mt-4 flex flex-col gap-2">
+          <Skeleton className="h-8 w-24 rounded-full" />
+          <Skeleton className="h-3 w-36 rounded-full" />
+        </div>
+      </div>
+    );
+  }
+
   const currentTone = toneStyles[tone];
 
   return (
