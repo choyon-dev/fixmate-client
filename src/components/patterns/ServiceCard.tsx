@@ -15,6 +15,7 @@ import type { Service } from "@/lib/api";
 import { CategoryIcon } from "@/lib/icons";
 import { findCategory, useCategories } from "@/lib/useCategories";
 import { findServiceMode, useFilterOptions } from "@/lib/useFilterOptions";
+import { cn } from "@/lib/utils";
 
 function MetaItem({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -25,7 +26,8 @@ function MetaItem({ icon, children }: { icon: React.ReactNode; children: React.R
   );
 }
 
-export function ServiceCard({ service }: { service: Service }) {
+export function ServiceCard({ service, size = "default" }: { service: Service; size?: "default" | "compact" }) {
+  const compact = size === "compact";
   const { categories } = useCategories();
   const category = findCategory(categories, service.category);
   const { options } = useFilterOptions();
@@ -35,7 +37,7 @@ export function ServiceCard({ service }: { service: Service }) {
   return (
     <Card variant="framed" as="article" fullHeight>
       <CardMedia framed>
-        <Image src={service.image} alt="" fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw" />
+        <Image src={service.image} alt="" fill sizes={compact ? "(min-width: 1280px) 280px, (min-width: 640px) 45vw, 92vw" : "(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw"} />
         <CardMediaBadge>
           <Badge tone="overlay">
             {category && <CategoryIcon name={category.icon} aria-hidden />}
@@ -44,23 +46,23 @@ export function ServiceCard({ service }: { service: Service }) {
         </CardMediaBadge>
       </CardMedia>
       <CardBody inset="framed">
-        <div className="flex flex-wrap gap-x-4 gap-y-1 text-small text-muted">
+        <div className={cn("flex flex-wrap gap-y-1 text-muted", compact ? "gap-x-3 text-caption" : "gap-x-4 text-small")}>
           <MetaItem icon={<CategoryIcon name={mode?.icon} aria-hidden />}>{mode?.label ?? service.serviceMode}</MetaItem>
           {service.estimatedDuration && <MetaItem icon={<Clock aria-hidden />}>{service.estimatedDuration}</MetaItem>}
         </div>
-        <CardTitle className="line-clamp-2 text-[1.375rem] leading-tight">
+        <CardTitle className={cn("line-clamp-2 leading-tight", compact ? "min-h-[2.5em] text-[1.125rem]" : "text-[1.375rem]")}>
           <Link href={href} className="rounded-control hover:text-brand">
             {service.title}
           </Link>
         </CardTitle>
-        <div className="flex items-center justify-between gap-3">
+        <div className={cn("flex justify-between gap-3", compact ? "flex-col items-start gap-2" : "items-center")}>
           <TechnicianSummary name={service.technicianName ?? "FixMate technician"} area={service.serviceArea} />
           {(service.reviewCount ?? 0) > 0 && (
             <Rating value={service.averageRating ?? 0} count={service.reviewCount ?? 0} size="sm" />
           )}
         </div>
         <CardFooter>
-          <Price amount={service.basePrice} label="Starting at" />
+          <Price amount={service.basePrice} label="Starting at" size={compact ? "sm" : "md"} />
           <ButtonLink href={href} variant="secondary" size="sm" aria-label={`View details for ${service.title}`}>
             View details
           </ButtonLink>

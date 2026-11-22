@@ -35,10 +35,11 @@ export function ServiceResults({
     <div className="flex flex-col items-center gap-10">
       <CardGrid
         className="w-full"
+        columns={4}
         label="Services"
         items={services}
         getKey={(service) => service._id}
-        renderItem={(service) => <ServiceCard service={service} />}
+        renderItem={(service) => <ServiceCard service={service} size="compact" />}
       />
       <Pagination page={page} totalPages={totalPages} hrefFor={(target) => pageHrefs[target - 1] ?? resetHref} />
     </div>
@@ -48,6 +49,7 @@ export function ServiceResults({
 export function ServiceResultsSkeleton({ count }: { count: number }) {
   return (
     <CardGrid
+      columns={4}
       label="Loading services"
       busy
       items={Array.from({ length: count }, (_, index) => index)}

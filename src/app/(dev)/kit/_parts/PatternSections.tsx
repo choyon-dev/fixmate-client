@@ -12,6 +12,7 @@ import { HeroIntro } from "@/components/patterns/HeroIntro";
 import { StrikeHeading } from "@/components/patterns/StrikeHeading";
 import { BrokenDeviceIllustration } from "@/components/patterns/BrokenDeviceIllustration";
 import { AuthShell } from "@/components/patterns/AuthShell";
+import { BrowseAllTile } from "@/components/patterns/BrowseAllTile";
 import { VideoFrame } from "@/components/patterns/VideoFrame";
 import { CtaBand } from "@/components/patterns/CtaBand";
 import type { Service } from "@/lib/api";
@@ -70,6 +71,12 @@ export function PatternSections() {
         <AuthShell title="Welcome back" description="Sign in to book and track your repairs." className="max-w-md">
           <p className="text-small text-muted">Form goes here.</p>
         </AuthShell>
+      </KitSection>
+
+      <KitSection id="browse-all" title="Browse all tile">
+        <div className="max-w-xl">
+          <BrowseAllTile href="#browse-all" />
+        </div>
       </KitSection>
 
       <KitSection id="illustration" title="Illustration">

@@ -8,6 +8,7 @@ import { Section, SectionHeader } from "@/components/ui/Container";
 import { TextLink } from "@/components/ui/TextLink";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { ServiceCard, ServiceCardSkeleton } from "@/components/patterns/ServiceCard";
+import { BrowseAllTile } from "@/components/patterns/BrowseAllTile";
 import { api, type Service } from "@/lib/api";
 
 type LoadState = { status: "loading" } | { status: "error" } | { status: "ready"; services: Service[] };
@@ -67,12 +68,15 @@ export function FeaturedServices() {
         />
       ) : (
         <CardGrid
+          columns={4}
           mobile="rail"
           label="Latest services"
           busy={state.status === "loading"}
           items={state.status === "ready" ? state.services : Array.from({ length: 6 }, () => null)}
           getKey={(service, index) => service?._id ?? index}
-          renderItem={(service) => (service ? <ServiceCard service={service} /> : <ServiceCardSkeleton />)}
+          renderItem={(service) => (service ? <ServiceCard service={service} size="compact" /> : <ServiceCardSkeleton />)}
+          trailing={state.status === "ready" ? <BrowseAllTile /> : undefined}
+          trailingClassName="hidden @[60rem]:col-span-2 @[60rem]:block"
         />
       )}
     </Section>
