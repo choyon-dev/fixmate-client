@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   CheckCircle2,
   Clock,
   CreditCard,
   FileText,
   HelpCircle,
-  PhoneCall,
   Search,
   ShieldCheck,
   Star,
-  Users,
   Wrench,
 } from "lucide-react";
-import { Container, PageHeader } from "@/components/ui/Container";
+import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { SiteHeader } from "@/components/layout/SiteHeader";

@@ -2,9 +2,8 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { toast } from "sonner";
-import { Calendar, CreditCard, Star, User } from "lucide-react";
+import { Calendar, CreditCard, Star } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge, StatusBadge, type JobStatus } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -61,7 +60,7 @@ export function CustomerBookingCard({
         { bookingId: booking._id }
       );
       if (res.url) {
-        window.location.href = res.url;
+        window.location.assign(res.url);
       } else {
         throw new Error("Checkout URL was not received");
       }
@@ -151,7 +150,7 @@ export function CustomerBookingCard({
               <Star key={i} className="size-3.5 fill-current" />
             ))}
           </div>
-          <p className="text-ink italic">"{booking.review.comment}"</p>
+          <p className="text-ink italic">&ldquo;{booking.review.comment}&rdquo;</p>
         </div>
       )}
 

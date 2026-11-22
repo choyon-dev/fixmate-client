@@ -3,7 +3,7 @@
 import React, { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, AlertCircle, ArrowRight, Receipt, Copy } from "lucide-react";
+import { CheckCircle2, AlertCircle, ArrowRight, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -15,38 +15,36 @@ function PaymentSuccessContent() {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("session_id");
 
-  const [payment, setPayment] = useState<Payment | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<{ sessionId: string; payment?: Payment; error?: string } | null>(null);
 
   useEffect(() => {
-    if (!sessionId) {
-      setError("No session identifier provided");
-      setIsLoading(false);
-      return;
-    }
-
-    const verify = async () => {
-      try {
-        const res = await api.get<ApiResponse<{ payment: Payment; alreadyProcessed?: boolean }>>(
-          `/payments/verify?session_id=${encodeURIComponent(sessionId)}`
-        );
+    if (!sessionId) return;
+    let active = true;
+    api
+      .get<ApiResponse<{ payment: Payment; alreadyProcessed?: boolean }>>(
+        `/payments/verify?session_id=${encodeURIComponent(sessionId)}`
+      )
+      .then((res) => {
+        if (!active) return;
         if (res.payment) {
-          setPayment(res.payment);
+          setResult({ sessionId, payment: res.payment });
         } else {
-          throw new Error("Payment record could not be confirmed");
+          setResult({ sessionId, error: "Payment record could not be confirmed" });
         }
-      } catch (err: unknown) {
-        const message =
-          err instanceof Error ? err.message : "Failed to verify transaction";
-        setError(message);
-      } finally {
-        setIsLoading(false);
-      }
+      })
+      .catch((err: unknown) => {
+        if (!active) return;
+        setResult({ sessionId, error: err instanceof Error ? err.message : "Failed to verify transaction" });
+      });
+    return () => {
+      active = false;
     };
-
-    verify();
   }, [sessionId]);
+
+  const current = result && result.sessionId === sessionId ? result : null;
+  const payment = current?.payment ?? null;
+  const error = sessionId ? current?.error ?? null : "No session identifier provided";
+  const isLoading = Boolean(sessionId) && !current;
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);

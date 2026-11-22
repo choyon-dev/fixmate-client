@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useMemo, useCallback } from "react";
-import Image from "next/image";
+import React, { useState, useMemo } from "react";
 import { toast } from "sonner";
 import {
   Ban,
@@ -14,8 +13,6 @@ import {
   Play,
   Search,
   Star,
-  User,
-  Wrench,
 } from "lucide-react";
 import { Tabs, type TabItem } from "@/components/ui/Tabs";
 import { Input } from "@/components/ui/Input";
@@ -34,13 +31,13 @@ import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { CompleteJobModal } from "@/components/technician/CompleteJobModal";
 import { RejectJobModal } from "@/components/technician/RejectJobModal";
 import { api, type Booking, type ApiResponse } from "@/lib/api";
+import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { formatDate, formatPrice } from "@/lib/utils";
 
 type TabValue = "all" | "requested" | "accepted" | "in-progress" | "completed" | "terminal";
 
 export default function TechnicianRequestsPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<TabValue>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [actionInProgressId, setActionInProgressId] = useState<string | null>(null);
@@ -48,25 +45,20 @@ export default function TechnicianRequestsPage() {
   const [completeModalBooking, setCompleteModalBooking] = useState<Booking | null>(null);
   const [rejectModalBooking, setRejectModalBooking] = useState<Booking | null>(null);
 
-  const loadRequests = useCallback(async () => {
-    setIsLoading(true);
+  const { isLoading } = useRemoteLoad([], async (isCurrent) => {
     try {
       const res = await api.get<ApiResponse<{ bookings: Booking[] }>>(
         "/bookings/technician"
       );
+      if (!isCurrent()) return;
       setBookings(res.bookings || []);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
       const message =
         err instanceof Error ? err.message : "Failed to load technician job requests";
       toast.error(message);
-    } finally {
-      setIsLoading(false);
     }
-  }, []);
-
-  useEffect(() => {
-    loadRequests();
-  }, [loadRequests]);
+  });
 
   const handleAcceptJob = async (booking: Booking) => {
     setActionInProgressId(booking._id);
@@ -267,7 +259,7 @@ export default function TechnicianRequestsPage() {
                           {booking.serviceTitle}
                         </span>
                         <p className="text-caption text-muted line-clamp-2">
-                          "{booking.problemDescription}"
+                          &ldquo;{booking.problemDescription}&rdquo;
                         </p>
                       </div>
                     </TableCell>

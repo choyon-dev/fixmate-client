@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { toast } from "sonner";
@@ -11,7 +11,6 @@ import {
   Search,
   Star,
   Wrench,
-  Receipt,
 } from "lucide-react";
 import { Tabs, type TabItem } from "@/components/ui/Tabs";
 import { Input } from "@/components/ui/Input";
@@ -27,12 +26,13 @@ import {
   TableCell,
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Skeleton } from "@/components/ui/Skeleton";
+
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { CustomerBookingCard } from "@/components/dashboard/CustomerBookingCard";
 import { CancelBookingModal } from "@/components/dashboard/CancelBookingModal";
 import { SubmitReviewModal } from "@/components/dashboard/SubmitReviewModal";
 import { DownloadInvoiceButton } from "@/components/dashboard/DownloadInvoiceButton";
+import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { api, type Booking, type BookingReview, type ApiResponse } from "@/lib/api";
 import { formatDate, formatPrice } from "@/lib/utils";
 
@@ -40,7 +40,6 @@ type TabValue = "all" | "active" | "completed" | "cancelled";
 
 export default function CustomerBookingsPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<TabValue>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [payingBookingId, setPayingBookingId] = useState<string | null>(null);
@@ -52,25 +51,20 @@ export default function CustomerBookingsPage() {
     null
   );
 
-  const loadBookings = useCallback(async () => {
-    setIsLoading(true);
+  const { isLoading } = useRemoteLoad([], async (isCurrent) => {
     try {
       const res = await api.get<ApiResponse<{ bookings: Booking[] }>>(
         "/bookings/my"
       );
+      if (!isCurrent()) return;
       setBookings(res.bookings || []);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
       const message =
         err instanceof Error ? err.message : "Failed to load repair bookings";
       toast.error(message);
-    } finally {
-      setIsLoading(false);
     }
-  }, []);
-
-  useEffect(() => {
-    loadBookings();
-  }, [loadBookings]);
+  });
 
   const handleBookingCancelled = (updatedBooking: Booking) => {
     setBookings((prev) =>
@@ -95,7 +89,7 @@ export default function CustomerBookingsPage() {
         { bookingId: booking._id }
       );
       if (res.url) {
-        window.location.href = res.url;
+        window.location.assign(res.url);
       } else {
         throw new Error("Checkout URL was not received");
       }

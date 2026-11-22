@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import {
   ArrowRight,
-  Calendar,
   CheckCircle2,
   Clock,
   DollarSign,
@@ -22,7 +21,7 @@ import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { CompleteJobModal } from "@/components/technician/CompleteJobModal";
 import { RejectJobModal } from "@/components/technician/RejectJobModal";
 import { Button } from "@/components/ui/Button";
-import { Badge, StatusBadge, type JobStatus } from "@/components/ui/Badge";
+import { StatusBadge, type JobStatus } from "@/components/ui/Badge";
 import {
   Table,
   TableHeader,
@@ -38,13 +37,13 @@ import {
   type Service,
   type ApiResponse,
 } from "@/lib/api";
+import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { formatDate, formatPrice } from "@/lib/utils";
 
 export default function TechnicianOverviewPage() {
   const { user } = useAuth();
   const [services, setServices] = useState<Service[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
 
   const [activeJobModalBooking, setActiveJobModalBooking] = useState<Booking | null>(
     null
@@ -56,27 +55,22 @@ export default function TechnicianOverviewPage() {
     null
   );
 
-  const loadData = useCallback(async () => {
-    setIsLoading(true);
+  const { isLoading } = useRemoteLoad([], async (isCurrent) => {
     try {
       const [servicesRes, bookingsRes] = await Promise.all([
         api.get<ApiResponse<{ services: Service[] }>>("/services/my"),
         api.get<ApiResponse<{ bookings: Booking[] }>>("/bookings/technician"),
       ]);
+      if (!isCurrent()) return;
       setServices(servicesRes.services || []);
       setBookings(bookingsRes.bookings || []);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
       const message =
         err instanceof Error ? err.message : "Failed to load technician overview";
       toast.error(message);
-    } finally {
-      setIsLoading(false);
     }
-  }, []);
-
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
+  });
 
   const handleAcceptJob = async (booking: Booking) => {
     setActionInProgressId(booking._id);

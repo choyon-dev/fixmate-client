@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import {
@@ -28,6 +28,7 @@ import {
   TableCell,
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { api, type Payment, type ApiResponse } from "@/lib/api";
 import { formatDate, formatPrice } from "@/lib/utils";
 
@@ -38,10 +39,8 @@ export default function AdminTransactionsPage() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
 
-  const loadPayments = useCallback(async () => {
-    setIsLoading(true);
+  const { isLoading } = useRemoteLoad([page, searchQuery], async (isCurrent) => {
     try {
       const params = new URLSearchParams();
       params.set("page", String(page));
@@ -60,22 +59,19 @@ export default function AdminTransactionsPage() {
         }>
       >(`/admin/payments?${params.toString()}`);
 
+      if (!isCurrent()) return;
+
       setPayments(res.payments || []);
       setTotalCount(res.total || 0);
       setTotalRevenue(typeof res.totalRevenue === "number" ? res.totalRevenue : 0);
       setTotalPages(res.totalPages || 1);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
       const message =
         err instanceof Error ? err.message : "Failed to load payment transactions";
       toast.error(message);
-    } finally {
-      setIsLoading(false);
     }
-  }, [page, searchQuery]);
-
-  useEffect(() => {
-    loadPayments();
-  }, [loadPayments]);
+  });
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);

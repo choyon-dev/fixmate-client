@@ -1,26 +1,22 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import {
   AlertTriangle,
   ArrowRight,
   Calendar,
-  CheckCircle2,
   Clock,
   CreditCard,
   DollarSign,
-  ShieldAlert,
   ShieldCheck,
   Users,
-  Wrench,
 } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
 import { StatMetricCard } from "@/components/dashboard/StatMetricCard";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { Button } from "@/components/ui/Button";
-import { Badge, StatusBadge, RoleBadge, type JobStatus } from "@/components/ui/Badge";
+import { Badge, StatusBadge, type JobStatus } from "@/components/ui/Badge";
 import {
   Table,
   TableHeader,
@@ -30,6 +26,7 @@ import {
   TableCell,
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { api, type Booking, type ApiResponse } from "@/lib/api";
 import { formatDate, formatPrice } from "@/lib/utils";
 
@@ -44,13 +41,10 @@ interface AdminStats {
 }
 
 export default function AdminOverviewPage() {
-  const { user } = useAuth();
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [recentBookings, setRecentBookings] = useState<Booking[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
 
-  const loadData = useCallback(async () => {
-    setIsLoading(true);
+  const { isLoading } = useRemoteLoad([], async (isCurrent) => {
     try {
       const [statsRes, bookingsRes] = await Promise.all([
         api.get<ApiResponse<{ stats: AdminStats }>>("/admin/stats"),
@@ -58,20 +52,16 @@ export default function AdminOverviewPage() {
       ]);
 
       const rawStats = statsRes.stats as unknown as AdminStats;
+      if (!isCurrent()) return;
       setStats(rawStats || null);
       setRecentBookings(bookingsRes.bookings || []);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
       const message =
         err instanceof Error ? err.message : "Failed to load admin dashboard overview";
       toast.error(message);
-    } finally {
-      setIsLoading(false);
     }
-  }, []);
-
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
+  });
 
   const pendingApprovals = stats?.pendingServices ?? 0;
 

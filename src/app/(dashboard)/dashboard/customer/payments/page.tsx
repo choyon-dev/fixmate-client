@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import {
@@ -10,7 +10,6 @@ import {
   DollarSign,
   Receipt,
   Search,
-  Wrench,
 } from "lucide-react";
 import { StatMetricCard } from "@/components/dashboard/StatMetricCard";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
@@ -27,34 +26,29 @@ import {
   TableCell,
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Skeleton } from "@/components/ui/Skeleton";
+
 import { api, type Payment, type ApiResponse } from "@/lib/api";
+import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { formatDate, formatPrice } from "@/lib/utils";
 
 export default function CustomerPaymentsPage() {
   const [payments, setPayments] = useState<Payment[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const loadPayments = useCallback(async () => {
-    setIsLoading(true);
+  const { isLoading } = useRemoteLoad([], async (isCurrent) => {
     try {
       const res = await api.get<ApiResponse<{ payments: Payment[] }>>(
         "/payments/my"
       );
+      if (!isCurrent()) return;
       setPayments(res.payments || []);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
       const message =
         err instanceof Error ? err.message : "Failed to load payment receipts";
       toast.error(message);
-    } finally {
-      setIsLoading(false);
     }
-  }, []);
-
-  useEffect(() => {
-    loadPayments();
-  }, [loadPayments]);
+  });
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);

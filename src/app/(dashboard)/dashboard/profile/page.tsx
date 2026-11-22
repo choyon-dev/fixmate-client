@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useState, useRef } from "react";
 import { toast } from "sonner";
 import {
   Camera,
-  Check,
   Lock,
   LogOut,
   Mail,
@@ -17,7 +16,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Avatar } from "@/components/ui/Avatar";
-import { Badge, RoleBadge } from "@/components/ui/Badge";
+import { RoleBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
@@ -37,15 +36,15 @@ export default function ProfilePage() {
   const [isSaving, setIsSaving] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  useEffect(() => {
-    if (user) {
-      setName(user.name || "");
-      setPhone(user.phone || "");
-      setArea(user.area || "");
-      setBio(user.bio || "");
-      setImage(user.image || "");
-    }
-  }, [user]);
+  const [syncedUser, setSyncedUser] = useState<typeof user | null>(null);
+  if (user && user !== syncedUser) {
+    setSyncedUser(user);
+    setName(user.name || "");
+    setPhone(user.phone || "");
+    setArea(user.area || "");
+    setBio(user.bio || "");
+    setImage(user.image || "");
+  }
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

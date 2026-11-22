@@ -1,18 +1,14 @@
 "use client";
 
-import React, { useEffect, useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { toast } from "sonner";
 import {
   Ban,
   Check,
-  Clock,
   Eye,
-  ExternalLink,
   Search,
   ShieldCheck,
-  Wrench,
 } from "lucide-react";
 import { Tabs, type TabItem } from "@/components/ui/Tabs";
 import { ServiceDetailsModal } from "@/components/admin/ServiceDetailsModal";
@@ -29,6 +25,7 @@ import {
   TableCell,
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { api, type Service, type ApiResponse } from "@/lib/api";
 import { formatPrice } from "@/lib/utils";
 
@@ -36,32 +33,26 @@ type TabValue = "pending" | "all" | "approved" | "rejected";
 
 export default function AdminServicesModerationPage() {
   const [services, setServices] = useState<Service[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<TabValue>("pending");
   const [searchQuery, setSearchQuery] = useState("");
   const [actionInProgressId, setActionInProgressId] = useState<string | null>(null);
 
   const [detailsModalService, setDetailsModalService] = useState<Service | null>(null);
 
-  const loadServices = useCallback(async () => {
-    setIsLoading(true);
+  const { isLoading } = useRemoteLoad([], async (isCurrent) => {
     try {
       const res = await api.get<ApiResponse<{ services: Service[] }>>(
         "/admin/services"
       );
+      if (!isCurrent()) return;
       setServices(res.services || []);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
       const message =
         err instanceof Error ? err.message : "Failed to load services for moderation";
       toast.error(message);
-    } finally {
-      setIsLoading(false);
     }
-  }, []);
-
-  useEffect(() => {
-    loadServices();
-  }, [loadServices]);
+  });
 
   const handleModerate = async (serviceId: string, status: "approved" | "rejected") => {
     setActionInProgressId(serviceId);

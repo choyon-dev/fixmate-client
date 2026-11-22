@@ -2,13 +2,10 @@
 
 import React, { Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { Ban, ArrowRight, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 function PaymentCancelContent() {
-  const searchParams = useSearchParams();
-  const bookingId = searchParams.get("booking_id");
 
   return (
     <div className="flex flex-col items-center justify-center py-16 px-4 text-center max-w-lg mx-auto">

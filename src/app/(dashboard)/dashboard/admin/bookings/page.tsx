@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import {
@@ -25,6 +25,7 @@ import {
   TableCell,
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { api, type Booking, type ApiResponse } from "@/lib/api";
 import { formatDate, formatPrice } from "@/lib/utils";
 
@@ -32,15 +33,13 @@ type BookingTab = "all" | "requested" | "accepted" | "in_progress" | "completed"
 
 export default function AdminBookingsPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<BookingTab>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
 
-  const loadBookings = useCallback(async () => {
-    setIsLoading(true);
+  const { isLoading } = useRemoteLoad([page, activeTab, searchQuery], async (isCurrent) => {
     try {
       const params = new URLSearchParams();
       params.set("page", String(page));
@@ -61,21 +60,18 @@ export default function AdminBookingsPage() {
         }>
       >(`/admin/bookings?${params.toString()}`);
 
+      if (!isCurrent()) return;
+
       setBookings(res.bookings || []);
       setTotalPages(res.totalPages || 1);
       setTotalCount(res.total || 0);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
       const message =
         err instanceof Error ? err.message : "Failed to load master bookings ledger";
       toast.error(message);
-    } finally {
-      setIsLoading(false);
     }
-  }, [page, activeTab, searchQuery]);
-
-  useEffect(() => {
-    loadBookings();
-  }, [loadBookings]);
+  });
 
   const tabs: TabItem[] = [
     { value: "all", label: "All Bookings" },

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
-import { Check, Ban, DollarSign, Clock, MapPin, User, Wrench } from "lucide-react";
+import { Check, Ban, DollarSign, Clock, MapPin, User } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";

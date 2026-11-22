@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import {
@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Wrench,
   CreditCard,
-  Star,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { StatMetricCard } from "@/components/dashboard/StatMetricCard";
@@ -34,7 +33,7 @@ import {
   TableCell,
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Skeleton } from "@/components/ui/Skeleton";
+
 import {
   api,
   type Booking,
@@ -42,13 +41,13 @@ import {
   type BookingReview,
   type ApiResponse,
 } from "@/lib/api";
+import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { formatDate, formatPrice } from "@/lib/utils";
 
 export default function CustomerDashboardOverview() {
   const { user } = useAuth();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [payingBookingId, setPayingBookingId] = useState<string | null>(null);
 
   const [cancelModalBooking, setCancelModalBooking] = useState<Booking | null>(
@@ -58,28 +57,24 @@ export default function CustomerDashboardOverview() {
     null
   );
 
-  const loadDashboardData = useCallback(async () => {
-    setIsLoading(true);
+  const { isLoading } = useRemoteLoad([], async (isCurrent) => {
     try {
       const [bookingsRes, paymentsRes] = await Promise.all([
         api.get<ApiResponse<{ bookings: Booking[] }>>("/bookings/my"),
         api.get<ApiResponse<{ payments: Payment[] }>>("/payments/my"),
       ]);
 
+      if (!isCurrent()) return;
+
       setBookings(bookingsRes.bookings || []);
       setPayments(paymentsRes.payments || []);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
       const message =
         err instanceof Error ? err.message : "Failed to load dashboard data";
       toast.error(message);
-    } finally {
-      setIsLoading(false);
     }
-  }, []);
-
-  useEffect(() => {
-    loadDashboardData();
-  }, [loadDashboardData]);
+  });
 
   const handleBookingCancelled = (updatedBooking: Booking) => {
     setBookings((prev) =>
@@ -104,7 +99,7 @@ export default function CustomerDashboardOverview() {
         { bookingId: booking._id }
       );
       if (res.url) {
-        window.location.href = res.url;
+        window.location.assign(res.url);
       } else {
         throw new Error("Checkout URL was not received");
       }

@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { toast } from "sonner";
-import { AlertCircle, Shield, User as UserIcon } from "lucide-react";
+import { AlertCircle, Shield } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
@@ -30,14 +30,14 @@ export function ChangeUserRoleModal({
   currentAdminEmail,
   onSuccess,
 }: ChangeUserRoleModalProps) {
-  const [role, setRole] = useState<"customer" | "technician" | "admin">("customer");
+  const [role, setRole] = useState<"customer" | "technician" | "admin">(user?.role ?? "customer");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  useEffect(() => {
-    if (user) {
-      setRole(user.role);
-    }
-  }, [user]);
+  const [syncedUser, setSyncedUser] = useState(user);
+  if (user && user !== syncedUser) {
+    setSyncedUser(user);
+    setRole(user.role);
+  }
 
   if (!user) return null;
 

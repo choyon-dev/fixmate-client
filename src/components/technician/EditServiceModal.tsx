@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { Camera, DollarSign, MapPin, Save, Upload, Wrench } from "lucide-react";
@@ -53,18 +53,18 @@ export function EditServiceModal({
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  useEffect(() => {
-    if (service) {
-      setTitle(service.title || "");
-      setCategory(service.category || "AC");
-      setServiceMode(service.serviceMode || "Home Visit");
-      setServiceArea(service.serviceArea || "");
-      setBasePrice(String(service.basePrice || ""));
-      setEstimatedDuration(service.estimatedDuration || "");
-      setDescription(service.description || "");
-      setImage(service.image || "");
-    }
-  }, [service]);
+  const [syncedService, setSyncedService] = useState<typeof service>(null);
+  if (service && service !== syncedService) {
+    setSyncedService(service);
+    setTitle(service.title || "");
+    setCategory(service.category || "AC");
+    setServiceMode(service.serviceMode || "Home Visit");
+    setServiceArea(service.serviceArea || "");
+    setBasePrice(String(service.basePrice || ""));
+    setEstimatedDuration(service.estimatedDuration || "");
+    setDescription(service.description || "");
+    setImage(service.image || "");
+  }
 
   if (!service) return null;
 

@@ -1,15 +1,12 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useState } from "react";
 import { toast } from "sonner";
 import {
   ChevronLeft,
   ChevronRight,
-  Mail,
-  Phone,
   Search,
   Shield,
-  User as UserIcon,
   Users,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -28,13 +25,13 @@ import {
   TableCell,
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { api, type User, type ApiResponse } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
 
 export default function ManageUsersPage() {
   const { user: currentAdmin } = useAuth();
   const [users, setUsers] = useState<User[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -42,8 +39,7 @@ export default function ManageUsersPage() {
 
   const [roleModalUser, setRoleModalUser] = useState<User | null>(null);
 
-  const loadUsers = useCallback(async () => {
-    setIsLoading(true);
+  const { isLoading } = useRemoteLoad([page, searchQuery], async (isCurrent) => {
     try {
       const params = new URLSearchParams();
       params.set("page", String(page));
@@ -61,21 +57,18 @@ export default function ManageUsersPage() {
         }>
       >(`/admin/users?${params.toString()}`);
 
+      if (!isCurrent()) return;
+
       setUsers(res.users || []);
       setTotalPages(res.totalPages || 1);
       setTotalCount(res.total || res.users?.length || 0);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
       const message =
         err instanceof Error ? err.message : "Failed to load platform users";
       toast.error(message);
-    } finally {
-      setIsLoading(false);
     }
-  }, [page, searchQuery]);
-
-  useEffect(() => {
-    loadUsers();
-  }, [loadUsers]);
+  });
 
   const handleRoleUpdated = (updatedUser: User) => {
     setUsers((prev) =>

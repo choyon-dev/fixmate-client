@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import {
   ArrowLeft,
   Camera,
-  CheckCircle2,
   DollarSign,
   MapPin,
   PlusCircle,

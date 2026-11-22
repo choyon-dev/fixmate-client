@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { toast } from "sonner";
 import { CheckCircle2, DollarSign, Wrench } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
@@ -22,14 +22,14 @@ export function CompleteJobModal({
   booking,
   onSuccess,
 }: CompleteJobModalProps) {
-  const [finalAmount, setFinalAmount] = useState<string>("");
+  const [finalAmount, setFinalAmount] = useState<string>(booking ? String(booking.finalAmount ?? booking.basePrice ?? "") : "");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  useEffect(() => {
-    if (booking) {
-      setFinalAmount(String(booking.finalAmount ?? booking.basePrice ?? ""));
-    }
-  }, [booking]);
+  const [syncedBooking, setSyncedBooking] = useState(booking);
+  if (booking && booking !== syncedBooking) {
+    setSyncedBooking(booking);
+    setFinalAmount(String(booking.finalAmount ?? booking.basePrice ?? ""));
+  }
 
   if (!booking) return null;
 

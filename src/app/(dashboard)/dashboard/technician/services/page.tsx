@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { toast } from "sonner";
@@ -29,36 +29,31 @@ import {
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api, type Service, type ApiResponse } from "@/lib/api";
+import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { formatPrice } from "@/lib/utils";
 
 export default function TechnicianServicesPage() {
   const [services, setServices] = useState<Service[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [togglingId, setTogglingId] = useState<string | null>(null);
 
   const [editModalService, setEditModalService] = useState<Service | null>(null);
   const [deleteModalService, setDeleteModalService] = useState<Service | null>(null);
 
-  const loadServices = useCallback(async () => {
-    setIsLoading(true);
+  const { isLoading } = useRemoteLoad([], async (isCurrent) => {
     try {
       const res = await api.get<ApiResponse<{ services: Service[] }>>(
         "/services/my"
       );
+      if (!isCurrent()) return;
       setServices(res.services || []);
     } catch (err: unknown) {
+      if (!isCurrent()) return;
       const message =
         err instanceof Error ? err.message : "Failed to load technician services";
       toast.error(message);
-    } finally {
-      setIsLoading(false);
     }
-  }, []);
-
-  useEffect(() => {
-    loadServices();
-  }, [loadServices]);
+  });
 
   const handleToggleAvailability = async (service: Service) => {
     setTogglingId(service._id);
