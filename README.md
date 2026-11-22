@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FixMate — Frontend Client
 
-## Getting Started
+Production-grade Next.js App Router client application for the FixMate repair marketplace, built with React 19, Tailwind CSS v4, and Turbopack.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 1. Architecture & Routing Directory
+
+```
+client/src/
+├── app/
+│   ├── (auth)/
+│   │   ├── sign-in/page.tsx          # Sign-in form with demo account quick-fill
+│   │   └── sign-up/page.tsx          # Role selection (Customer / Technician) registration
+│   ├── (dashboard)/
+│   │   ├── dashboard/page.tsx        # Proxy gateway routing users to their assigned role dashboard
+│   │   ├── dashboard/profile/        # Profile settings, avatar upload, and session security sign-out
+│   │   ├── dashboard/customer/       # Customer overview, bookings tracker, and payments history
+│   │   ├── dashboard/technician/     # Technician overview, service management, and job requests pipeline
+│   │   └── dashboard/admin/          # Admin overview, user directory, moderation, bookings, transactions
+│   ├── payment/
+│   │   ├── success/page.tsx          # Stripe checkout return handler and invoice retrieval
+│   │   └── cancel/page.tsx           # Cancelled checkout resolution view
+│   ├── services/
+│   │   ├── page.tsx                  # Dynamic services catalog with multi-filter sidebar & search
+│   │   └── [id]/page.tsx             # Service details, technician credentials, reviews, repair booking modal
+│   ├── layout.tsx                    # Root layout with theme provider and Sonner toaster
+│   ├── not-found.tsx                 # Custom 404 recovery view
+│   └── page.tsx                      # Homepage with editorial hero, featured services, and trust pillars
+├── components/
+│   ├── admin/                        # Admin moderation dialogs and role adjustment modals
+│   ├── dashboard/                    # Metric cards, booking cards, and zero-CLS skeleton loaders
+│   ├── layout/                       # Navbar, footer, dashboard shell, sidebar, and topbar
+│   ├── services/                     # Service cards, filter controls, and review submission forms
+│   └── ui/                           # Primitive components (Button, Input, Select, Badge, Table, Modal)
+├── context/
+│   ├── AuthContext.tsx               # Client authentication state, token storage, and user profile sync
+│   └── ThemeContext.tsx              # Persistent dark/light theme engine
+├── lib/
+│   ├── api.ts                        # Typed REST API client and ImgBB upload helper
+│   ├── utils.ts                      # Formatting utilities (currency, dates, tailwind merge)
+│   └── variants.ts                   # Class variance authority token definitions
+└── proxy.ts                          # Next.js server-side route protection proxy
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 2. Key Dependencies & NPM Packages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* `next`: Next.js 16.4.6 with Turbopack App Router.
+* `react` & `react-dom`: React 19.
+* `tailwindcss` & `@tailwindcss/postcss`: Tailwind CSS v4 styling engine.
+* `lucide-react`: Lightweight SVG icon system.
+* `sonner`: Toast notification manager.
+* `class-variance-authority`: Component variant design token utility.
+* `clsx` & `tailwind-merge`: Conditional class composition.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 3. Running Locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run type checks and production compilation:
+```bash
+npm run build
+```
