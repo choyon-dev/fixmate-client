@@ -12,7 +12,7 @@ import { BookingActionCard } from "@/components/service/BookingActionCard";
 import { ServiceReviewsSection } from "@/components/service/ServiceReviewsSection";
 import { ServiceSpecsGrid } from "@/components/service/ServiceSpecsGrid";
 import { TechnicianProfileCard } from "@/components/service/TechnicianProfileCard";
-import { CategoryIcon } from "@/lib/icons";
+
 import { fetchRelatedServices, fetchServiceById, fetchServiceReviews } from "@/lib/serverApi";
 
 interface PageProps {
