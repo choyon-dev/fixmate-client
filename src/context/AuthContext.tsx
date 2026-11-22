@@ -2,11 +2,10 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { api, User, ApiResponse } from "@/lib/api";
+import { api, ApiError, User, ApiResponse } from "@/lib/api";
 
 interface AuthContextType {
   user: User | null;
-  token: string | null;
   isLoading: boolean;
   login: (credentials: { email: string; password: string }) => Promise<User>;
   register: (data: {
@@ -23,80 +22,48 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-interface StoredSession {
-  user: User | null;
-  token: string | null;
-}
-
-const EMPTY_SESSION: StoredSession = { user: null, token: null };
-
-function syncSessionCookies(authToken: string | null, role: string | null) {
-  if (authToken && role) {
-    document.cookie = `fixmate_token=${authToken}; path=/; max-age=604800; SameSite=Lax`;
-    document.cookie = `fixmate_role=${role}; path=/; max-age=604800; SameSite=Lax`;
-  } else {
-    document.cookie = "fixmate_token=; path=/; max-age=0; SameSite=Lax";
-    document.cookie = "fixmate_role=; path=/; max-age=0; SameSite=Lax";
-  }
-}
-
-async function resolveStoredSession(): Promise<StoredSession> {
-  const storedToken = localStorage.getItem("fixmate_token");
-  if (!storedToken) {
-    return EMPTY_SESSION;
-  }
-
+async function fetchSessionUser(): Promise<User | null> {
   try {
     const res = await api.get<ApiResponse<User>>("/auth/me");
-    return res.user ? { user: res.user, token: storedToken } : EMPTY_SESSION;
-  } catch {
-    localStorage.removeItem("fixmate_token");
-    return EMPTY_SESSION;
+    return res.user ?? null;
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 401) {
+      await api.post("/auth/logout").catch(() => undefined);
+    }
+    return null;
   }
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const router = useRouter();
 
-  const applySession = useCallback((session: StoredSession) => {
-    setUser(session.user);
-    setToken(session.token);
-    syncSessionCookies(session.token, session.user?.role ?? null);
-    setIsLoading(false);
-  }, []);
-
   const refreshUser = useCallback(async (): Promise<User | null> => {
-    const session = await resolveStoredSession();
-    applySession(session);
-    return session.user;
-  }, [applySession]);
+    const sessionUser = await fetchSessionUser();
+    setUser(sessionUser);
+    setIsLoading(false);
+    return sessionUser;
+  }, []);
 
   useEffect(() => {
     let isActive = true;
-    resolveStoredSession().then((session) => {
-      if (isActive) {
-        applySession(session);
-      }
+    fetchSessionUser().then((sessionUser) => {
+      if (!isActive) return;
+      setUser(sessionUser);
+      setIsLoading(false);
     });
     return () => {
       isActive = false;
     };
-  }, [applySession]);
+  }, []);
 
   const login = async (credentials: { email: string; password: string }): Promise<User> => {
     const res = await api.post<ApiResponse<User>>("/auth/login", credentials);
-    if (!res.token || !res.user) {
+    if (!res.user) {
       throw new Error(res.message || "Authentication failed");
     }
-
-    localStorage.setItem("fixmate_token", res.token);
-    setToken(res.token);
     setUser(res.user);
-    syncSessionCookies(res.token, res.user.role);
-
     return res.user;
   };
 
@@ -108,15 +75,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     phone?: string;
   }): Promise<User> => {
     const res = await api.post<ApiResponse<User>>("/auth/register", data);
-    if (!res.token || !res.user) {
+    if (!res.user) {
       throw new Error(res.message || "Registration failed");
     }
-
-    localStorage.setItem("fixmate_token", res.token);
-    setToken(res.token);
     setUser(res.user);
-    syncSessionCookies(res.token, res.user.role);
-
     return res.user;
   };
 
@@ -125,11 +87,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await api.post("/auth/logout");
     } catch {
     } finally {
-      localStorage.removeItem("fixmate_token");
       setUser(null);
-      setToken(null);
-      syncSessionCookies(null, null);
       router.push("/sign-in");
+      router.refresh();
     }
   };
 
@@ -137,7 +97,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
-        token,
         isLoading,
         login,
         register,

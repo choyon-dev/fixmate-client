@@ -144,7 +144,7 @@ export interface ApiResponse<T = unknown> {
   [key: string]: unknown;
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+export const BROWSER_API_BASE = "/api";
 
 export class ApiError extends Error {
   status: number;
@@ -162,16 +162,10 @@ async function request<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const token = typeof window !== "undefined" ? localStorage.getItem("fixmate_token") : null;
-
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     ...(options.headers as Record<string, string>),
   };
-
-  if (token) {
-    headers["Authorization"] = `Bearer ${token}`;
-  }
 
   const config: RequestInit = {
     ...options,
@@ -179,7 +173,7 @@ async function request<T>(
     credentials: "include",
   };
 
-  const response = await fetch(`${API_BASE}${endpoint}`, config);
+  const response = await fetch(`${BROWSER_API_BASE}${endpoint}`, config);
 
   let data: ApiResponse<T>;
   try {

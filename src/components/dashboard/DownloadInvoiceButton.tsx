@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { toast } from "sonner";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { BROWSER_API_BASE } from "@/lib/api";
 
 interface DownloadInvoiceButtonProps {
   bookingId: string;
@@ -25,21 +26,8 @@ export function DownloadInvoiceButton({
   const handleDownload = async () => {
     setIsDownloading(true);
     try {
-      const apiBase =
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
-      const token =
-        typeof window !== "undefined"
-          ? localStorage.getItem("fixmate_token")
-          : null;
-
-      const headers: Record<string, string> = {};
-      if (token) {
-        headers["Authorization"] = `Bearer ${token}`;
-      }
-
-      const res = await fetch(`${apiBase}/bookings/${bookingId}/invoice`, {
+      const res = await fetch(`${BROWSER_API_BASE}/bookings/${bookingId}/invoice`, {
         method: "GET",
-        headers,
         credentials: "include",
       });
 
