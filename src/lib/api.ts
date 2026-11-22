@@ -225,7 +225,10 @@ export const api = {
 };
 
 export async function uploadToImgBB(file: File): Promise<string> {
-  const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY || "8b6ad1340ef299b65c0888e64299d2b8";
+  const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
+  if (!apiKey) {
+    throw new Error("Image upload is not configured");
+  }
   const formData = new FormData();
   formData.append("image", file);
 
