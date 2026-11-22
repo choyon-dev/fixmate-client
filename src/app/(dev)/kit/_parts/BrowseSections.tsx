@@ -1,26 +1,30 @@
 import React from "react";
-import { ResultsHeader } from "@/components/patterns/ResultsHeader";
 import { ServiceBrowser } from "@/components/patterns/ServiceBrowser";
-import { ServiceResultsSkeleton } from "@/components/patterns/ServiceResults";
-import { fetchServiceFilters } from "@/lib/serverApi";
+import { ServiceResults } from "@/components/patterns/ServiceResults";
+import { fetchLatestServices, fetchServiceFilters } from "@/lib/serverApi";
 import { parseServiceQuery } from "@/lib/serviceQuery";
-import { KitRow, KitSection } from "./KitSection";
+import { KitSection } from "./KitSection";
+import { FilterControlSections } from "./FilterControlSections";
 
 export async function BrowseSections() {
-  const options = await fetchServiceFilters().catch(() => null);
+  const [options, latest] = await Promise.all([fetchServiceFilters().catch(() => null), fetchLatestServices().catch(() => [])]);
+  const slides = latest.map((service) => ({ src: service.image, alt: service.title }));
 
   return (
-    <KitSection id="browse" title="Browse services patterns">
-      {options ? (
-        <ServiceBrowser query={parseServiceQuery({}, options)} options={options} total={14} basePath="/kit">
-          <ServiceResultsSkeleton count={3} />
-        </ServiceBrowser>
-      ) : (
-        <p className="text-small text-muted">Start the API to preview the filter bar with live options.</p>
-      )}
-      <KitRow label="Results header while updating">
-        <ResultsHeader title="Air conditioner repairs at home" total={2} isUpdating />
-      </KitRow>
-    </KitSection>
+    <>
+      {options && <FilterControlSections slides={slides} options={options} />}
+      <KitSection id="browse" title="Browse services patterns">
+        <p className="text-small text-muted">
+          The full browsing layout: services hero, filter panel and sheet, results toolbar with active filters, and compact results.
+        </p>
+        {options ? (
+          <ServiceBrowser heroTitle="Hero with carousel" slides={slides} query={parseServiceQuery({}, options)} options={options} total={latest.length} basePath="/kit">
+            <ServiceResults services={latest.slice(0, 4)} page={1} totalPages={1} pageHrefs={["/kit"]} resetHref="/kit" />
+          </ServiceBrowser>
+        ) : (
+          <p className="text-small text-muted">Start the API to preview the browse patterns with live options.</p>
+        )}
+      </KitSection>
+    </>
   );
 }

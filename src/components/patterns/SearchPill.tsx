@@ -12,6 +12,8 @@ export function SearchPill({
   defaultValue = "",
   action = "/services",
   tone = "default",
+  onSearch,
+  maxLength,
   className,
 }: {
   placeholder?: string;
@@ -19,15 +21,27 @@ export function SearchPill({
   defaultValue?: string;
   action?: string;
   tone?: "default" | "onDeep";
+  onSearch?: (value: string) => void;
+  maxLength?: number;
   className?: string;
 }) {
   const router = useRouter();
   const inputId = useId();
   const [query, setQuery] = useState(defaultValue);
+  const [syncedValue, setSyncedValue] = useState(defaultValue);
+
+  if (defaultValue !== syncedValue) {
+    setSyncedValue(defaultValue);
+    setQuery(defaultValue);
+  }
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     const trimmed = query.trim();
+    if (onSearch) {
+      onSearch(trimmed);
+      return;
+    }
     router.push(trimmed ? `${action}?search=${encodeURIComponent(trimmed)}` : action);
   };
 
@@ -50,6 +64,7 @@ export function SearchPill({
           id={inputId}
           type="search"
           value={query}
+          maxLength={maxLength}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={placeholder}
           className={cn(

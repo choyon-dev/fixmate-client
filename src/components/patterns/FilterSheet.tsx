@@ -1,106 +1,38 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Button } from "@/components/ui/Button";
-import { Chip } from "@/components/ui/Chip";
 import { Sheet } from "@/components/ui/Sheet";
-import { CategoryIcon } from "@/lib/icons";
-import type { FilterOption, ServiceFilterOptions, ServiceQuery } from "@/lib/serviceQuery";
-
-function ChipGroup({
-  legend,
-  options,
-  value,
-  anyLabel,
-  onChange,
-}: {
-  legend: string;
-  options: FilterOption[];
-  value: string | null;
-  anyLabel: string;
-  onChange: (value: string | null) => void;
-}) {
-  return (
-    <fieldset className="flex flex-col gap-3">
-      <legend className="mb-1 text-small font-semibold text-ink">{legend}</legend>
-      <div className="flex flex-wrap gap-2">
-        <Chip outlined active={value === null} onClick={() => onChange(null)}>
-          {anyLabel}
-        </Chip>
-        {options.map((option) => (
-          <Chip
-            key={option.value}
-            outlined
-            active={value === option.value}
-            onClick={() => onChange(option.value)}
-            icon={option.icon ? <CategoryIcon name={option.icon} aria-hidden /> : undefined}
-          >
-            {option.label}
-          </Chip>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
+import { FilterPanel } from "@/components/patterns/FilterPanel";
+import type { ServiceFilterOptions, ServiceQuery } from "@/lib/serviceQuery";
 
 export function FilterSheet({
   isOpen,
   onClose,
   query,
   options,
-  onApply,
+  total,
+  onChange,
 }: {
   isOpen: boolean;
   onClose: () => void;
   query: ServiceQuery;
   options: ServiceFilterOptions;
-  onApply: (changes: { category: string | null; serviceMode: string | null }) => void;
+  total: number | null;
+  onChange: (changes: Partial<ServiceQuery>) => void;
 }) {
-  const [category, setCategory] = useState(query.category);
-  const [serviceMode, setServiceMode] = useState(query.serviceMode);
-  const [wasOpen, setWasOpen] = useState(isOpen);
-
-  if (isOpen !== wasOpen) {
-    setWasOpen(isOpen);
-    if (isOpen) {
-      setCategory(query.category);
-      setServiceMode(query.serviceMode);
-    }
-  }
-
   return (
     <Sheet
       isOpen={isOpen}
       onClose={onClose}
-      title="Filters"
+      title="Filter repairs"
       footer={
-        <div className="grid grid-cols-[auto_1fr] gap-3">
-          <Button
-            variant="ghost"
-            size="lg"
-            onClick={() => {
-              setCategory(null);
-              setServiceMode(null);
-            }}
-          >
-            Clear
-          </Button>
-          <Button
-            size="lg"
-            onClick={() => {
-              onApply({ category, serviceMode });
-              onClose();
-            }}
-          >
-            Show results
-          </Button>
-        </div>
+        <Button size="lg" fullWidth onClick={onClose}>
+          {total === null ? "Show results" : `Show ${total} ${total === 1 ? "service" : "services"}`}
+        </Button>
       }
     >
-      <div className="flex flex-col gap-7">
-        <ChipGroup legend="Category" options={options.categories} value={category} anyLabel="All categories" onChange={setCategory} />
-        <ChipGroup legend="Service mode" options={options.serviceModes} value={serviceMode} anyLabel="Any mode" onChange={setServiceMode} />
-      </div>
+      <FilterPanel query={query} options={options} onChange={onChange} headingLevel="h3" className="[&>div:first-child>h3]:sr-only" />
     </Sheet>
   );
 }

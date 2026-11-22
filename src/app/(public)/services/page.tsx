@@ -4,18 +4,30 @@ import { RefreshCw } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
+import type { CarouselSlide } from "@/components/ui/ImageCarousel";
 import { ServiceBrowser } from "@/components/patterns/ServiceBrowser";
 import { ServiceResults } from "@/components/patterns/ServiceResults";
-import { fetchServiceFilters, fetchServiceList, type ServiceListResult } from "@/lib/serverApi";
+import { fetchLatestServices, fetchServiceFilters, fetchServiceList, type ServiceListResult } from "@/lib/serverApi";
 import { parseServiceQuery, serviceQueryHref, serviceQueryTitle, type ServiceFilterOptions } from "@/lib/serviceQuery";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+const HERO_TITLE = "Every repair, priced upfront.";
 
 async function loadFilters(): Promise<ServiceFilterOptions | null> {
   try {
     return await fetchServiceFilters();
   } catch {
     return null;
+  }
+}
+
+async function loadSlides(): Promise<CarouselSlide[]> {
+  try {
+    const services = await fetchLatestServices();
+    return services.map((service) => ({ src: service.image, alt: service.title }));
+  } catch {
+    return [];
   }
 }
 
@@ -39,7 +51,7 @@ function UnavailableState({ retryHref }: { retryHref: string }) {
 
 export default async function ServicesPage({ searchParams }: { searchParams: SearchParams }) {
   const rawParams = await searchParams;
-  const options = await loadFilters();
+  const [options, slides] = await Promise.all([loadFilters(), loadSlides()]);
 
   if (!options) {
     return (
@@ -56,7 +68,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
 
   let list: ServiceListResult | null = null;
   try {
-    list = await fetchServiceList(query, options.pageSize);
+    list = await fetchServiceList(query, options);
   } catch {
     list = null;
   }
@@ -70,9 +82,9 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
     : [];
 
   return (
-    <section aria-label="Browse services" className="pb-section pt-10 sm:pt-12">
-      <Container>
-        <ServiceBrowser query={query} options={options} total={list?.total ?? null}>
+    <section aria-label="Browse services" className="pb-section pt-10 sm:pt-12 lg:pt-14">
+      <Container className="max-w-[88rem]">
+        <ServiceBrowser heroTitle={HERO_TITLE} slides={slides} query={query} options={options} total={list?.total ?? null}>
           {list ? (
             <ServiceResults
               services={list.services}
