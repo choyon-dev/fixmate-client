@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, LogOut, ChevronRight } from "lucide-react";
+import { Menu, ChevronRight } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { ThemeToggle } from "@/context/ThemeContext";
 import { Avatar } from "@/components/ui/Avatar";
@@ -15,7 +15,7 @@ interface DashboardTopbarProps {
 
 export function DashboardTopbar({ onMobileMenuToggle }: DashboardTopbarProps) {
   const pathname = usePathname();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
 
   const getBreadcrumbs = () => {
     const parts = pathname.split("/").filter(Boolean);
@@ -89,15 +89,6 @@ export function DashboardTopbar({ onMobileMenuToggle }: DashboardTopbarProps) {
               </Badge>
             </div>
           </Link>
-
-          <button
-            type="button"
-            onClick={() => logout()}
-            aria-label="Log out"
-            className="p-2 rounded-full text-danger hover:bg-danger/10 transition-colors"
-          >
-            <LogOut className="w-4 h-4" />
-          </button>
         </div>
       </div>
     </header>

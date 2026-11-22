@@ -17,7 +17,6 @@ import {
   User as UserIcon,
   ChevronLeft,
   ChevronRight,
-  LogOut,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Avatar } from "@/components/ui/Avatar";
@@ -38,7 +37,7 @@ export function DashboardSidebar({
   setIsMobileOpen,
 }: DashboardSidebarProps) {
   const pathname = usePathname();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
 
   const getNavItems = () => {
     const role = user?.role || "customer";
@@ -132,9 +131,10 @@ export function DashboardSidebar({
       </nav>
 
       <div className="p-3 border-t border-line bg-sunken/30">
-        <div
+        <Link
+          href="/dashboard/profile"
           className={cn(
-            "flex items-center gap-3 p-2 rounded-control bg-surface border border-line",
+            "flex items-center gap-3 p-2 rounded-control bg-surface border border-line hover:border-line-strong hover:bg-sunken/50 transition-colors",
             isCollapsed && "justify-center p-1.5"
           )}
         >
@@ -149,17 +149,7 @@ export function DashboardSidebar({
               </Badge>
             </div>
           )}
-          {!isCollapsed && (
-            <button
-              type="button"
-              onClick={() => logout()}
-              aria-label="Log out"
-              className="p-1.5 text-danger hover:bg-danger/10 rounded-full transition-colors"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          )}
-        </div>
+        </Link>
       </div>
     </div>
   );
