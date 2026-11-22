@@ -129,12 +129,16 @@ export interface ApiResponse<T = unknown> {
   bookings?: Booking[];
   booking?: Booking;
   payments?: Payment[];
+  payment?: Payment;
+  review?: BookingReview;
+  alreadyProcessed?: boolean;
   total?: number;
   page?: number;
   totalPages?: number;
   stats?: Record<string, unknown>;
   url?: string;
   errors?: Array<{ field: string; message: string }>;
+  [key: string]: unknown;
 }
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
