@@ -30,7 +30,7 @@ function readStoredTheme(): Theme | null {
 }
 
 function getClientTheme(): Theme {
-  return readStoredTheme() ?? (window.matchMedia(DARK_SCHEME_QUERY).matches ? "dark" : "light");
+  return readStoredTheme() ?? "light";
 }
 
 function getServerTheme(): Theme {

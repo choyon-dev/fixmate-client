@@ -12,6 +12,12 @@ Production-grade Next.js App Router client application for the FixMate repair ma
 
 ---
 
+## Preview
+
+![FixMate Homepage Hero Preview](./public/hero-preview.png)
+
+---
+
 ## 1. Architecture & Routing Directory
 
 ```

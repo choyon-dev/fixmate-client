@@ -19,12 +19,18 @@ const hindSiliguri = Hind_Siliguri({
   display: "swap",
 });
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem("fixmate_theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem("fixmate_theme");var d=t==="dark";document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
 
 export const metadata: Metadata = {
   title: "FixMate | Device and appliance repair in Dhaka",
   description:
     "Book a verified technician for your phone, laptop, AC, fridge, TV or washing machine. See the price first and pay after the repair is done.",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+  },
 };
 
 export const viewport: Viewport = {
