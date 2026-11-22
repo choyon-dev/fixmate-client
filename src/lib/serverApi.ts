@@ -1,4 +1,4 @@
-import type { Service } from "@/lib/api";
+import type { Service, TechnicianPublicProfile, TechnicianReview, TechnicianSummary } from "@/lib/api";
 import { serviceQueryToParams, type ServiceFilterOptions, type ServiceQuery } from "@/lib/serviceQuery";
 
 const API_BASE = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000/api";
@@ -64,6 +64,62 @@ export async function fetchServiceById(id: string): Promise<Service | null> {
     if (err instanceof ApiStatusError && (err.status === 404 || err.status === 400)) return null;
     throw err;
   }
+}
+
+export interface CategoryDetail {
+  value: string;
+  slug: string;
+  label: string;
+  description: string;
+  icon: string;
+  defaultImage: string;
+  serviceCount: number;
+  startingPrice: number | null;
+}
+
+export async function fetchCategoryBySlug(slug: string): Promise<CategoryDetail | null> {
+  try {
+    const data = await getJson<{ category: CategoryDetail }>(`/categories/${encodeURIComponent(slug)}`, { next: { revalidate: 300 } });
+    return data.category;
+  } catch (err) {
+    if (err instanceof ApiStatusError && err.status === 404) return null;
+    throw err;
+  }
+}
+
+export async function fetchCategories(): Promise<CategoryDetail[]> {
+  const data = await getJson<{ categories: CategoryDetail[] }>("/categories", { next: { revalidate: 300 } });
+  return data.categories;
+}
+
+export interface TechnicianProfileResult {
+  technician: TechnicianPublicProfile;
+  services: Service[];
+  reviews: TechnicianReview[];
+}
+
+export async function fetchTechnicianBySlug(slug: string): Promise<TechnicianProfileResult | null> {
+  try {
+    return await getJson<TechnicianProfileResult>(`/technicians/${encodeURIComponent(slug)}`, { cache: "no-store" });
+  } catch (err) {
+    if (err instanceof ApiStatusError && err.status === 404) return null;
+    throw err;
+  }
+}
+
+export async function fetchTechnicians(): Promise<TechnicianSummary[]> {
+  const data = await getJson<{ technicians: TechnicianSummary[] }>("/technicians", { next: { revalidate: 300 } });
+  return data.technicians;
+}
+
+export async function fetchSitemapServices(): Promise<Array<{ slug?: string; _id: string; updatedAt?: string }>> {
+  const first = await getJson<{ services: Service[]; totalPages: number }>("/services?limit=24&page=1", { next: { revalidate: 3600 } });
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, first.totalPages - 1) }, (_, index) =>
+      getJson<{ services: Service[] }>(`/services?limit=24&page=${index + 2}`, { next: { revalidate: 3600 } })
+    )
+  );
+  return [first, ...rest].flatMap((page) => page.services.map(({ _id, slug, updatedAt }) => ({ _id, slug, updatedAt })));
 }
 
 export async function fetchServiceReviews(id: string): Promise<ServiceReviewsResult> {

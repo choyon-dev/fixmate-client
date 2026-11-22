@@ -9,7 +9,6 @@ import {
   ArrowLeft,
   Camera,
   DollarSign,
-  MapPin,
   PlusCircle,
   Upload,
   Wrench,
@@ -19,6 +18,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
+import { useAuth } from "@/context/AuthContext";
+import { AreaPicker } from "@/components/patterns/AreaPicker";
 import { api, uploadToImgBB, type Service, type ApiResponse } from "@/lib/api";
 import { useFilterOptions } from "@/lib/useFilterOptions";
 
@@ -34,7 +35,9 @@ export default function AddServicePage() {
   const [chosenServiceMode, setServiceMode] = useState("");
   const category = chosenCategory || categoryOptions[0]?.value || "";
   const serviceMode = chosenServiceMode || serviceModeOptions[0]?.value || "";
-  const [serviceArea, setServiceArea] = useState("");
+  const { user } = useAuth();
+  const [chosenAreas, setAreas] = useState<string[] | null>(null);
+  const areas = chosenAreas ?? user?.serviceAreas ?? [];
   const [basePrice, setBasePrice] = useState("");
   const [estimatedDuration, setEstimatedDuration] = useState("");
   const [description, setDescription] = useState("");
@@ -82,6 +85,10 @@ export default function AddServicePage() {
       toast.error("Please provide a valid positive base price");
       return;
     }
+    if (areas.length === 0) {
+      toast.error("Choose at least one service area");
+      return;
+    }
     if (!estimatedDuration.trim()) {
       toast.error("Please specify estimated duration");
       return;
@@ -93,7 +100,7 @@ export default function AddServicePage() {
         title: title.trim(),
         category,
         serviceMode,
-        serviceArea: serviceArea.trim() || undefined,
+        areas,
         basePrice: Number(basePrice),
         estimatedDuration: estimatedDuration.trim(),
         description: description.trim(),
@@ -184,16 +191,13 @@ export default function AddServicePage() {
             </div>
           </div>
 
-          <div>
-            <Input
-              label="Service area"
-              value={serviceArea}
-              onChange={(e) => setServiceArea(e.target.value)}
-              placeholder="e.g. Mirpur, Dhanmondi & Mohammadpur"
-              leadingIcon={<MapPin className="size-4" />}
-              helperText="Leave empty to use the area from your profile."
-            />
-          </div>
+          <AreaPicker
+            label="Service areas"
+            required
+            value={areas}
+            onChange={setAreas}
+            helperText="Pick every area you can reach for this service. Your profile areas are selected to start with."
+          />
 
           <div>
             <label className="block text-small font-medium text-ink mb-1.5">

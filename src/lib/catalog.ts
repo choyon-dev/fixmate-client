@@ -1,5 +1,9 @@
-export function categoryHref(value: string) {
-  return `/services?category=${encodeURIComponent(value)}`;
+export function categoryHref(slug: string) {
+  return `/categories/${slug}`;
+}
+
+export function technicianHref(slug: string) {
+  return `/technicians/${slug}`;
 }
 
 export const contactDetails = {

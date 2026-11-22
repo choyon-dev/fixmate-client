@@ -15,6 +15,9 @@ export interface User {
   rating?: number;
   reviewCount?: number;
   completedJobs?: number;
+  slug?: string;
+  serviceAreas?: string[];
+  verification?: { status: "unverified" | "verified"; verifiedAt?: string | null };
   createdAt: string;
 }
 
@@ -42,6 +45,8 @@ export interface Service {
   technicianName?: string;
   technicianEmail?: string;
   technician?: TechnicianProfile;
+  areas?: string[];
+  maxFinalAmount?: number;
   technicianId?: string | { _id: string; name: string; avatar?: string; rating?: number; reviewCount?: number };
   approvalStatus?: "pending" | "approved" | "rejected";
   status?: "pending" | "approved" | "rejected";
@@ -112,10 +117,60 @@ export interface Payment {
 
 export interface TechnicianProfile {
   name: string;
+  slug?: string | null;
+  verified?: boolean;
   image?: string;
   area?: string;
   bio?: string;
   completedJobs?: number;
+  averageRating?: number;
+  reviewCount?: number;
+  memberSince?: string | null;
+}
+
+export interface AreaOption {
+  value: string;
+  label: string;
+}
+
+export interface TechnicianSummary {
+  slug: string;
+  name: string;
+  image: string;
+  areas: AreaOption[];
+  verified: boolean;
+  averageRating: number;
+  reviewCount: number;
+  updatedAt?: string;
+}
+
+export interface TechnicianPublicProfile {
+  slug: string;
+  name: string;
+  image: string;
+  bio: string;
+  areas: AreaOption[];
+  memberSince: string;
+  verified: boolean;
+  verifiedAt: string | null;
+  categories: Array<{ value: string; slug: string; label: string; icon: string }>;
+  stats: {
+    completedJobs: number;
+    averageRating: number;
+    reviewCount: number;
+    ratingBreakdown: Array<{ stars: number; count: number }>;
+    responseHours: number | null;
+    activeServices: number;
+  };
+}
+
+export interface TechnicianReview {
+  customerName: string;
+  rating: number;
+  comment: string;
+  serviceTitle: string;
+  serviceSlug: string | null;
+  createdAt: string;
 }
 
 export interface ApiResponse<T = unknown> {

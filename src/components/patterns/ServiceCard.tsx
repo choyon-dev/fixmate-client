@@ -9,7 +9,7 @@ import { Card, CardBody, CardFooter, CardMedia, CardMediaBadge, CardTitle } from
 import { Price } from "@/components/ui/Price";
 import { Rating } from "@/components/ui/Rating";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { TechnicianSummary } from "@/components/patterns/TechnicianSummary";
+import { TechnicianByline } from "@/components/patterns/TechnicianByline";
 import type { Service } from "@/lib/api";
 import { CategoryIcon } from "@/lib/icons";
 import { findCategory, useCategories } from "@/lib/useCategories";
@@ -22,7 +22,7 @@ export interface ServiceCardProps {
   showTechnician?: boolean;
 }
 
-export function ServiceCard({ service, size = "default", showTechnician = false }: ServiceCardProps) {
+export function ServiceCard({ service, size = "default", showTechnician = true }: ServiceCardProps) {
   const compact = size === "compact";
   const { categories } = useCategories();
   const category = findCategory(categories, service.category);
@@ -56,7 +56,15 @@ export function ServiceCard({ service, size = "default", showTechnician = false 
             {service.title}
           </Link>
         </CardTitle>
-        {showTechnician && <TechnicianSummary name={service.technicianName ?? "FixMate technician"} area={service.serviceArea} />}
+        {showTechnician && (
+          <TechnicianByline
+            name={service.technician?.name ?? service.technicianName ?? "Technician"}
+            slug={service.technician?.slug}
+            verified={service.technician?.verified}
+            area={service.serviceArea}
+            size={compact ? "compact" : "default"}
+          />
+        )}
         <CardFooter>
           <Price amount={service.basePrice} label="Starting at" size={compact ? "sm" : "md"} />
           <ButtonLink href={href} variant="secondary" size="sm" aria-label={`View details for ${service.title}`}>
@@ -75,6 +83,7 @@ export function ServiceCardSkeleton() {
       <div className="flex flex-col gap-3 px-2 pb-1.5 pt-2">
         <Skeleton shape="line" className="w-2/5" />
         <Skeleton shape="line" className="h-6 w-4/5" />
+        <Skeleton shape="line" className="w-1/2" />
         <div className="mt-2 flex items-center justify-between border-t border-dashed border-line pt-3.5">
           <Skeleton shape="line" className="h-8 w-20" />
           <Skeleton className="h-9.5 w-28 rounded-full" />

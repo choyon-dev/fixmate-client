@@ -3,12 +3,13 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
-import { Camera, DollarSign, MapPin, Save, Upload, Wrench } from "lucide-react";
+import { Camera, DollarSign, Save, Upload, Wrench } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
+import { AreaPicker } from "@/components/patterns/AreaPicker";
 import { api, uploadToImgBB, type Service, type ApiResponse } from "@/lib/api";
 import { useFilterOptions } from "@/lib/useFilterOptions";
 
@@ -33,7 +34,7 @@ export function EditServiceModal({
   const serviceModeOptions = options?.serviceModes.map(({ value, label }) => ({ value, label })) ?? [];
   const [category, setCategory] = useState(service?.category ?? "");
   const [serviceMode, setServiceMode] = useState(service?.serviceMode ?? "");
-  const [serviceArea, setServiceArea] = useState("");
+  const [areas, setAreas] = useState<string[]>(service?.areas ?? []);
   const [basePrice, setBasePrice] = useState("");
   const [estimatedDuration, setEstimatedDuration] = useState("");
   const [description, setDescription] = useState("");
@@ -48,7 +49,7 @@ export function EditServiceModal({
     setTitle(service.title || "");
     setCategory(service.category);
     setServiceMode(service.serviceMode);
-    setServiceArea(service.serviceArea || "");
+    setAreas(service.areas ?? []);
     setBasePrice(String(service.basePrice || ""));
     setEstimatedDuration(service.estimatedDuration || "");
     setDescription(service.description || "");
@@ -86,6 +87,14 @@ export function EditServiceModal({
       return;
     }
 
+    if (areas.length === 0) {
+
+      toast.error("Choose at least one service area");
+
+      return;
+
+    }
+
     const priceNum = Number(basePrice);
     if (isNaN(priceNum) || priceNum <= 0) {
       toast.error("Base price must be a positive number");
@@ -100,7 +109,7 @@ export function EditServiceModal({
           title: title.trim(),
           category,
           serviceMode,
-          serviceArea: serviceArea.trim(),
+          areas,
           basePrice: priceNum,
           estimatedDuration: estimatedDuration.trim(),
           description: description.trim(),
@@ -117,7 +126,7 @@ export function EditServiceModal({
           title: title.trim(),
           category,
           serviceMode,
-          serviceArea: serviceArea.trim(),
+          areas,
           basePrice: priceNum,
           estimatedDuration: estimatedDuration.trim(),
           description: description.trim(),
@@ -218,13 +227,7 @@ export function EditServiceModal({
           </div>
 
           <div className="sm:col-span-2">
-            <Input
-              label="Service area"
-              value={serviceArea}
-              onChange={(e) => setServiceArea(e.target.value)}
-              placeholder="e.g. Mirpur & Dhanmondi, Dhaka"
-              leadingIcon={<MapPin className="size-4" />}
-            />
+            <AreaPicker label="Service areas" required value={areas} onChange={setAreas} />
           </div>
 
           <div className="sm:col-span-2">
@@ -234,7 +237,7 @@ export function EditServiceModal({
             <Textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Describe scope of work, warranty coverage, diagnostic procedure..."
+              placeholder="What the repair covers, which parts you use and how long it takes"
               rows={3}
               required
             />

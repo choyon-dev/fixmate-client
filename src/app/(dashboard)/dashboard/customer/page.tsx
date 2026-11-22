@@ -199,7 +199,7 @@ export default function CustomerDashboardOverview() {
           <EmptyState
             icon={<Wrench className="size-6 text-brand" />}
             title="No repair requests yet"
-            description="You haven't requested any repair services yet. Explore our verified technicians and catalog to get started."
+            description="You haven't requested a repair yet. Browse services to get started."
             action={
               <Link href="/services">
                 <Button variant="primary" leftIcon={<PlusCircle className="size-4" />}>

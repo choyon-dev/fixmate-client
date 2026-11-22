@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ChevronRight, Wrench } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { CardMedia, CardMediaBadge } from "@/components/ui/Card";
@@ -13,7 +13,9 @@ import { ServiceReviewsSection } from "@/components/service/ServiceReviewsSectio
 import { ServiceSpecsGrid } from "@/components/service/ServiceSpecsGrid";
 import { TechnicianProfileCard } from "@/components/service/TechnicianProfileCard";
 
-import { fetchRelatedServices, fetchServiceById, fetchServiceReviews } from "@/lib/serverApi";
+import { fetchRelatedServices, fetchServiceById, fetchServiceFilters, fetchServiceReviews } from "@/lib/serverApi";
+import { categoryHref } from "@/lib/catalog";
+import { JsonLd } from "@/components/patterns/JsonLd";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -22,9 +24,10 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const service = await fetchServiceById(id);
-  if (!service) return { title: "Service Not Found | FixMate" };
+  if (!service) return { title: "Service not found | FixMate" };
   return {
     title: `${service.title} | FixMate Repairs`,
+    alternates: { canonical: `/services/${service.slug || service._id}` },
     description: service.description.slice(0, 160),
     openGraph: {
       title: `${service.title} | FixMate`,
@@ -41,14 +44,36 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   if (!service) {
     notFound();
   }
+  if (service.slug && decodeURIComponent(id) !== service.slug) {
+    permanentRedirect(`/services/${service.slug}`);
+  }
 
-  const [reviewsData, relatedServices] = await Promise.all([
+  const [reviewsData, relatedServices, options] = await Promise.all([
     fetchServiceReviews(service._id),
     fetchRelatedServices(service.category, service._id, 4),
+    fetchServiceFilters().catch(() => null),
   ]);
+  const category = options?.categories.find((option) => option.value === service.category);
+  const mode = options?.serviceModes.find((option) => option.value === service.serviceMode);
+  const categoryLabel = category?.label ?? service.category;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: service.description,
+    image: service.image,
+    serviceType: categoryLabel,
+    areaServed: service.serviceArea,
+    provider: { "@type": "Person", name: service.technician?.name ?? service.technicianName },
+    offers: { "@type": "Offer", price: service.basePrice, priceCurrency: "USD" },
+    ...((service.reviewCount ?? 0) > 0
+      ? { aggregateRating: { "@type": "AggregateRating", ratingValue: service.averageRating, reviewCount: service.reviewCount } }
+      : {}),
+  };
 
   return (
     <article className="pb-section pt-6 sm:pt-8 lg:pt-10">
+      <JsonLd data={structuredData} />
       <Container>
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-small text-muted">
           <Link href="/" className="hover:text-ink transition-colors">
@@ -60,10 +85,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </Link>
           <ChevronRight className="size-3.5 text-line-strong" aria-hidden />
           <Link
-            href={`/services?category=${encodeURIComponent(service.category)}`}
+            href={category?.slug ? categoryHref(category.slug) : "/services"}
             className="hover:text-ink transition-colors"
           >
-            {service.category}
+            {categoryLabel}
           </Link>
           <ChevronRight className="size-3.5 text-line-strong" aria-hidden />
           <span className="text-ink font-medium truncate max-w-[240px] sm:max-w-md" aria-current="page">
@@ -85,7 +110,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 />
                 <CardMediaBadge>
                   <Badge tone="overlay" size="md">
-                    {service.category}
+                    {categoryLabel}
                   </Badge>
                 </CardMediaBadge>
               </CardMedia>
@@ -95,7 +120,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <div className="flex flex-wrap items-center gap-2.5">
                 <Badge tone="brand" size="sm" className="gap-1.5">
                   <Wrench className="size-3.5" aria-hidden />
-                  {service.serviceMode}
+                  {mode?.label ?? service.serviceMode}
                 </Badge>
                 {(service.reviewCount ?? 0) > 0 && (
                   <Rating value={service.averageRating ?? 0} count={service.reviewCount ?? 0} size="sm" />
@@ -107,7 +132,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               </h1>
 
               <div className="flex flex-col gap-2 pt-2">
-                <h2 className="font-head text-h3 font-bold text-ink">Repair Overview</h2>
+                <h2 className="font-head text-h3 font-bold text-ink">About this repair</h2>
                 <p className="text-body text-ink/90 leading-relaxed whitespace-pre-line">
                   {service.description}
                 </p>
@@ -115,7 +140,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </div>
 
             <div className="border-t border-line pt-6">
-              <ServiceSpecsGrid service={service} />
+              <ServiceSpecsGrid service={service} modeLabel={mode?.label ?? service.serviceMode} />
             </div>
 
             <div className="border-t border-line pt-8">

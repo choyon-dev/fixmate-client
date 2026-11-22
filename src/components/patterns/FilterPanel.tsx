@@ -98,7 +98,9 @@ export function FilterPanel({
           <CheckboxList
             values={query.areas}
             onChange={(areas) => onChange({ areas })}
-            items={options.areas.map(({ value, label, serviceCount }) => ({ value, label, count: serviceCount }))}
+            items={options.areas
+              .filter(({ value, serviceCount }) => (serviceCount ?? 0) > 0 || query.areas.includes(value))
+              .map(({ value, label, serviceCount }) => ({ value, label, count: serviceCount }))}
           />
         </FilterGroup>
       )}

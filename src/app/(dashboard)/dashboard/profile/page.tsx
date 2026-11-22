@@ -18,9 +18,11 @@ import { useAuth } from "@/context/AuthContext";
 import { PageHeader } from "@/components/ui/Container";
 import { Avatar } from "@/components/ui/Avatar";
 import { RoleBadge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
+import { AreaPicker } from "@/components/patterns/AreaPicker";
+import { technicianHref } from "@/lib/catalog";
 import { api, uploadToImgBB, type User, type ApiResponse } from "@/lib/api";
 
 export default function ProfilePage() {
@@ -30,6 +32,8 @@ export default function ProfilePage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [area, setArea] = useState("");
+  const [serviceAreas, setServiceAreas] = useState<string[]>([]);
+  const isTechnician = user?.role === "technician";
   const [bio, setBio] = useState("");
   const [image, setImage] = useState("");
 
@@ -43,6 +47,7 @@ export default function ProfilePage() {
     setName(user.name || "");
     setPhone(user.phone || "");
     setArea(user.area || "");
+    setServiceAreas(user.serviceAreas ?? []);
     setBio(user.bio || "");
     setImage(user.image || "");
   }
@@ -90,7 +95,7 @@ export default function ProfilePage() {
         {
           name: name.trim(),
           phone: phone.trim(),
-          area: area.trim(),
+          ...(isTechnician ? { serviceAreas } : { area: area.trim() }),
           bio: bio.trim(),
           image: image.trim(),
         }
@@ -124,7 +129,18 @@ export default function ProfilePage() {
 
   return (
     <div className="flex flex-col gap-8 max-w-4xl mx-auto w-full pb-10">
-      <PageHeader size="compact" title="Profile" description="Your details and account settings." />
+      <PageHeader
+        size="compact"
+        title="Profile"
+        description="Your details and account settings."
+        actions={
+          isTechnician && user?.slug ? (
+            <ButtonLink href={technicianHref(user.slug)} variant="secondary">
+              View public profile
+            </ButtonLink>
+          ) : undefined
+        }
+      />
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-6">
         <div className="rounded-card border border-line bg-surface p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
@@ -234,14 +250,23 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <div>
-            <Input
-              label="Service area"
-              value={area}
-              onChange={(e) => setArea(e.target.value)}
-              placeholder="e.g. Uttara Sector 7, Dhaka"
-              leadingIcon={<MapPin className="size-4" />}
-            />
+          <div className={isTechnician ? "sm:col-span-2" : undefined}>
+            {isTechnician ? (
+              <AreaPicker
+                label="Areas you cover"
+                value={serviceAreas}
+                onChange={setServiceAreas}
+                helperText="Shown on your public profile and used as the default for new services."
+              />
+            ) : (
+              <Input
+                label="Area"
+                value={area}
+                onChange={(e) => setArea(e.target.value)}
+                placeholder="e.g. Uttara Sector 7, Dhaka"
+                leadingIcon={<MapPin className="size-4" />}
+              />
+            )}
           </div>
 
           <div>

@@ -12,6 +12,7 @@ import { api } from "@/lib/api";
 interface PublicStats {
   services: number;
   technicians: number;
+  verifiedTechnicians?: number;
   completedJobs: number;
 }
 
@@ -49,7 +50,15 @@ export function HeroSection() {
             {stats && (
               <>
                 <StatChip icon={<BadgeCheck aria-hidden />}>
-                  <strong>{stats.technicians}</strong> verified {plural(stats.technicians, "technician")}
+                  {stats.verifiedTechnicians ? (
+                    <>
+                      <strong>{stats.verifiedTechnicians}</strong> verified {plural(stats.verifiedTechnicians, "technician")}
+                    </>
+                  ) : (
+                    <>
+                      <strong>{stats.technicians}</strong> {plural(stats.technicians, "technician")}
+                    </>
+                  )}
                 </StatChip>
                 <StatChip icon={<Wrench aria-hidden />}>
                   <strong>{stats.services}</strong> {plural(stats.services, "service")}

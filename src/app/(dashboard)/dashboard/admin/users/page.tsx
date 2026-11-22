@@ -2,13 +2,7 @@
 
 import React, { useState } from "react";
 import { toast } from "sonner";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Search,
-  Shield,
-  Users,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, Shield, Users, BadgeCheck } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { ChangeUserRoleModal } from "@/components/admin/ChangeUserRoleModal";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
@@ -16,7 +10,7 @@ import { Input } from "@/components/ui/Input";
 import { PageHeader } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
-import { RoleBadge } from "@/components/ui/Badge";
+import { Badge, RoleBadge } from "@/components/ui/Badge";
 import {
   Table,
   TableHeader,
@@ -40,6 +34,22 @@ export default function ManageUsersPage() {
   const [totalCount, setTotalCount] = useState(0);
 
   const [roleModalUser, setRoleModalUser] = useState<User | null>(null);
+  const [verifyingId, setVerifyingId] = useState<string | null>(null);
+
+  const toggleVerification = async (target: User) => {
+    const verified = target.verification?.status !== "verified";
+    setVerifyingId(target._id);
+    try {
+      const res = await api.patch<ApiResponse<{ user: Pick<User, "verification"> }>>(`/admin/users/${target._id}/verification`, { verified });
+      const verification = (res.user as Pick<User, "verification"> | undefined)?.verification;
+      setUsers((prev) => prev.map((item) => (item._id === target._id ? { ...item, verification } : item)));
+      toast.success(verified ? `${target.name} is now verified` : `Verification removed for ${target.name}`);
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Could not update verification");
+    } finally {
+      setVerifyingId(null);
+    }
+  };
 
   const debouncedSearch = useDebouncedValue(searchQuery, 300);
   const { isLoading } = useRemoteLoad([page, debouncedSearch], async (isCurrent) => {
@@ -160,7 +170,14 @@ export default function ManageUsersPage() {
                     </TableCell>
 
                     <TableCell>
-                      <RoleBadge role={targetUser.role} />
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <RoleBadge role={targetUser.role} />
+                        {targetUser.role === "technician" && targetUser.verification?.status === "verified" && (
+                          <Badge tone="brand" size="sm" icon={BadgeCheck}>
+                            Verified
+                          </Badge>
+                        )}
+                      </div>
                     </TableCell>
 
                     <TableCell>
@@ -171,7 +188,7 @@ export default function ManageUsersPage() {
 
                     <TableCell>
                       <span className="text-small text-muted truncate max-w-[180px] block">
-                        {targetUser.area || "General Area"}
+                        {targetUser.area || "Not provided"}
                       </span>
                     </TableCell>
 
@@ -185,15 +202,29 @@ export default function ManageUsersPage() {
                           Current admin
                         </span>
                       ) : (
-                        <Button
-                          type="button"
-                          variant="secondary"
-                          size="sm"
-                          leftIcon={<Shield className="size-3.5" />}
-                          onClick={() => setRoleModalUser(targetUser)}
-                        >
-                          Change role
-                        </Button>
+                        <div className="flex flex-wrap justify-end gap-2">
+                          {targetUser.role === "technician" && (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              leftIcon={<BadgeCheck className="size-3.5" />}
+                              isLoading={verifyingId === targetUser._id}
+                              onClick={() => toggleVerification(targetUser)}
+                            >
+                              {targetUser.verification?.status === "verified" ? "Remove verification" : "Verify"}
+                            </Button>
+                          )}
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            leftIcon={<Shield className="size-3.5" />}
+                            onClick={() => setRoleModalUser(targetUser)}
+                          >
+                            Change role
+                          </Button>
+                        </div>
                       )}
                     </TableCell>
                   </TableRow>

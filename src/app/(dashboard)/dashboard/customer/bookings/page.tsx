@@ -212,7 +212,7 @@ export default function CustomerBookingsPage() {
           description={
             searchQuery
               ? `No requests match "${searchQuery}". Try searching with a different keyword.`
-              : "Ready to get your appliances or electronics serviced? Our verified technicians are standing by."
+              : "Something broken? Browse services and technicians to book your first repair."
           }
           action={
             <Link href="/services">

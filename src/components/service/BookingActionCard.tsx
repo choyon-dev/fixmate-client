@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, ShieldCheck, ArrowRight, AlertCircle } from "lucide-react";
+import { CheckCircle2, ArrowRight, AlertCircle } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -10,6 +10,7 @@ import { Price } from "@/components/ui/Price";
 import { RepairRequestModal } from "@/components/repair/RepairRequestModal";
 import { useAuth } from "@/context/AuthContext";
 import type { Service } from "@/lib/api";
+import { formatPrice } from "@/lib/utils";
 
 export function BookingActionCard({ service }: { service: Service }) {
   const router = useRouter();
@@ -41,15 +42,20 @@ export function BookingActionCard({ service }: { service: Service }) {
                 isAvailable ? "bg-brand animate-pulse" : "bg-red"
               }`}
             />
-            {isAvailable ? "Available Now" : "Unavailable"}
+            {isAvailable ? "Available" : "Unavailable"}
           </Badge>
         </div>
+        {service.maxFinalAmount ? (
+          <p className="mt-3 text-caption text-muted">
+            The final price is agreed after the technician checks the problem, and can be up to {formatPrice(service.maxFinalAmount)}. You pay only when the job is done.
+          </p>
+        ) : null}
 
         <div className="mt-5 border-t border-line pt-5">
           {isTechnicianOrAdmin ? (
             <div className="flex flex-col gap-2">
               <Button variant="secondary" size="lg" disabled className="w-full justify-center">
-                Request Repair
+                Request repair
               </Button>
               <p className="flex items-center gap-1.5 text-caption text-muted">
                 <AlertCircle className="size-3.5 shrink-0 text-muted" aria-hidden />
@@ -64,7 +70,7 @@ export function BookingActionCard({ service }: { service: Service }) {
               disabled={!isAvailable}
               onClick={handleActionClick}
             >
-              <span>Request Repair</span>
+              <span>Request repair</span>
               <ArrowRight className="size-4" aria-hidden />
             </Button>
           )}
@@ -73,15 +79,11 @@ export function BookingActionCard({ service }: { service: Service }) {
         <ul className="mt-6 flex flex-col gap-2.5 border-t border-line pt-5 text-small text-muted">
           <li className="flex items-center gap-2">
             <CheckCircle2 className="size-4 text-brand shrink-0" aria-hidden />
-            <span>Upfront transparent diagnostic and labor pricing</span>
+            <span>Starting price shown before you book</span>
           </li>
           <li className="flex items-center gap-2">
             <CheckCircle2 className="size-4 text-brand shrink-0" aria-hidden />
-            <span>Pay securely only after the repair is completed</span>
-          </li>
-          <li className="flex items-center gap-2">
-            <ShieldCheck className="size-4 text-brand shrink-0" aria-hidden />
-            <span>90-Day FixMate Warranty covering parts and labor</span>
+            <span>Pay through Stripe only after the repair is done</span>
           </li>
         </ul>
       </Card>

@@ -1,6 +1,8 @@
 export interface FilterOption {
   value: string;
   label: string;
+  slug?: string;
+  description?: string;
   icon?: string;
   defaultImage?: string;
   serviceCount?: number;
@@ -108,6 +110,12 @@ export function serviceQueryToParams(query: ServiceQuery, options: ServiceFilter
 export function serviceQueryHref(query: ServiceQuery, options: ServiceFilterOptions, basePath = "/services") {
   const params = serviceQueryToParams(query, options).toString();
   return params ? `${basePath}?${params}` : basePath;
+}
+
+export function categoryPageHref(query: ServiceQuery, options: ServiceFilterOptions) {
+  const category = query.category ? pickKnown(options.categories, query.category) : null;
+  if (!category?.slug) return serviceQueryHref(query, options);
+  return serviceQueryHref({ ...query, category: null }, options, `/categories/${category.slug}`);
 }
 
 export function withQuery(query: ServiceQuery, changes: Partial<ServiceQuery>): ServiceQuery {

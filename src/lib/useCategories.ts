@@ -5,6 +5,8 @@ import { api } from "@/lib/api";
 
 export interface ServiceCategory {
   value: string;
+  slug: string;
+  description: string;
   label: string;
   icon: string;
   serviceCount: number;

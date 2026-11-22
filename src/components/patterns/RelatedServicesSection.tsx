@@ -15,7 +15,7 @@ export interface RelatedServicesSectionProps {
 
 export function RelatedServicesSection({
   title,
-  description = "Explore related repair solutions handled by our certified technicians.",
+  description = "More repairs in the same category.",
   category,
   services,
   className,

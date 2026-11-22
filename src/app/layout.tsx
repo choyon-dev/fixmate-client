@@ -4,6 +4,7 @@ import { ThemedToaster } from "@/components/ui/ThemedToaster";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
+import { siteUrl } from "@/lib/site";
 
 const balooDa = Baloo_Da_2({
   subsets: ["latin"],
@@ -22,9 +23,10 @@ const hindSiliguri = Hind_Siliguri({
 const themeInitScript = `(function(){try{var t=localStorage.getItem("fixmate_theme");var d=t==="dark";document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "FixMate | Device and appliance repair in Dhaka",
   description:
-    "Book a verified technician for your phone, laptop, AC, fridge, TV or washing machine. See the price first and pay after the repair is done.",
+    "Book a repair technician for your phone, laptop, AC, fridge, TV or washing machine. See who they are and the price first, and pay after the repair is done.",
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },

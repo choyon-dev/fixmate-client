@@ -35,7 +35,11 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   const options = await loadFilters();
   if (!options) return { title: "Services | FixMate" };
   const query = parseServiceQuery(await searchParams, options);
-  return { title: `${serviceQueryTitle(query, options)} | FixMate` };
+  const categorySlug = query.category ? options.categories.find((category) => category.value === query.category)?.slug : undefined;
+  return {
+    title: `${serviceQueryTitle(query, options)} | FixMate`,
+    alternates: { canonical: categorySlug ? `/categories/${categorySlug}` : "/services" },
+  };
 }
 
 function UnavailableState({ retryHref }: { retryHref: string }) {

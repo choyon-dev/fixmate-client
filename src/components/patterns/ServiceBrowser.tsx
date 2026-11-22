@@ -7,11 +7,14 @@ import { FilterPanel } from "@/components/patterns/FilterPanel";
 import { FilterSheet } from "@/components/patterns/FilterSheet";
 import { ResultsToolbar } from "@/components/patterns/ResultsToolbar";
 import { ServicesHero } from "@/components/patterns/ServicesHero";
-import { serviceQueryHref, withQuery, type ServiceFilterOptions, type ServiceQuery } from "@/lib/serviceQuery";
+import { categoryPageHref, serviceQueryHref, withQuery, type ServiceFilterOptions, type ServiceQuery } from "@/lib/serviceQuery";
 import { cn } from "@/lib/utils";
 
 export function ServiceBrowser({
   heroTitle,
+  heroDescription,
+  slidesLabel,
+  categoryRouting = false,
   slides,
   query,
   options,
@@ -20,6 +23,9 @@ export function ServiceBrowser({
   children,
 }: {
   heroTitle: string;
+  heroDescription?: string;
+  slidesLabel?: string;
+  categoryRouting?: boolean;
   slides: CarouselSlide[];
   query: ServiceQuery;
   options: ServiceFilterOptions;
@@ -34,7 +40,7 @@ export function ServiceBrowser({
 
   const navigate = (changes: Partial<ServiceQuery>, mode: "push" | "replace" = "push") => {
     const next = withQuery(shownQuery, changes);
-    const href = serviceQueryHref(next, options, basePath);
+    const href = categoryRouting ? categoryPageHref(next, options) : serviceQueryHref(next, options, basePath);
     startTransition(() => {
       setShownQuery(next);
       if (mode === "replace") router.replace(href, { scroll: false });
@@ -48,7 +54,7 @@ export function ServiceBrowser({
 
   return (
     <div className="flex flex-col gap-12 lg:gap-16">
-      <ServicesHero title={heroTitle} slides={slides} />
+      <ServicesHero title={heroTitle} description={heroDescription} slides={slides} slidesLabel={slidesLabel} />
 
       <div className="grid items-start gap-8 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-10">
         <aside aria-label="Filters" className="hidden lg:block">

@@ -3,6 +3,7 @@ import type { User } from "@/lib/api";
 export const primaryNav = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/technicians", label: "Technicians" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/about", label: "About" },
 ];

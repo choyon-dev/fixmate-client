@@ -38,7 +38,7 @@ function CategoryTiles() {
         : categories.map((category, index) => (
             <li key={category.value}>
               <CategoryTile
-                href={categoryHref(category.value)}
+                href={categoryHref(category.slug)}
                 label={category.label}
                 icon={category.icon}
                 startingPrice={category.startingPrice}

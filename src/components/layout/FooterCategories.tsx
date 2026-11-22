@@ -22,7 +22,7 @@ export function FooterCategories() {
             ))
           : categories.map((category) => (
               <li key={category.value}>
-                <Link href={categoryHref(category.value)} className={footerLinkStyles}>
+                <Link href={categoryHref(category.slug)} className={footerLinkStyles}>
                   {category.label}
                 </Link>
               </li>

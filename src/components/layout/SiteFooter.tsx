@@ -12,6 +12,7 @@ import { contactDetails } from "@/lib/catalog";
 const exploreLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/technicians", label: "Technicians" },
   { href: "/about", label: "About" },
   { href: "/sign-up?role=technician", label: "Join as a technician" },
 ];
@@ -34,7 +35,7 @@ export function SiteFooter() {
           <div className="col-span-2 flex max-w-sm flex-col gap-4 lg:col-span-1">
             <Logo tone="onDeep" />
             <p className="text-base text-on-deep-muted">
-              Verified technicians for your devices and home appliances in Dhaka. See the price first, pay after the repair.
+              Repair technicians for your devices and home appliances in Dhaka. See the price first, pay after the repair.
             </p>
             <ul className="flex gap-2" aria-label="Social links">
               {socialLinks.map(({ href, label, icon: Icon }) => (

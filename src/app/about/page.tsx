@@ -19,7 +19,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 export const metadata: Metadata = {
   title: "About & How It Works | FixMate",
   description:
-    "Learn about FixMate's on-demand home appliance and electronics repair marketplace, our verified technician standards, and pay-after-service model.",
+    "Learn about FixMate's on-demand home appliance and electronics repair marketplace, how technicians are verified, and our pay-after-service model.",
 };
 
 const STEPS = [
@@ -39,63 +39,63 @@ const STEPS = [
   },
   {
     step: "03",
-    title: "Certified Technician Dispatched",
+    title: "The technician accepts",
     description:
-      "A background-checked local specialist accepts the job, inspects your appliance, and carries out the repair using professional diagnostics.",
+      "The technician you picked accepts the request, checks the device and repairs it. Their profile shows completed jobs, reviews and whether an admin has verified them.",
     icon: Wrench,
   },
   {
     step: "04",
-    title: "Pay Only After Completion",
+    title: "Pay after the repair",
     description:
-      "Verify the repair in person before paying. Settle the final invoice safely through Stripe checkout and download your tax receipt.",
+      "When the job is done, the technician sets the final price, at most three times the starting price. You pay through Stripe and download the invoice.",
     icon: CreditCard,
   },
 ];
 
 const TRUST_PILLARS = [
   {
-    title: "100% Background-Checked Technicians",
+    title: "Verification you can see",
     description:
-      "Every specialist undergoes skill verification, identity checks, and peer review before listing services on our network.",
+      "An admin checks a technician's documents before giving them the verified badge. Every profile shows whether that has happened.",
     icon: ShieldCheck,
   },
   {
-    title: "Pay-After-Service Guarantee",
+    title: "Nothing to pay up front",
     description:
-      "Never risk paying in advance. Invoices are unlocked only after your technician completes the job and you inspect the result.",
+      "You pay only once the technician marks the job as done. Payment goes through Stripe, and FixMate never sees your card.",
     icon: CheckCircle2,
   },
   {
-    title: "30-Day Workmanship Warranty",
+    title: "A price with a ceiling",
     description:
-      "All completed repair jobs are backed by our 30-day rework warranty. If issues recur, we dispatch a technician at zero added charge.",
+      "Every listing shows a starting price, and the final price can be at most three times it. You see the final amount before you pay.",
     icon: Clock,
   },
   {
-    title: "Real Customer Reviews & Ratings",
+    title: "Reviews from real bookings",
     description:
-      "Unbiased feedback from confirmed customers ensures high service standards and rewards top-performing technicians.",
+      "Only customers who completed and paid for a repair can leave a review, so every rating comes from an actual job.",
     icon: Star,
   },
 ];
 
 const FAQS = [
   {
-    q: "How does FixMate ensure fair repair pricing?",
-    a: "Every listing shows a transparent base diagnosis price. For complex issues requiring spare parts, the technician provides a clear itemized final quote directly in the app before job completion.",
+    q: "How is the price decided?",
+    a: "Every listing shows a starting price. After checking your device, the technician sets the final price, which can be at most three times the starting price. You see it before you pay.",
   },
   {
     q: "Can I cancel a repair request?",
-    a: "Yes. Customers can freely cancel any request while its status remains 'Requested' with zero cancellation fees or penalties.",
+    a: "Yes. You can cancel for free while the request is still waiting for the technician to accept it.",
   },
   {
-    q: "What payment methods are supported?",
-    a: "We support all major credit cards, debit cards, and Stripe checkout methods. Transactions are encrypted end-to-end.",
+    q: "How do I pay?",
+    a: "By card through Stripe Checkout, after the job is done. FixMate never sees your card details.",
   },
   {
-    q: "How do I become a verified FixMate technician?",
-    a: "Register on our platform choosing the 'Technician' role, complete your profile with coverage areas and credentials, and submit your service listings for admin review.",
+    q: "How do I become a verified technician?",
+    a: "Sign up as a technician, choose the areas you cover in your profile and list your services. An admin approves each service, and verifies technicians after checking their documents.",
   },
 ];
 
@@ -114,7 +114,7 @@ export default function AboutPage() {
               Reliable Appliance Repairs. Zero Blind Trust.
             </h1>
             <p className="mt-4 text-body sm:text-h3 text-muted leading-relaxed">
-              FixMate was created to solve the lack of accountability in home electronics repair. We connect homeowners and businesses with background-checked specialists through a transparent, stage-tracked workflow.
+              FixMate was created to solve the lack of accountability in home electronics repair. We connect people with local technicians, show you who they are and what they charge, and track every job from request to payment.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <ButtonLink href="/services" size="lg">
@@ -241,7 +241,7 @@ export default function AboutPage() {
                 Need Help with a Repair Right Now?
               </h3>
               <p className="text-small text-muted max-w-md mb-6">
-                Explore our catalog of certified appliance technicians available for home visit and shop drop-off servicing.
+                Browse repairs offered at home or at a technician&rsquo;s shop.
               </p>
               <ButtonLink href="/services" size="md">
                 Find a Technician
