@@ -45,9 +45,9 @@ export function DashboardSidebar({
     if (role === "admin") {
       return [
         { href: "/dashboard/admin", label: "Overview", icon: LayoutDashboard },
-        { href: "/dashboard/admin/users", label: "Manage Users", icon: Users },
-        { href: "/dashboard/admin/services", label: "Manage Services", icon: ShieldCheck },
-        { href: "/dashboard/admin/bookings", label: "All Bookings", icon: Calendar },
+        { href: "/dashboard/admin/users", label: "Manage users", icon: Users },
+        { href: "/dashboard/admin/services", label: "Manage services", icon: ShieldCheck },
+        { href: "/dashboard/admin/bookings", label: "All bookings", icon: Calendar },
         { href: "/dashboard/admin/transactions", label: "Transactions", icon: CreditCard },
         { href: "/dashboard/profile", label: "Profile", icon: UserIcon },
       ];
@@ -56,16 +56,16 @@ export function DashboardSidebar({
     if (role === "technician") {
       return [
         { href: "/dashboard/technician", label: "Overview", icon: LayoutDashboard },
-        { href: "/dashboard/technician/add-service", label: "Add Service", icon: PlusCircle },
-        { href: "/dashboard/technician/services", label: "My Services", icon: Wrench },
-        { href: "/dashboard/technician/requests", label: "Job Requests", icon: ClipboardList },
+        { href: "/dashboard/technician/add-service", label: "Add service", icon: PlusCircle },
+        { href: "/dashboard/technician/services", label: "My services", icon: Wrench },
+        { href: "/dashboard/technician/requests", label: "Job requests", icon: ClipboardList },
         { href: "/dashboard/profile", label: "Profile", icon: UserIcon },
       ];
     }
 
     return [
       { href: "/dashboard/customer", label: "Overview", icon: LayoutDashboard },
-      { href: "/dashboard/customer/bookings", label: "My Bookings", icon: CalendarCheck },
+      { href: "/dashboard/customer/bookings", label: "My bookings", icon: CalendarCheck },
       { href: "/dashboard/customer/payments", label: "Payments", icon: Receipt },
       { href: "/dashboard/profile", label: "Profile", icon: UserIcon },
     ];

@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { StatMetricCard } from "@/components/dashboard/StatMetricCard";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
-import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/Container";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Badge, StatusBadge, type JobStatus } from "@/components/ui/Badge";
 import {
   Table,
@@ -67,31 +68,21 @@ export default function AdminOverviewPage() {
 
   return (
     <div className="flex flex-col gap-8 w-full pb-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-            System Administration
-          </h1>
-          <p className="text-body text-muted mt-1">
-            Platform-wide operations, user management, and service approval controls.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Link href="/dashboard/admin/services">
-            <Button
-              variant="primary"
-              size="md"
-              leftIcon={<ShieldCheck className="size-4" />}
-            >
-              Review Services
-            </Button>
-          </Link>
-        </div>
-      </div>
+      <PageHeader
+        size="compact"
+        title="Admin overview"
+        description="Users, services and payments at a glance."
+        actions={
+          <>
+            <ButtonLink href="/dashboard/admin/services" variant="primary" size="md" leftIcon={<ShieldCheck className="size-4" />}>
+              Review services
+            </ButtonLink>
+          </>
+        }
+      />
 
       {pendingApprovals > 0 && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-card border-2 border-status-progress/40 bg-status-progress-fill/40 p-5 text-ink">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-card border border-status-progress/40 bg-status-progress-fill/40 p-5 text-ink">
           <div className="flex items-start gap-3">
             <div className="flex size-9 items-center justify-center rounded-control bg-status-progress-fill text-status-progress shrink-0">
               <AlertTriangle className="size-5" />
@@ -108,7 +99,7 @@ export default function AdminOverviewPage() {
 
           <Link href="/dashboard/admin/services">
             <Button variant="primary" size="sm" rightIcon={<ArrowRight className="size-4" />}>
-              Open Moderation
+              Open moderation
             </Button>
           </Link>
         </div>
@@ -116,7 +107,7 @@ export default function AdminOverviewPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatMetricCard
-          label="Total Revenue"
+          label="Total revenue"
           value={formatPrice(stats?.totalRevenue ?? 0)}
           subtext="Processed platform volume"
           icon={DollarSign}
@@ -124,7 +115,7 @@ export default function AdminOverviewPage() {
           isLoading={isLoading}
         />
         <StatMetricCard
-          label="Total Users"
+          label="Total users"
           value={stats?.totalUsers ?? 0}
           subtext={`${stats?.totalCustomers ?? 0} customers, ${stats?.totalTechnicians ?? 0} technicians`}
           icon={Users}
@@ -132,7 +123,7 @@ export default function AdminOverviewPage() {
           isLoading={isLoading}
         />
         <StatMetricCard
-          label="Pending Approvals"
+          label="Pending approvals"
           value={stats?.pendingServices ?? 0}
           subtext="Unverified service listings"
           icon={Clock}
@@ -140,7 +131,7 @@ export default function AdminOverviewPage() {
           isLoading={isLoading}
         />
         <StatMetricCard
-          label="Platform Bookings"
+          label="Platform bookings"
           value={stats?.totalBookings ?? 0}
           subtext={`${stats?.totalServices ?? 0} catalog services`}
           icon={Calendar}
@@ -153,7 +144,7 @@ export default function AdminOverviewPage() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <h2 className="font-head text-h3 font-bold text-ink">
-              Recent Platform Bookings
+              Recent platform bookings
             </h2>
             <span className="text-caption text-muted tabular-nums">
               ({recentBookings.length})
@@ -164,7 +155,7 @@ export default function AdminOverviewPage() {
             href="/dashboard/admin/bookings"
             className="inline-flex items-center gap-1.5 text-small font-semibold text-brand hover:underline"
           >
-            <span>All Bookings</span>
+            <span>All bookings</span>
             <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -178,7 +169,7 @@ export default function AdminOverviewPage() {
             description="Repair requests submitted by customers will be logged in this audit table."
           />
         ) : (
-          <div className="w-full overflow-hidden rounded-card border-2 border-line bg-surface">
+          <div className="w-full overflow-hidden rounded-card border border-line bg-surface">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -252,7 +243,7 @@ export default function AdminOverviewPage() {
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-2">
         <Link
           href="/dashboard/admin/users"
-          className="flex items-center justify-between rounded-card border-2 border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
+          className="flex items-center justify-between rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
         >
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-brand-soft text-brand">
@@ -260,7 +251,7 @@ export default function AdminOverviewPage() {
             </div>
             <div>
               <span className="font-head text-h4 font-bold text-ink block">
-                Manage Users
+                Manage users
               </span>
               <span className="text-caption text-muted">
                 Role controls & directory
@@ -272,7 +263,7 @@ export default function AdminOverviewPage() {
 
         <Link
           href="/dashboard/admin/services"
-          className="flex items-center justify-between rounded-card border-2 border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
+          className="flex items-center justify-between rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
         >
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-status-progress-fill text-status-progress">
@@ -280,7 +271,7 @@ export default function AdminOverviewPage() {
             </div>
             <div>
               <span className="font-head text-h4 font-bold text-ink block">
-                Service Approvals
+                Service approvals
               </span>
               <span className="text-caption text-muted">
                 Approve or reject listings
@@ -292,7 +283,7 @@ export default function AdminOverviewPage() {
 
         <Link
           href="/dashboard/admin/bookings"
-          className="flex items-center justify-between rounded-card border-2 border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
+          className="flex items-center justify-between rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
         >
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-status-accepted-fill text-status-accepted">
@@ -300,7 +291,7 @@ export default function AdminOverviewPage() {
             </div>
             <div>
               <span className="font-head text-h4 font-bold text-ink block">
-                All Bookings
+                All bookings
               </span>
               <span className="text-caption text-muted">
                 System-wide audit ledger
@@ -312,7 +303,7 @@ export default function AdminOverviewPage() {
 
         <Link
           href="/dashboard/admin/transactions"
-          className="flex items-center justify-between rounded-card border-2 border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
+          className="flex items-center justify-between rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
         >
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-status-done-fill text-status-done">

@@ -21,7 +21,8 @@ import { CancelBookingModal } from "@/components/dashboard/CancelBookingModal";
 import { SubmitReviewModal } from "@/components/dashboard/SubmitReviewModal";
 import { CustomerBookingCard } from "@/components/dashboard/CustomerBookingCard";
 import { DownloadInvoiceButton } from "@/components/dashboard/DownloadInvoiceButton";
-import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/Container";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge, StatusBadge, type JobStatus } from "@/components/ui/Badge";
 import {
@@ -122,32 +123,22 @@ export default function CustomerDashboardOverview() {
 
   return (
     <div className="flex flex-col gap-8 w-full">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-            Welcome back, {user?.name?.split(" ")[0] || "Customer"}
-          </h1>
-          <p className="text-body text-muted mt-1">
-            Track and manage your device repairs, appointments, and payments.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Link href="/services">
-            <Button
-              variant="primary"
-              size="md"
-              leftIcon={<PlusCircle className="size-4" />}
-            >
-              Request Repair
-            </Button>
-          </Link>
-        </div>
-      </div>
+      <PageHeader
+        size="compact"
+        title={`Welcome back, ${user?.name?.split(" ")[0] || "there"}`}
+        description="Your repairs and payments in one place."
+        actions={
+          <>
+            <ButtonLink href="/services" variant="primary" size="md" leftIcon={<PlusCircle className="size-4" />}>
+              Book a repair
+            </ButtonLink>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatMetricCard
-          label="Total Requests"
+          label="Total requests"
           value={totalRequests}
           subtext="All repair submissions"
           icon={CalendarCheck}
@@ -155,7 +146,7 @@ export default function CustomerDashboardOverview() {
           isLoading={isLoading}
         />
         <StatMetricCard
-          label="Active Jobs"
+          label="Active jobs"
           value={activeJobs}
           subtext="Under diagnosis & repair"
           icon={Clock}
@@ -163,7 +154,7 @@ export default function CustomerDashboardOverview() {
           isLoading={isLoading}
         />
         <StatMetricCard
-          label="Completed Jobs"
+          label="Completed jobs"
           value={completedJobs}
           subtext="Successfully serviced"
           icon={CheckCircle2}
@@ -171,7 +162,7 @@ export default function CustomerDashboardOverview() {
           isLoading={isLoading}
         />
         <StatMetricCard
-          label="Total Spent"
+          label="Total spent"
           value={formatPrice(totalSpent)}
           subtext="Verified payments"
           icon={DollarSign}
@@ -184,7 +175,7 @@ export default function CustomerDashboardOverview() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <h2 className="font-head text-h3 font-bold text-ink">
-              Recent Repair Bookings
+              Recent repair bookings
             </h2>
             <span className="text-caption text-muted tabular-nums">
               ({bookings.length})
@@ -196,7 +187,7 @@ export default function CustomerDashboardOverview() {
               href="/dashboard/customer/bookings"
               className="inline-flex items-center gap-1.5 text-small font-semibold text-brand hover:underline"
             >
-              <span>View All</span>
+              <span>View all</span>
               <ArrowRight className="size-4" />
             </Link>
           )}
@@ -212,7 +203,7 @@ export default function CustomerDashboardOverview() {
             action={
               <Link href="/services">
                 <Button variant="primary" leftIcon={<PlusCircle className="size-4" />}>
-                  Browse Services
+                  Browse services
                 </Button>
               </Link>
             }
@@ -225,7 +216,7 @@ export default function CustomerDashboardOverview() {
                   <TableRow>
                     <TableHead>Service</TableHead>
                     <TableHead>Technician</TableHead>
-                    <TableHead>Preferred Date</TableHead>
+                    <TableHead>Preferred date</TableHead>
                     <TableHead>Amount</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Payment</TableHead>
@@ -306,7 +297,7 @@ export default function CustomerDashboardOverview() {
                                   onClick={() => handlePayNow(booking)}
                                   isLoading={payingBookingId === booking._id}
                                 >
-                                  Pay Now
+                                  Pay now
                                 </Button>
                               )}
 
@@ -342,7 +333,7 @@ export default function CustomerDashboardOverview() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
         <Link
           href="/services"
-          className="flex items-center justify-between rounded-card border-2 border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
+          className="flex items-center justify-between rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
         >
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-brand-soft text-brand">
@@ -350,7 +341,7 @@ export default function CustomerDashboardOverview() {
             </div>
             <div>
               <span className="font-head text-h4 font-bold text-ink block">
-                Book Repair
+                Book repair
               </span>
               <span className="text-caption text-muted">
                 Explore services and hire technicians
@@ -362,7 +353,7 @@ export default function CustomerDashboardOverview() {
 
         <Link
           href="/dashboard/customer/bookings"
-          className="flex items-center justify-between rounded-card border-2 border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
+          className="flex items-center justify-between rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
         >
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-status-accepted-fill text-status-accepted">
@@ -370,7 +361,7 @@ export default function CustomerDashboardOverview() {
             </div>
             <div>
               <span className="font-head text-h4 font-bold text-ink block">
-                My Bookings
+                My bookings
               </span>
               <span className="text-caption text-muted">
                 Track full repair progress & history
@@ -382,7 +373,7 @@ export default function CustomerDashboardOverview() {
 
         <Link
           href="/dashboard/customer/payments"
-          className="flex items-center justify-between rounded-card border-2 border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
+          className="flex items-center justify-between rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
         >
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-status-done-fill text-status-done">

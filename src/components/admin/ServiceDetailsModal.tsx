@@ -55,7 +55,7 @@ export function ServiceDetailsModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Service Verification"
+      title="Service verification"
       description="Review technical details and decide catalog approval status."
       maxWidth="lg"
       footer={
@@ -78,7 +78,7 @@ export function ServiceDetailsModal({
                 isLoading={isSubmitting}
                 leftIcon={<Ban className="size-4" />}
               >
-                Reject Service
+                Reject service
               </Button>
             )}
 
@@ -90,7 +90,7 @@ export function ServiceDetailsModal({
                 isLoading={isSubmitting}
                 leftIcon={<Check className="size-4" />}
               >
-                Approve Service
+                Approve service
               </Button>
             )}
           </div>
@@ -153,7 +153,7 @@ export function ServiceDetailsModal({
 
           <div className="flex items-center gap-2 rounded-control border border-line p-2.5 bg-sunken/40">
             <DollarSign className="size-4 text-brand shrink-0" />
-            <span className="text-muted">Base Price:</span>
+            <span className="text-muted">Base price:</span>
             <span className="font-semibold text-ink tabular-nums">
               {formatPrice(service.basePrice)}
             </span>
@@ -169,7 +169,7 @@ export function ServiceDetailsModal({
 
           <div className="flex items-center gap-2 rounded-control border border-line p-2.5 bg-sunken/40">
             <MapPin className="size-4 text-brand shrink-0" />
-            <span className="text-muted">Mode & Area:</span>
+            <span className="text-muted">Mode & area:</span>
             <span className="font-medium text-ink truncate">
               {service.serviceMode} - {service.serviceArea || "All Areas"}
             </span>
@@ -177,7 +177,7 @@ export function ServiceDetailsModal({
         </div>
 
         <div className="flex flex-col gap-1.5 pt-2">
-          <span className="text-small font-semibold text-ink">Scope & Technical Description</span>
+          <span className="text-small font-semibold text-ink">Scope & technical description</span>
           <p className="text-small text-muted bg-sunken/40 rounded-card border border-line p-3.5 whitespace-pre-line">
             {service.description}
           </p>

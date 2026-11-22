@@ -69,7 +69,7 @@ export function SubmitReviewModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Rate Your Repair Service"
+      title="Rate your repair service"
       description={`How was your service with ${booking.technicianName}?`}
       maxWidth="md"
       footer={
@@ -88,19 +88,19 @@ export function SubmitReviewModal({
             onClick={handleSubmit}
             isLoading={isSubmitting}
           >
-            Submit Review
+            Submit review
           </Button>
         </div>
       }
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-5 py-2">
-        <div className="flex items-center gap-2 rounded-card border-2 border-line bg-sunken/40 p-3 text-small text-ink">
+        <div className="flex items-center gap-2 rounded-card border border-line bg-sunken/40 p-3 text-small text-ink">
           <Wrench className="size-4 text-brand shrink-0" />
           <span className="font-medium truncate">{booking.serviceTitle}</span>
         </div>
 
         <div className="flex flex-col items-center justify-center gap-2.5 py-2">
-          <span className="text-small font-medium text-ink">Your Overall Rating</span>
+          <span className="text-small font-medium text-ink">Your overall rating</span>
           <div className="flex items-center gap-2" role="group" aria-label="Rating selection">
             {[1, 2, 3, 4, 5].map((star) => (
               <button
@@ -134,7 +134,7 @@ export function SubmitReviewModal({
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="review-comment" className="text-small font-medium text-ink">
-            Detailed Feedback (Optional)
+            Detailed feedback (optional)
           </label>
           <Textarea
             id="review-comment"

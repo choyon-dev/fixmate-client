@@ -83,7 +83,7 @@ export function DownloadInvoiceButton({
       isLoading={isDownloading}
       leftIcon={<Download className="size-3.5" />}
       className={className}
-      aria-label="Download PDF Invoice"
+      aria-label="Download PDF invoice"
     >
       {!showIconOnly && "Download Invoice"}
     </Button>

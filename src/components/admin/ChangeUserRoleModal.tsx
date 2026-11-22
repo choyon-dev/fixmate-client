@@ -10,9 +10,9 @@ import { Avatar } from "@/components/ui/Avatar";
 import { api, type User, type ApiResponse } from "@/lib/api";
 
 const ROLE_OPTIONS = [
-  { value: "customer", label: "Customer (Browse & Book Repairs)" },
-  { value: "technician", label: "Technician (List Services & Accept Jobs)" },
-  { value: "admin", label: "Administrator (Platform Moderation & Management)" },
+  { value: "customer", label: "Customer (browse & book repairs)" },
+  { value: "technician", label: "Technician (list services & accept jobs)" },
+  { value: "admin", label: "Administrator (platform moderation & management)" },
 ];
 
 interface ChangeUserRoleModalProps {
@@ -83,7 +83,7 @@ export function ChangeUserRoleModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Change Platform Role"
+      title="Change platform role"
       description={`Update access privileges for ${user.name}.`}
       maxWidth="md"
       footer={
@@ -104,13 +104,13 @@ export function ChangeUserRoleModal({
             disabled={isSelf}
             leftIcon={<Shield className="size-4" />}
           >
-            Update Role
+            Update role
           </Button>
         </div>
       }
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 py-2">
-        <div className="flex items-center gap-3 rounded-card border-2 border-line bg-sunken/40 p-3.5">
+        <div className="flex items-center gap-3 rounded-card border border-line bg-sunken/40 p-3.5">
           <Avatar src={user.image} name={user.name} size="md" />
           <div className="flex flex-col min-w-0">
             <span className="font-semibold text-ink truncate">{user.name}</span>
@@ -127,7 +127,7 @@ export function ChangeUserRoleModal({
 
         <div>
           <Select
-            label="Assigned System Role"
+            label="Role"
             value={role}
             onChange={(e) => setRole(e.target.value as "customer" | "technician" | "admin")}
             options={ROLE_OPTIONS}

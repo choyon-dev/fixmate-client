@@ -44,7 +44,7 @@ export function DeleteServiceModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Delete Service Listing"
+      title="Delete service listing"
       description="Are you sure you want to delete this repair service listing? This action cannot be undone."
       maxWidth="md"
       footer={
@@ -55,7 +55,7 @@ export function DeleteServiceModal({
             onClick={onClose}
             disabled={isDeleting}
           >
-            Keep Service
+            Keep service
           </Button>
           <Button
             type="button"
@@ -64,7 +64,7 @@ export function DeleteServiceModal({
             isLoading={isDeleting}
             leftIcon={<Trash2 className="size-4" />}
           >
-            Delete Listing
+            Delete listing
           </Button>
         </div>
       }
@@ -77,7 +77,7 @@ export function DeleteServiceModal({
           </p>
         </div>
 
-        <div className="flex items-center gap-2 rounded-card border-2 border-line bg-sunken/40 p-3 text-small text-ink font-medium">
+        <div className="flex items-center gap-2 rounded-card border border-line bg-sunken/40 p-3 text-small text-ink font-medium">
           <Wrench className="size-4 text-brand shrink-0" />
           <span className="truncate">{service.title}</span>
         </div>

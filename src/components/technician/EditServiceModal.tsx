@@ -138,7 +138,7 @@ export function EditServiceModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Edit Repair Service"
+      title="Edit repair service"
       description="Update pricing, duration, service area, or description."
       maxWidth="lg"
       footer={
@@ -158,7 +158,7 @@ export function EditServiceModal({
             isLoading={isSubmitting}
             leftIcon={<Save className="size-4" />}
           >
-            Save Changes
+            Save changes
           </Button>
         </div>
       }
@@ -167,7 +167,7 @@ export function EditServiceModal({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
             <Input
-              label="Service Title"
+              label="Service title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Split AC Jet Wash & Gas Charging"
@@ -187,7 +187,7 @@ export function EditServiceModal({
 
           <div>
             <Select
-              label="Service Mode"
+              label="Service mode"
               value={serviceMode}
               onChange={(e) => setServiceMode(e.target.value)}
               options={serviceModeOptions}
@@ -196,7 +196,7 @@ export function EditServiceModal({
 
           <div>
             <Input
-              label="Base Price (USD)"
+              label="Base price (USD)"
               type="number"
               min="1"
               value={basePrice}
@@ -209,7 +209,7 @@ export function EditServiceModal({
 
           <div>
             <Input
-              label="Estimated Duration"
+              label="Estimated duration"
               value={estimatedDuration}
               onChange={(e) => setEstimatedDuration(e.target.value)}
               placeholder="e.g. 1 - 2 hours"
@@ -219,7 +219,7 @@ export function EditServiceModal({
 
           <div className="sm:col-span-2">
             <Input
-              label="Service Area"
+              label="Service area"
               value={serviceArea}
               onChange={(e) => setServiceArea(e.target.value)}
               placeholder="e.g. Mirpur & Dhanmondi, Dhaka"
@@ -229,7 +229,7 @@ export function EditServiceModal({
 
           <div className="sm:col-span-2">
             <label className="block text-small font-medium text-ink mb-1.5">
-              Service Description
+              Service description
             </label>
             <Textarea
               value={description}
@@ -242,7 +242,7 @@ export function EditServiceModal({
 
           <div className="sm:col-span-2 flex flex-col gap-2">
             <Input
-              label="Service Image URL"
+              label="Photo link"
               value={image}
               onChange={(e) => setImage(e.target.value)}
               placeholder="https://images.unsplash.com/..."
@@ -264,7 +264,7 @@ export function EditServiceModal({
                 onClick={() => fileInputRef.current?.click()}
                 isLoading={isUploadingImage}
               >
-                Upload New Image
+                Upload new image
               </Button>
               {image && (
                 <div className="relative size-10 rounded-control overflow-hidden border border-line">

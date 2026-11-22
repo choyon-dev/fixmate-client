@@ -8,7 +8,7 @@ export default function ProfileLoading() {
         <Skeleton className="h-4 w-80 rounded-control" />
       </div>
 
-      <div className="flex flex-col gap-6 rounded-card border-2 border-line bg-surface p-6">
+      <div className="flex flex-col gap-6 rounded-card border border-line bg-surface p-6">
         <div className="flex items-center gap-5">
           <Skeleton className="size-20 rounded-full" />
           <div className="flex flex-col gap-2">

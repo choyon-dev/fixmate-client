@@ -63,7 +63,7 @@ export function CancelBookingModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Cancel Repair Request"
+      title="Cancel repair request"
       description="Are you sure you want to cancel this booking? This action cannot be undone."
       maxWidth="md"
       footer={
@@ -74,7 +74,7 @@ export function CancelBookingModal({
             onClick={onClose}
             disabled={isSubmitting}
           >
-            Keep Request
+            Keep request
           </Button>
           <Button
             type="button"
@@ -82,7 +82,7 @@ export function CancelBookingModal({
             onClick={handleConfirmCancel}
             isLoading={isSubmitting}
           >
-            Confirm Cancellation
+            Confirm cancellation
           </Button>
         </div>
       }
@@ -96,7 +96,7 @@ export function CancelBookingModal({
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 rounded-card border-2 border-line bg-sunken/40 p-4">
+        <div className="flex flex-col gap-2 rounded-card border border-line bg-sunken/40 p-4">
           <div className="flex items-center gap-2 text-ink font-medium">
             <Wrench className="size-4 text-brand shrink-0" />
             <span className="truncate">{booking.serviceTitle}</span>

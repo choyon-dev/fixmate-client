@@ -14,7 +14,8 @@ import {
 } from "lucide-react";
 import { Tabs, type TabItem } from "@/components/ui/Tabs";
 import { Input } from "@/components/ui/Input";
-import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/Container";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge, StatusBadge, type JobStatus } from "@/components/ui/Badge";
 import {
@@ -123,7 +124,7 @@ export default function CustomerBookingsPage() {
 
   const tabItems: TabItem[] = useMemo(
     () => [
-      { value: "all", label: "All Bookings", count: bookings.length },
+      { value: "all", label: "All bookings", count: bookings.length },
       { value: "active", label: "Active", count: activeCount },
       { value: "completed", label: "Completed", count: completedCount },
       { value: "cancelled", label: "Cancelled", count: cancelledCount },
@@ -164,26 +165,18 @@ export default function CustomerBookingsPage() {
 
   return (
     <div className="flex flex-col gap-6 w-full">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-            My Repair Bookings
-          </h1>
-          <p className="text-body text-muted mt-1">
-            Review service progress, complete checkout, and download official invoices.
-          </p>
-        </div>
-
-        <Link href="/services">
-          <Button
-            variant="primary"
-            size="md"
-            leftIcon={<PlusCircle className="size-4" />}
-          >
-            New Repair Request
-          </Button>
-        </Link>
-      </div>
+      <PageHeader
+        size="compact"
+        title="My bookings"
+        description="Track repairs, pay when the job is done and download invoices."
+        actions={
+          <>
+            <ButtonLink href="/services" variant="primary" size="md" leftIcon={<PlusCircle className="size-4" />}>
+              Book a repair
+            </ButtonLink>
+          </>
+        }
+      />
 
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <Tabs
@@ -224,7 +217,7 @@ export default function CustomerBookingsPage() {
           action={
             <Link href="/services">
               <Button variant="primary" leftIcon={<PlusCircle className="size-4" />}>
-                Browse Catalog
+                Browse catalog
               </Button>
             </Link>
           }
@@ -237,7 +230,7 @@ export default function CustomerBookingsPage() {
                 <TableRow>
                   <TableHead>Service</TableHead>
                   <TableHead>Technician</TableHead>
-                  <TableHead>Preferred Date</TableHead>
+                  <TableHead>Preferred date</TableHead>
                   <TableHead>Amount</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Payment</TableHead>
@@ -322,7 +315,7 @@ export default function CustomerBookingsPage() {
                               size="sm"
                               onClick={() => setCancelModalBooking(booking)}
                             >
-                              Cancel Request
+                              Cancel request
                             </Button>
                           )}
 
@@ -336,7 +329,7 @@ export default function CustomerBookingsPage() {
                                 onClick={() => handlePayNow(booking)}
                                 isLoading={payingBookingId === booking._id}
                               >
-                                Pay Now
+                                Pay now
                               </Button>
                             )}
 

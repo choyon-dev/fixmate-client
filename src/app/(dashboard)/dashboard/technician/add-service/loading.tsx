@@ -8,7 +8,7 @@ export default function AddServiceLoading() {
         <Skeleton className="h-4 w-80 rounded-control" />
       </div>
 
-      <div className="rounded-card border-2 border-line bg-surface p-6 flex flex-col gap-5">
+      <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
         <Skeleton className="h-10 rounded-control" />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Skeleton className="h-10 rounded-control" />

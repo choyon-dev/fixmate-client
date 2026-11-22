@@ -71,17 +71,19 @@ export function PageHeader({
   title,
   description,
   actions,
+  size = "default",
   className,
 }: {
   title: string;
   description?: string;
   actions?: React.ReactNode;
+  size?: "default" | "compact";
   className?: string;
 }) {
   return (
     <div className={cn("flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}>
-      <div className="flex max-w-[65ch] flex-col gap-2">
-        <h1 className="font-head text-h1 font-extrabold text-ink">{title}</h1>
+      <div className={cn("flex max-w-[65ch] flex-col", size === "compact" ? "gap-1" : "gap-2")}>
+        <h1 className={cn("font-head font-extrabold text-ink", size === "compact" ? "text-h2 sm:text-h1" : "text-h1")}>{title}</h1>
         {description && <p className="text-body text-muted">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap gap-3">{actions}</div>}

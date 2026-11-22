@@ -84,7 +84,7 @@ export function CompleteJobModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Complete Repair Service"
+      title="Complete repair service"
       description="Confirm completion of repairs and set the final amount to bill the customer."
       maxWidth="md"
       footer={
@@ -104,13 +104,13 @@ export function CompleteJobModal({
             isLoading={isSubmitting}
             leftIcon={<CheckCircle2 className="size-4" />}
           >
-            Finalize & Bill
+            Finalize & bill
           </Button>
         </div>
       }
     >
       <form onSubmit={handleComplete} className="flex flex-col gap-4 py-2">
-        <div className="flex items-center gap-2 rounded-card border-2 border-line bg-sunken/40 p-3 text-small text-ink">
+        <div className="flex items-center gap-2 rounded-card border border-line bg-sunken/40 p-3 text-small text-ink">
           <Wrench className="size-4 text-brand shrink-0" />
           <span className="font-medium truncate">{booking.serviceTitle}</span>
         </div>
@@ -121,7 +121,7 @@ export function CompleteJobModal({
             <span className="font-medium text-ink">{booking.customerName}</span>
           </div>
           <div className="flex justify-between">
-            <span>Quoted Base Price:</span>
+            <span>Quoted base price:</span>
             <span className="font-medium text-ink">{formatPrice(booking.basePrice)}</span>
           </div>
         </div>

@@ -14,6 +14,7 @@ import {
   Search,
   Star,
 } from "lucide-react";
+import { PageHeader } from "@/components/ui/Container";
 import { Tabs, type TabItem } from "@/components/ui/Tabs";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
@@ -153,10 +154,10 @@ export default function TechnicianRequestsPage() {
 
   const tabItems: TabItem[] = useMemo(
     () => [
-      { value: "all", label: "All Requests", count: bookings.length },
+      { value: "all", label: "All requests", count: bookings.length },
       { value: "requested", label: "Requested", count: requestedCount },
       { value: "accepted", label: "Accepted", count: acceptedCount },
-      { value: "in-progress", label: "In Progress", count: inProgressCount },
+      { value: "in-progress", label: "In progress", count: inProgressCount },
       { value: "completed", label: "Completed", count: completedCount },
       { value: "terminal", label: "Declined", count: terminalCount },
     ],
@@ -188,14 +189,7 @@ export default function TechnicianRequestsPage() {
 
   return (
     <div className="flex flex-col gap-6 w-full pb-10">
-      <div>
-        <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-          Job Requests & Orders
-        </h1>
-        <p className="text-body text-muted mt-1">
-          Review customer repair requests, schedule appointments, and advance service status.
-        </p>
-      </div>
+      <PageHeader size="compact" title="Job requests" description="Accept new requests and move jobs forward." />
 
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <Tabs
@@ -235,14 +229,14 @@ export default function TechnicianRequestsPage() {
           }
         />
       ) : (
-        <div className="w-full overflow-hidden rounded-card border-2 border-line bg-surface">
+        <div className="w-full overflow-hidden rounded-card border border-line bg-surface">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Service & Issue</TableHead>
-                <TableHead>Customer Info</TableHead>
-                <TableHead>Service Address</TableHead>
-                <TableHead>Scheduled Date</TableHead>
+                <TableHead>Service & issue</TableHead>
+                <TableHead>Customer info</TableHead>
+                <TableHead>Service address</TableHead>
+                <TableHead>Scheduled date</TableHead>
                 <TableHead>Amount</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
@@ -346,7 +340,7 @@ export default function TechnicianRequestsPage() {
                             onClick={() => handleStartRepair(booking)}
                             isLoading={actionInProgressId === booking._id}
                           >
-                            Start Repair
+                            Start repair
                           </Button>
                         )}
 
@@ -358,7 +352,7 @@ export default function TechnicianRequestsPage() {
                             leftIcon={<CheckCircle2 className="size-3.5" />}
                             onClick={() => setCompleteModalBooking(booking)}
                           >
-                            Complete Job
+                            Complete job
                           </Button>
                         )}
 
@@ -373,7 +367,7 @@ export default function TechnicianRequestsPage() {
                                 <span>{booking.review.rating}.0</span>
                               </div>
                             ) : (
-                              <span className="text-caption text-muted">Awaiting Review</span>
+                              <span className="text-caption text-muted">Awaiting review</span>
                             )}
                           </div>
                         )}

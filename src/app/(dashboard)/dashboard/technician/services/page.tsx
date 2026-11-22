@@ -17,7 +17,8 @@ import { EditServiceModal } from "@/components/technician/EditServiceModal";
 import { DeleteServiceModal } from "@/components/technician/DeleteServiceModal";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { Input } from "@/components/ui/Input";
-import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/Container";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import {
   Table,
@@ -103,30 +104,22 @@ export default function TechnicianServicesPage() {
 
   return (
     <div className="flex flex-col gap-6 w-full pb-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-            My Services Catalog
-          </h1>
-          <p className="text-body text-muted mt-1">
-            Manage your repair service listings, pricing, and live catalog availability.
-          </p>
-        </div>
-
-        <Link href="/dashboard/technician/add-service">
-          <Button
-            variant="primary"
-            size="md"
-            leftIcon={<PlusCircle className="size-4" />}
-          >
-            Add New Service
-          </Button>
-        </Link>
-      </div>
+      <PageHeader
+        size="compact"
+        title="My services"
+        description="Edit prices and turn listings on or off."
+        actions={
+          <>
+            <ButtonLink href="/dashboard/technician/add-service" variant="primary" size="md" leftIcon={<PlusCircle className="size-4" />}>
+              Add service
+            </ButtonLink>
+          </>
+        }
+      />
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-small font-semibold text-ink">Total Listed:</span>
+          <span className="text-small font-semibold text-ink">Total listed:</span>
           <span className="text-caption font-mono px-2 py-0.5 rounded-full bg-sunken text-ink font-semibold">
             {services.length}
           </span>
@@ -160,19 +153,19 @@ export default function TechnicianServicesPage() {
           action={
             <Link href="/dashboard/technician/add-service">
               <Button variant="primary" leftIcon={<PlusCircle className="size-4" />}>
-                List a Service
+                List a service
               </Button>
             </Link>
           }
         />
       ) : (
-        <div className="w-full overflow-hidden rounded-card border-2 border-line bg-surface">
+        <div className="w-full overflow-hidden rounded-card border border-line bg-surface">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Service</TableHead>
-                <TableHead>Price & Duration</TableHead>
-                <TableHead>Mode & Area</TableHead>
+                <TableHead>Price & duration</TableHead>
+                <TableHead>Mode & area</TableHead>
                 <TableHead>Approval</TableHead>
                 <TableHead>Availability</TableHead>
                 <TableHead className="text-right">Actions</TableHead>

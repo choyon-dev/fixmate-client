@@ -13,6 +13,7 @@ import { useAuth } from "@/context/AuthContext";
 import { ChangeUserRoleModal } from "@/components/admin/ChangeUserRoleModal";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { Input } from "@/components/ui/Input";
+import { PageHeader } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { RoleBadge } from "@/components/ui/Badge";
@@ -79,20 +80,15 @@ export default function ManageUsersPage() {
 
   return (
     <div className="flex flex-col gap-6 w-full pb-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-            User Directory & Access Control
-          </h1>
-          <p className="text-body text-muted mt-1">
-            Manage platform members, assign roles, and monitor customer and technician accounts.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        size="compact"
+        title="Users"
+        description="Look up accounts and change roles."
+      />
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-small font-semibold text-ink">Registered Accounts:</span>
+          <span className="text-small font-semibold text-ink">Registered accounts:</span>
           <span className="text-caption font-mono px-2 py-0.5 rounded-full bg-sunken text-ink font-semibold">
             {totalCount}
           </span>
@@ -128,15 +124,15 @@ export default function ManageUsersPage() {
           }
         />
       ) : (
-        <div className="w-full overflow-hidden rounded-card border-2 border-line bg-surface">
+        <div className="w-full overflow-hidden rounded-card border border-line bg-surface">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>User Profile</TableHead>
-                <TableHead>System Role</TableHead>
-                <TableHead>Contact Info</TableHead>
+                <TableHead>User profile</TableHead>
+                <TableHead>System role</TableHead>
+                <TableHead>Contact info</TableHead>
                 <TableHead>Location</TableHead>
-                <TableHead>Member Since</TableHead>
+                <TableHead>Member since</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -186,7 +182,7 @@ export default function ManageUsersPage() {
                     <TableCell className="text-right">
                       {isSelf ? (
                         <span className="text-caption text-muted italic font-medium px-2 py-1">
-                          Current Admin
+                          Current admin
                         </span>
                       ) : (
                         <Button
@@ -196,7 +192,7 @@ export default function ManageUsersPage() {
                           leftIcon={<Shield className="size-3.5" />}
                           onClick={() => setRoleModalUser(targetUser)}
                         >
-                          Change Role
+                          Change role
                         </Button>
                       )}
                     </TableCell>

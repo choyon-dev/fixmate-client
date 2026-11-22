@@ -14,6 +14,7 @@ import {
 import { Tabs, type TabItem } from "@/components/ui/Tabs";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { Input } from "@/components/ui/Input";
+import { PageHeader } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Badge, StatusBadge, type JobStatus } from "@/components/ui/Badge";
 import {
@@ -75,26 +76,21 @@ export default function AdminBookingsPage() {
   });
 
   const tabs: TabItem[] = [
-    { value: "all", label: "All Bookings" },
+    { value: "all", label: "All bookings" },
     { value: "requested", label: "Requested" },
     { value: "accepted", label: "Accepted" },
-    { value: "in_progress", label: "In Progress" },
+    { value: "in_progress", label: "In progress" },
     { value: "completed", label: "Completed" },
     { value: "cancelled", label: "Cancelled" },
   ];
 
   return (
     <div className="flex flex-col gap-6 w-full pb-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-            Master Bookings Ledger
-          </h1>
-          <p className="text-body text-muted mt-1">
-            Audit and track repair requests, dispatch status, and fulfillment across the platform.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        size="compact"
+        title="Bookings"
+        description="Every repair request on FixMate and where it stands."
+      />
 
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <Tabs
@@ -104,7 +100,7 @@ export default function AdminBookingsPage() {
             setActiveTab(val as BookingTab);
             setPage(1);
           }}
-          label="Filter Bookings by Status"
+          label="Filter bookings by status"
           idPrefix="admin-bookings-tab"
         />
 
@@ -127,7 +123,7 @@ export default function AdminBookingsPage() {
         <div className="rounded-2xl border border-border bg-surface p-8">
           <EmptyState
             icon={<Calendar className="size-6" />}
-            title="No Bookings Found"
+            title="No bookings found"
             description={
               searchQuery
                 ? `No bookings match "${searchQuery}". Try adjusting your search term or filter.`
@@ -167,7 +163,7 @@ export default function AdminBookingsPage() {
                             href={`/services/${booking.serviceId}`}
                             className="text-muted hover:text-brand transition-colors"
                             target="_blank"
-                            title="View Public Service"
+                            title="View public service"
                           >
                             <ExternalLink className="size-3" />
                           </Link>

@@ -15,7 +15,8 @@ import { StatMetricCard } from "@/components/dashboard/StatMetricCard";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { DownloadInvoiceButton } from "@/components/dashboard/DownloadInvoiceButton";
 import { Input } from "@/components/ui/Input";
-import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/Container";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import {
   Table,
@@ -74,26 +75,22 @@ export default function CustomerPaymentsPage() {
 
   return (
     <div className="flex flex-col gap-6 w-full">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-            Payment Receipts & History
-          </h1>
-          <p className="text-body text-muted mt-1">
-            Official record of completed transactions, Stripe references, and tax invoices.
-          </p>
-        </div>
-
-        <Link href="/dashboard/customer/bookings">
-          <Button variant="secondary" size="md">
-            View My Bookings
-          </Button>
-        </Link>
-      </div>
+      <PageHeader
+        size="compact"
+        title="Payments"
+        description="Receipts for the repairs you paid for."
+        actions={
+          <>
+            <ButtonLink href="/dashboard/customer/bookings" variant="secondary" size="md">
+              My bookings
+            </ButtonLink>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <StatMetricCard
-          label="Total Settled"
+          label="Total settled"
           value={formatPrice(totalSpent)}
           subtext="Processed via Stripe"
           icon={DollarSign}
@@ -101,7 +98,7 @@ export default function CustomerPaymentsPage() {
           isLoading={isLoading}
         />
         <StatMetricCard
-          label="Completed Invoices"
+          label="Completed invoices"
           value={payments.length}
           subtext="Successful payments"
           icon={CheckCircle2}
@@ -109,7 +106,7 @@ export default function CustomerPaymentsPage() {
           isLoading={isLoading}
         />
         <StatMetricCard
-          label="Payment Gateway"
+          label="Payment gateway"
           value="Stripe Direct"
           subtext="Secured 256-bit encryption"
           icon={CreditCard}
@@ -121,7 +118,7 @@ export default function CustomerPaymentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
         <div className="flex items-center gap-2">
           <h2 className="font-head text-h3 font-bold text-ink">
-            Transactions Ledger
+            Transactions ledger
           </h2>
           <span className="text-caption text-muted tabular-nums">
             ({filteredPayments.length})
@@ -156,7 +153,7 @@ export default function CustomerPaymentsPage() {
           action={
             <Link href="/dashboard/customer/bookings">
               <Button variant="primary">
-                Check Booking Status
+                Check booking status
               </Button>
             </Link>
           }
@@ -169,11 +166,11 @@ export default function CustomerPaymentsPage() {
                 <TableRow>
                   <TableHead>Service</TableHead>
                   <TableHead>Technician</TableHead>
-                  <TableHead>Transaction Reference</TableHead>
-                  <TableHead>Payment Date</TableHead>
+                  <TableHead>Transaction reference</TableHead>
+                  <TableHead>Payment date</TableHead>
                   <TableHead>Amount</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Tax Invoice</TableHead>
+                  <TableHead className="text-right">Tax invoice</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -204,7 +201,7 @@ export default function CustomerPaymentsPage() {
                         type="button"
                         onClick={() => copyToClipboard(payment.transactionId)}
                         className="inline-flex items-center gap-1.5 font-mono text-small text-muted hover:text-brand transition-colors rounded px-1.5 py-0.5 hover:bg-sunken"
-                        title="Click to copy Transaction ID"
+                        title="Click to copy transaction ID"
                       >
                         <span>{payment.transactionId}</span>
                         <Copy className="size-3.5 shrink-0" />
@@ -237,7 +234,7 @@ export default function CustomerPaymentsPage() {
             {filteredPayments.map((payment) => (
               <div
                 key={payment._id}
-                className="flex flex-col gap-3 rounded-card border-2 border-line bg-surface p-5"
+                className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex flex-col gap-1">
@@ -254,7 +251,7 @@ export default function CustomerPaymentsPage() {
                 </div>
 
                 <div className="flex items-center justify-between border-t border-b border-line py-2.5 text-small">
-                  <span className="text-muted">Amount Paid:</span>
+                  <span className="text-muted">Amount paid:</span>
                   <span className="font-semibold text-ink tabular-nums text-brand">
                     {formatPrice(payment.amount)}
                   </span>

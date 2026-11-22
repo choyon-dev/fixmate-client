@@ -75,7 +75,7 @@ export function CustomerBookingCard({
   const amountToDisplay = booking.finalAmount ?? booking.basePrice;
 
   return (
-    <article className="flex flex-col rounded-card border-2 border-line bg-surface overflow-hidden transition-all duration-200 hover:border-line-strong">
+    <article className="flex flex-col rounded-card border border-line bg-surface overflow-hidden transition-all duration-200 hover:border-line-strong">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-line bg-sunken/40 px-5 py-3.5">
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="brand" size="sm">
@@ -162,7 +162,7 @@ export function CustomerBookingCard({
             size="sm"
             onClick={() => onOpenCancel(booking)}
           >
-            Cancel Request
+            Cancel request
           </Button>
         )}
 
@@ -190,7 +190,7 @@ export function CustomerBookingCard({
                 leftIcon={<Star className="size-3.5" />}
                 onClick={() => onOpenReview(booking)}
               >
-                Leave Review
+                Leave review
               </Button>
             )}
           </>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { toast } from "sonner";
 import {
   ChevronLeft,
@@ -17,7 +16,8 @@ import { StatMetricCard } from "@/components/dashboard/StatMetricCard";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { DownloadInvoiceButton } from "@/components/dashboard/DownloadInvoiceButton";
 import { Input } from "@/components/ui/Input";
-import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/Container";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import {
   Table,
@@ -84,40 +84,36 @@ export default function AdminTransactionsPage() {
 
   return (
     <div className="flex flex-col gap-6 w-full pb-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-            Financial Ledger & Payments
-          </h1>
-          <p className="text-body text-muted mt-1">
-            Global payment transactions, Stripe checkout references, and platform gross volume.
-          </p>
-        </div>
-
-        <Link href="/dashboard/admin/bookings">
-          <Button variant="secondary" size="md">
-            View Bookings Audit
-          </Button>
-        </Link>
-      </div>
+      <PageHeader
+        size="compact"
+        title="Payments"
+        description="Every payment made through Stripe."
+        actions={
+          <>
+            <ButtonLink href="/dashboard/admin/bookings" variant="secondary" size="md">
+              All bookings
+            </ButtonLink>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <StatMetricCard
-          label="Total Gross Volume"
+          label="Total volume"
           value={formatPrice(totalRevenue)}
           subtext="Processed across all platform jobs"
           icon={DollarSign}
           tone="done"
         />
         <StatMetricCard
-          label="Total Transactions"
+          label="Total transactions"
           value={totalCount}
           subtext="Completed Stripe checkouts"
           icon={CreditCard}
           tone="brand"
         />
         <StatMetricCard
-          label="Average Ticket Value"
+          label="Average ticket value"
           value={formatPrice(averageTransaction)}
           subtext="Mean repair transaction size"
           icon={TrendingUp}
@@ -151,7 +147,7 @@ export default function AdminTransactionsPage() {
         <div className="rounded-2xl border border-border bg-surface p-8">
           <EmptyState
             icon={<Receipt className="size-6" />}
-            title="No Transactions Found"
+            title="No transactions found"
             description={
               searchQuery
                 ? `No payment records match "${searchQuery}". Try adjusting your search query.`
@@ -165,14 +161,14 @@ export default function AdminTransactionsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Transaction Reference</TableHead>
+                  <TableHead>Transaction reference</TableHead>
                   <TableHead>Service</TableHead>
                   <TableHead>Customer</TableHead>
                   <TableHead>Technician</TableHead>
                   <TableHead>Date</TableHead>
                   <TableHead>Amount</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Tax Invoice</TableHead>
+                  <TableHead className="text-right">Tax invoice</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -187,7 +183,7 @@ export default function AdminTransactionsPage() {
                           type="button"
                           onClick={() => copyToClipboard(p.transactionId)}
                           className="text-muted hover:text-ink transition-colors p-1"
-                          title="Copy Transaction ID"
+                          title="Copy transaction ID"
                         >
                           <Copy className="size-3.5" />
                         </button>

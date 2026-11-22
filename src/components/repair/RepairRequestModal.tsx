@@ -86,7 +86,7 @@ export function RepairRequestModal({ isOpen, onClose, service }: RepairRequestMo
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Request a Repair"
+      title="Request a repair"
       description={`Booking ${service.title} with upfront transparent pricing.`}
       maxWidth="lg"
     >
@@ -99,14 +99,14 @@ export function RepairRequestModal({ isOpen, onClose, service }: RepairRequestMo
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
-            label="Customer Name"
+            label="Customer name"
             value={user?.name || ""}
             disabled
             readOnly
             className="bg-sunken text-muted"
           />
           <Input
-            label="Account Email"
+            label="Account email"
             value={user?.email || ""}
             disabled
             readOnly
@@ -116,7 +116,7 @@ export function RepairRequestModal({ isOpen, onClose, service }: RepairRequestMo
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
-            label="Contact Phone Number"
+            label="Phone number"
             type="tel"
             required
             placeholder="e.g. +880 1712 345678"
@@ -125,7 +125,7 @@ export function RepairRequestModal({ isOpen, onClose, service }: RepairRequestMo
             leadingIcon={<Phone className="size-4" />}
           />
           <Input
-            label="Preferred Repair Date"
+            label="Preferred date"
             type="date"
             required
             min={todayStr}
@@ -136,9 +136,9 @@ export function RepairRequestModal({ isOpen, onClose, service }: RepairRequestMo
         </div>
 
         <Input
-          label="Service Address & Unit"
+          label="Address"
           required
-          placeholder="House / Flat / Road, Area, City"
+          placeholder="House / flat / road, area, city"
           value={address}
           onChange={(e) => setAddress(e.target.value)}
           leadingIcon={<MapPin className="size-4" />}
@@ -146,7 +146,7 @@ export function RepairRequestModal({ isOpen, onClose, service }: RepairRequestMo
 
         <div className="flex flex-col gap-1.5">
           <Textarea
-            label="Detailed Problem Description"
+            label="What is wrong?"
             required
             rows={3}
             placeholder="Describe the issue, symptoms, device brand/model, or error codes in detail..."

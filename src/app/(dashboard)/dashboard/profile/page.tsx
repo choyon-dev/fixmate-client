@@ -15,6 +15,7 @@ import {
   User as UserIcon,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { PageHeader } from "@/components/ui/Container";
 import { Avatar } from "@/components/ui/Avatar";
 import { RoleBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -123,17 +124,10 @@ export default function ProfilePage() {
 
   return (
     <div className="flex flex-col gap-8 max-w-4xl mx-auto w-full pb-10">
-      <div>
-        <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-          Account Profile
-        </h1>
-        <p className="text-body text-muted mt-1">
-          Update your personal details, contact information, and manage your account session.
-        </p>
-      </div>
+      <PageHeader size="compact" title="Profile" description="Your details and account settings." />
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-        <div className="rounded-card border-2 border-line bg-surface p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="rounded-card border border-line bg-surface p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             <div className="relative group">
               <Avatar
@@ -183,20 +177,20 @@ export default function ProfilePage() {
               isLoading={isUploadingImage}
               className="w-full sm:w-auto"
             >
-              Upload Photo
+              Upload photo
             </Button>
           </div>
         </div>
 
-        <div className="rounded-card border-2 border-line bg-surface p-6 flex flex-col gap-5">
+        <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
           <h2 className="font-head text-h3 font-semibold text-ink border-b border-line pb-3">
-            Personal Information
+            Personal information
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Input
-                label="Full Name"
+                label="Full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your full name"
@@ -207,7 +201,7 @@ export default function ProfilePage() {
 
             <div>
               <Input
-                label="Phone Number"
+                label="Phone number"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="e.g. 01700000000"
@@ -219,7 +213,7 @@ export default function ProfilePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Input
-                label="Email Address (Read-only)"
+                label="Email (read-only)"
                 value={user?.email || ""}
                 disabled
                 leadingIcon={<Mail className="size-4" />}
@@ -230,7 +224,7 @@ export default function ProfilePage() {
 
             <div>
               <Input
-                label="Account Role (Read-only)"
+                label="Role (read-only)"
                 value={user?.role ? user.role.toUpperCase() : "CUSTOMER"}
                 disabled
                 leadingIcon={<Shield className="size-4" />}
@@ -242,7 +236,7 @@ export default function ProfilePage() {
 
           <div>
             <Input
-              label="Service Area / Location"
+              label="Service area"
               value={area}
               onChange={(e) => setArea(e.target.value)}
               placeholder="e.g. Uttara Sector 7, Dhaka"
@@ -255,7 +249,7 @@ export default function ProfilePage() {
               htmlFor="profile-bio"
               className="block text-small font-medium text-ink mb-1.5"
             >
-              Bio / Notes
+              Bio / notes
             </label>
             <Textarea
               id="profile-bio"
@@ -268,12 +262,12 @@ export default function ProfilePage() {
 
           <div>
             <Input
-              label="Photo URL (Optional Direct Link)"
+              label="Photo link (optional)"
               value={image}
               onChange={(e) => setImage(e.target.value)}
               placeholder="https://images.unsplash.com/..."
               leadingIcon={<Camera className="size-4" />}
-              helperText="Paste a direct image URL or use the Upload Photo button above."
+              helperText="Paste a direct image URL or use the upload photo button above."
             />
           </div>
 
@@ -285,17 +279,17 @@ export default function ProfilePage() {
               leftIcon={<Save className="size-4" />}
               isLoading={isSaving}
             >
-              Save Profile Changes
+              Save profile changes
             </Button>
           </div>
         </div>
       </form>
 
-      <div className="rounded-card border-2 border-line bg-surface p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-card border border-line bg-surface p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h2 className="font-head text-h3 font-semibold text-ink flex items-center gap-2">
             <Shield className="size-5 text-brand" />
-            Session & Security
+            Session & security
           </h2>
           <p className="text-small text-muted max-w-md">
             Sign out of your active session on this device. You will need to enter your password again to access your dashboard.
@@ -310,7 +304,7 @@ export default function ProfilePage() {
           onClick={handleLogout}
           isLoading={isLoggingOut}
         >
-          Sign Out
+          Sign out
         </Button>
       </div>
     </div>

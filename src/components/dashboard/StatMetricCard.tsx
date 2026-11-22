@@ -51,7 +51,7 @@ export function StatMetricCard({
     return (
       <div
         className={cn(
-          "flex flex-col justify-between rounded-card border-2 border-line bg-surface p-5",
+          "flex flex-col justify-between rounded-card border border-line bg-surface p-5",
           className
         )}
       >
@@ -72,7 +72,7 @@ export function StatMetricCard({
   return (
     <div
       className={cn(
-        "flex flex-col justify-between rounded-card border-2 border-line bg-surface p-5 transition-all duration-200 hover:border-line-strong",
+        "flex flex-col justify-between rounded-card border border-line bg-surface p-5 transition-all duration-200 hover:border-line-strong",
         className
       )}
     >

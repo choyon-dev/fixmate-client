@@ -63,7 +63,7 @@ export function RejectJobModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Decline Repair Request"
+      title="Decline repair request"
       description="Are you sure you want to decline this job request? The customer will be informed that the technician is currently unavailable."
       maxWidth="md"
       footer={
@@ -83,7 +83,7 @@ export function RejectJobModal({
             isLoading={isSubmitting}
             leftIcon={<Ban className="size-4" />}
           >
-            Decline Request
+            Decline request
           </Button>
         </div>
       }
@@ -96,7 +96,7 @@ export function RejectJobModal({
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 rounded-card border-2 border-line bg-sunken/40 p-3 text-small text-ink">
+        <div className="flex flex-col gap-2 rounded-card border border-line bg-sunken/40 p-3 text-small text-ink">
           <div className="flex items-center gap-2 font-medium">
             <Wrench className="size-4 text-brand shrink-0" />
             <span className="truncate">{booking.serviceTitle}</span>

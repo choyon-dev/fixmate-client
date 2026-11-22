@@ -20,7 +20,8 @@ import { StatMetricCard } from "@/components/dashboard/StatMetricCard";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { CompleteJobModal } from "@/components/technician/CompleteJobModal";
 import { RejectJobModal } from "@/components/technician/RejectJobModal";
-import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/Container";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { StatusBadge, type JobStatus } from "@/components/ui/Badge";
 import {
   Table,
@@ -157,32 +158,22 @@ export default function TechnicianOverviewPage() {
 
   return (
     <div className="flex flex-col gap-8 w-full">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-            Technician Workspace
-          </h1>
-          <p className="text-body text-muted mt-1">
-            Welcome back, {user?.name?.split(" ")[0]}. Manage your active repairs and service catalog.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Link href="/dashboard/technician/add-service">
-            <Button
-              variant="primary"
-              size="md"
-              leftIcon={<PlusCircle className="size-4" />}
-            >
-              Add New Service
-            </Button>
-          </Link>
-        </div>
-      </div>
+      <PageHeader
+        size="compact"
+        title={`Welcome back, ${user?.name?.split(" ")[0] || "there"}`}
+        description="Your jobs and services in one place."
+        actions={
+          <>
+            <ButtonLink href="/dashboard/technician/add-service" variant="primary" size="md" leftIcon={<PlusCircle className="size-4" />}>
+              Add service
+            </ButtonLink>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatMetricCard
-          label="Total Services"
+          label="Total services"
           value={totalServices}
           subtext="In your service catalog"
           icon={Wrench}
@@ -190,7 +181,7 @@ export default function TechnicianOverviewPage() {
           isLoading={isLoading}
         />
         <StatMetricCard
-          label="Pending Requests"
+          label="Pending requests"
           value={pendingRequests}
           subtext="Awaiting response"
           icon={Clock}
@@ -198,7 +189,7 @@ export default function TechnicianOverviewPage() {
           isLoading={isLoading}
         />
         <StatMetricCard
-          label="Active Jobs"
+          label="Active jobs"
           value={activeJobs}
           subtext="Under diagnosis & repair"
           icon={ClipboardList}
@@ -206,7 +197,7 @@ export default function TechnicianOverviewPage() {
           isLoading={isLoading}
         />
         <StatMetricCard
-          label="Total Earnings"
+          label="Total earnings"
           value={formatPrice(totalEarnings)}
           subtext="From paid jobs"
           icon={DollarSign}
@@ -219,7 +210,7 @@ export default function TechnicianOverviewPage() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <h2 className="font-head text-h3 font-bold text-ink">
-              Actionable Job Requests
+              Open requests
             </h2>
             <span className="text-caption text-muted tabular-nums">
               ({pendingOrActiveBookings.length})
@@ -230,7 +221,7 @@ export default function TechnicianOverviewPage() {
             href="/dashboard/technician/requests"
             className="inline-flex items-center gap-1.5 text-small font-semibold text-brand hover:underline"
           >
-            <span>All Requests</span>
+            <span>All requests</span>
             <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -245,19 +236,19 @@ export default function TechnicianOverviewPage() {
             action={
               <Link href="/dashboard/technician/services">
                 <Button variant="secondary" leftIcon={<Wrench className="size-4" />}>
-                  Manage My Services
+                  Manage my services
                 </Button>
               </Link>
             }
           />
         ) : (
-          <div className="w-full overflow-hidden rounded-card border-2 border-line bg-surface">
+          <div className="w-full overflow-hidden rounded-card border border-line bg-surface">
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Service</TableHead>
                   <TableHead>Customer</TableHead>
-                  <TableHead>Scheduled Date</TableHead>
+                  <TableHead>Scheduled date</TableHead>
                   <TableHead>Quoted</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
@@ -330,7 +321,7 @@ export default function TechnicianOverviewPage() {
                             onClick={() => handleStartRepair(booking)}
                             isLoading={actionInProgressId === booking._id}
                           >
-                            Start Repair
+                            Start repair
                           </Button>
                         )}
 
@@ -342,7 +333,7 @@ export default function TechnicianOverviewPage() {
                             leftIcon={<CheckCircle2 className="size-3.5" />}
                             onClick={() => setActiveJobModalBooking(booking)}
                           >
-                            Complete Job
+                            Complete job
                           </Button>
                         )}
                       </div>
@@ -358,7 +349,7 @@ export default function TechnicianOverviewPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
         <Link
           href="/dashboard/technician/add-service"
-          className="flex items-center justify-between rounded-card border-2 border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
+          className="flex items-center justify-between rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
         >
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-brand-soft text-brand">
@@ -366,7 +357,7 @@ export default function TechnicianOverviewPage() {
             </div>
             <div>
               <span className="font-head text-h4 font-bold text-ink block">
-                Add Service
+                Add service
               </span>
               <span className="text-caption text-muted">
                 List a new repair specialty
@@ -378,7 +369,7 @@ export default function TechnicianOverviewPage() {
 
         <Link
           href="/dashboard/technician/services"
-          className="flex items-center justify-between rounded-card border-2 border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
+          className="flex items-center justify-between rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
         >
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-status-accepted-fill text-status-accepted">
@@ -386,7 +377,7 @@ export default function TechnicianOverviewPage() {
             </div>
             <div>
               <span className="font-head text-h4 font-bold text-ink block">
-                My Services
+                My services
               </span>
               <span className="text-caption text-muted">
                 Manage pricing & availability
@@ -398,7 +389,7 @@ export default function TechnicianOverviewPage() {
 
         <Link
           href="/dashboard/technician/requests"
-          className="flex items-center justify-between rounded-card border-2 border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
+          className="flex items-center justify-between rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-sunken/40"
         >
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-control bg-status-done-fill text-status-done">
@@ -406,7 +397,7 @@ export default function TechnicianOverviewPage() {
             </div>
             <div>
               <span className="font-head text-h4 font-bold text-ink block">
-                Job Requests
+                Job requests
               </span>
               <span className="text-caption text-muted">
                 View all past & ongoing jobs

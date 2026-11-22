@@ -13,6 +13,7 @@ import {
 import { Tabs, type TabItem } from "@/components/ui/Tabs";
 import { ServiceDetailsModal } from "@/components/admin/ServiceDetailsModal";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeleton";
+import { PageHeader } from "@/components/ui/Container";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -97,8 +98,8 @@ export default function AdminServicesModerationPage() {
 
   const tabItems: TabItem[] = useMemo(
     () => [
-      { value: "pending", label: "Pending Review", count: pendingCount },
-      { value: "all", label: "All Services", count: services.length },
+      { value: "pending", label: "Pending review", count: pendingCount },
+      { value: "all", label: "All services", count: services.length },
       { value: "approved", label: "Approved", count: approvedCount },
       { value: "rejected", label: "Rejected", count: rejectedCount },
     ],
@@ -129,14 +130,7 @@ export default function AdminServicesModerationPage() {
 
   return (
     <div className="flex flex-col gap-6 w-full pb-10">
-      <div>
-        <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-          Service Approval & Quality Moderation
-        </h1>
-        <p className="text-body text-muted mt-1">
-          Review, approve, or reject repair service listings submitted by platform technicians.
-        </p>
-      </div>
+      <PageHeader size="compact" title="Services" description="Approve or reject listings from technicians." />
 
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <Tabs
@@ -178,16 +172,16 @@ export default function AdminServicesModerationPage() {
           }
         />
       ) : (
-        <div className="w-full overflow-hidden rounded-card border-2 border-line bg-surface">
+        <div className="w-full overflow-hidden rounded-card border border-line bg-surface">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Service</TableHead>
                 <TableHead>Technician</TableHead>
-                <TableHead>Price & Duration</TableHead>
-                <TableHead>Service Area</TableHead>
+                <TableHead>Price & duration</TableHead>
+                <TableHead>Service area</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Moderation Actions</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

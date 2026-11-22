@@ -14,6 +14,7 @@ import {
   Upload,
   Wrench,
 } from "lucide-react";
+import { PageHeader } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
@@ -115,25 +116,18 @@ export default function AddServicePage() {
       <div className="flex items-center gap-3">
         <Link href="/dashboard/technician/services">
           <Button variant="ghost" size="sm" leftIcon={<ArrowLeft className="size-4" />}>
-            Back to My Services
+            Back to my services
           </Button>
         </Link>
       </div>
 
-      <div>
-        <h1 className="font-head text-h2 sm:text-h1 font-bold text-ink tracking-tight">
-          List a New Repair Service
-        </h1>
-        <p className="text-body text-muted mt-1">
-          Publish your specialized repair service to the FixMate catalog. Services are submitted for administrator verification.
-        </p>
-      </div>
+      <PageHeader size="compact" title="Add a service" description="New services go live after an admin approves them." />
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-        <div className="rounded-card border-2 border-line bg-surface p-6 flex flex-col gap-5">
+        <div className="rounded-card border border-line bg-surface p-6 flex flex-col gap-5">
           <div>
             <Input
-              label="Service Title"
+              label="Service title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Split Inverter AC Jet Wash & Gas Charging"
@@ -154,7 +148,7 @@ export default function AddServicePage() {
 
             <div>
               <Select
-                label="Service Mode"
+                label="Service mode"
                 value={serviceMode}
                 onChange={(e) => setServiceMode(e.target.value)}
                 options={serviceModeOptions}
@@ -165,7 +159,7 @@ export default function AddServicePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Input
-                label="Base Quote Price (USD)"
+                label="Starting price (USD)"
                 type="number"
                 min="1"
                 step="1"
@@ -180,7 +174,7 @@ export default function AddServicePage() {
 
             <div>
               <Input
-                label="Estimated Duration"
+                label="Estimated duration"
                 value={estimatedDuration}
                 onChange={(e) => setEstimatedDuration(e.target.value)}
                 placeholder="e.g. 1 - 2 hours"
@@ -192,7 +186,7 @@ export default function AddServicePage() {
 
           <div>
             <Input
-              label="Service Area / Coverage"
+              label="Service area"
               value={serviceArea}
               onChange={(e) => setServiceArea(e.target.value)}
               placeholder="e.g. Mirpur, Dhanmondi & Mohammadpur"
@@ -203,7 +197,7 @@ export default function AddServicePage() {
 
           <div>
             <label className="block text-small font-medium text-ink mb-1.5">
-              Service Description
+              Service description
             </label>
             <Textarea
               value={description}
@@ -216,7 +210,7 @@ export default function AddServicePage() {
 
           <div className="flex flex-col gap-3 pt-2 border-t border-line">
             <Input
-              label="Service Photo URL (Optional Direct Link)"
+              label="Photo link (optional)"
               value={image}
               onChange={(e) => setImage(e.target.value)}
               placeholder="https://images.unsplash.com/..."
@@ -240,7 +234,7 @@ export default function AddServicePage() {
                 onClick={() => fileInputRef.current?.click()}
                 isLoading={isUploadingImage}
               >
-                Upload Photo via ImgBB
+                Upload photo
               </Button>
               {previewImage && (
                 <div className="relative size-14 rounded-control overflow-hidden border border-line bg-sunken shrink-0">
@@ -266,7 +260,7 @@ export default function AddServicePage() {
               isLoading={isSubmitting}
               disabled={!category || !serviceMode}
             >
-              Submit Service for Approval
+              Submit for approval
             </Button>
           </div>
         </div>
