@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/Badge";
 import { CardMedia, CardMediaBadge } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Rating } from "@/components/ui/Rating";
-import { ServiceCard } from "@/components/patterns/ServiceCard";
+import { RelatedServicesSection } from "@/components/patterns/RelatedServicesSection";
 import { BookingActionCard } from "@/components/service/BookingActionCard";
 import { ServiceReviewsSection } from "@/components/service/ServiceReviewsSection";
 import { ServiceSpecsGrid } from "@/components/service/ServiceSpecsGrid";
@@ -133,32 +133,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </aside>
         </div>
 
-        {relatedServices.length > 0 && (
-          <section aria-labelledby="related-heading" className="mt-16 border-t border-line pt-12">
-            <div className="mb-6 flex items-center justify-between gap-4">
-              <div>
-                <h2 id="related-heading" className="font-head text-h3 font-bold text-ink">
-                  Similar Repairs in {service.category}
-                </h2>
-                <p className="text-small text-muted">
-                  Explore related repair solutions handled by our certified technicians
-                </p>
-              </div>
-              <Link
-                href={`/services?category=${encodeURIComponent(service.category)}`}
-                className="hidden sm:inline-flex text-small font-semibold text-brand hover:text-brand-hover"
-              >
-                Browse all {service.category} repairs
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {relatedServices.map((rel) => (
-                <ServiceCard key={rel._id} service={rel} size="compact" showTechnician />
-              ))}
-            </div>
-          </section>
-        )}
+        <RelatedServicesSection
+          className="mt-16 border-t border-line pt-12"
+          category={service.category}
+          services={relatedServices}
+        />
       </Container>
     </article>
   );
