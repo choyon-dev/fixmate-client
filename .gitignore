@@ -12,6 +12,13 @@
 
 # testing
 /coverage
+/tests/
+tests/
+/test-results/
+/playwright-report/
+*.spec.ts
+*.test.ts
+*.test.js
 
 # next.js
 /.next/
