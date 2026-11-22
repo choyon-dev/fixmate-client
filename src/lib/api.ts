@@ -114,6 +114,7 @@ export interface TechnicianProfile {
   image?: string;
   area?: string;
   bio?: string;
+  completedJobs?: number;
 }
 
 export interface ApiResponse<T = unknown> {

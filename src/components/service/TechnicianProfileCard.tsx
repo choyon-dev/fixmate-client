@@ -14,6 +14,9 @@ export function TechnicianProfileCard({ service }: { service: Service }) {
     tech?.bio ||
     "Certified electronics and appliance repair specialist. Vetted and background-checked under FixMate quality standards.";
 
+  const completedCount = tech?.completedJobs ?? 0;
+  const hasReviews = (service.reviewCount ?? 0) > 0;
+
   return (
     <Card className="rounded-[20px] p-5">
       <div className="flex items-start gap-3.5">
@@ -39,12 +42,20 @@ export function TechnicianProfileCard({ service }: { service: Service }) {
 
       <div className="mt-4 grid grid-cols-2 gap-2 rounded-card bg-sunken/60 p-3 text-center">
         <div>
-          <span className="block font-head text-h3 font-bold text-ink tabular-nums">100%</span>
-          <span className="text-caption text-muted">Background Checked</span>
+          <span className="block font-head text-h3 font-bold text-ink tabular-nums">
+            {completedCount > 0 ? `${completedCount}` : "Active"}
+          </span>
+          <span className="text-caption text-muted">
+            {completedCount > 0 ? "Completed Repairs" : "Platform Verified"}
+          </span>
         </div>
         <div>
-          <span className="block font-head text-h3 font-bold text-ink tabular-nums">90 Days</span>
-          <span className="text-caption text-muted">Warranty Guaranteed</span>
+          <span className="block font-head text-h3 font-bold text-ink tabular-nums">
+            {hasReviews ? (service.averageRating ?? 5).toFixed(1) : "Top Rated"}
+          </span>
+          <span className="text-caption text-muted">
+            {hasReviews ? `Rating (${service.reviewCount})` : "Quality Guaranteed"}
+          </span>
         </div>
       </div>
     </Card>
