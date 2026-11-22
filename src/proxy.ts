@@ -29,6 +29,16 @@ export function proxy(request: NextRequest) {
       return NextResponse.redirect(redirectUrl);
     }
 
+    if (pathname === "/dashboard" || pathname === "/dashboard/") {
+      const target =
+        role === "admin"
+          ? "/dashboard/admin"
+          : role === "technician"
+          ? "/dashboard/technician"
+          : "/dashboard/customer";
+      return NextResponse.redirect(new URL(target, request.url));
+    }
+
     if (pathname.startsWith("/dashboard/customer") && role !== "customer") {
       const target = role === "admin" ? "/dashboard/admin" : "/dashboard/technician";
       return NextResponse.redirect(new URL(target, request.url));
