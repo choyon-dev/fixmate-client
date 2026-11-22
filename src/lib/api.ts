@@ -225,7 +225,7 @@ export const api = {
 };
 
 export async function uploadToImgBB(file: File): Promise<string> {
-  const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY || "d0113c14a2be3e1eb3288ec9ba4eefb7";
+  const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY || "8b6ad1340ef299b65c0888e64299d2b8";
   const formData = new FormData();
   formData.append("image", file);
 
