@@ -47,14 +47,8 @@ export function ServiceBrowser({
   };
 
   return (
-    <div className="flex flex-col gap-14 lg:gap-20">
-      <ServicesHero
-        title={heroTitle}
-        slides={slides}
-        search={shownQuery.search}
-        maxSearchLength={options.maxSearchLength}
-        onSearch={(search) => navigate({ search })}
-      />
+    <div className="flex flex-col gap-12 lg:gap-16">
+      <ServicesHero title={heroTitle} slides={slides} />
 
       <div className="grid items-start gap-8 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-10">
         <aside aria-label="Filters" className="hidden lg:block">

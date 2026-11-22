@@ -35,14 +35,12 @@ export function ResultsToolbar({
 
   return (
     <div className={cn("flex flex-col gap-4 @container", className)}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <h2 id="results-title" className="font-head text-h2 font-bold text-ink">
-          {serviceQueryTitle(query, options)}
-        </h2>
-        <span aria-live="polite" className="inline-flex h-7 items-center rounded-full bg-sunken px-3 text-small font-semibold text-muted tabular-nums">
-          {countText}
-        </span>
-      </div>
+      <h2 id="results-title" className="sr-only">
+        {serviceQueryTitle(query, options)}
+      </h2>
+      <p aria-live="polite" className="sr-only">
+        {countText}
+      </p>
 
       <div className="relative flex flex-col gap-2 rounded-tile bg-sunken p-2 @3xl:flex-row @3xl:items-center @3xl:gap-0">
         <SearchField
