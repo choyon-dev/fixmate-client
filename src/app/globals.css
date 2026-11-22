@@ -168,7 +168,7 @@
 
   --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  --container-page: 75rem;
+  --container-page: 88rem;
 
   --animate-fade-in: fade-in 150ms var(--ease-settle);
   --animate-rise-in: rise-in 220ms var(--ease-settle);
@@ -235,8 +235,14 @@
 
 @utility px-gutter {
   padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
   @media (width >= 64rem) {
     padding-inline: 2rem;
+  }
+  @media (width >= 96rem) {
+    padding-inline: 2.5rem;
   }
 }
 

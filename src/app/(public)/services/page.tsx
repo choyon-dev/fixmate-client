@@ -83,7 +83,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
 
   return (
     <section aria-label="Browse services" className="pb-section pt-10 sm:pt-12 lg:pt-14">
-      <Container className="max-w-[88rem]">
+      <Container>
         <ServiceBrowser heroTitle={HERO_TITLE} slides={slides} query={query} options={options} total={list?.total ?? null}>
           {list ? (
             <ServiceResults
