@@ -29,7 +29,7 @@ export function ActionSections() {
           <Button size="sm">Small</Button>
           <Button>Medium</Button>
           <Button size="lg">Large</Button>
-          <Button shape="pill">Pill</Button>
+          <Button>Pill</Button>
           <Button variant="secondary" size="sm" leftIcon={<Plus aria-hidden className="size-4" />}>
             Add service
           </Button>

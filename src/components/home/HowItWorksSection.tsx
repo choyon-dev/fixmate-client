@@ -38,7 +38,7 @@ export function HowItWorksSection() {
         title="How FixMate works"
         description="Four simple steps. Your booking always shows which one it is on."
       />
-      <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <ol className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-4">
         {steps.map((step, index) => (
           <StepCard key={step.title} number={index + 1} {...step} />
         ))}

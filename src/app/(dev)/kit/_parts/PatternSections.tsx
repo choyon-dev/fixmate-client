@@ -95,7 +95,7 @@ export function PatternSections() {
           <TechnicianSummary name="Karim Ullah" area="Gulshan & Banani, Dhaka" />
           <TechnicianSummary name="Rahim Ahmed" area="Mirpur & Dhanmondi, Dhaka" size="md" />
         </KitRow>
-        <ul className="grid grid-cols-2 gap-3.5 md:grid-cols-5">
+        <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-5">
           {sampleCategories.map((category, index) => (
             <li key={category.value}>
               <CategoryTile href="#service-patterns" tone={categoryTone(index)} {...category} />

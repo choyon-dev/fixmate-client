@@ -28,7 +28,7 @@ function CategoryTiles() {
   }
 
   return (
-    <ul className="grid grid-cols-2 gap-3.5 md:grid-cols-4" aria-busy={status === "loading"}>
+    <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-4" aria-busy={status === "loading"}>
       {status === "loading"
         ? Array.from({ length: 7 }, (_, index) => (
             <li key={index}>

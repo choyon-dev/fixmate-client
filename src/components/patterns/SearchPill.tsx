@@ -73,7 +73,7 @@ export function SearchPill({
           )}
         />
       </div>
-      <Button type="submit" size="lg" shape="pill" className="sm:px-7">
+      <Button type="submit" size="lg" className="sm:px-7">
         Search
       </Button>
     </form>

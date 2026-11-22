@@ -2,7 +2,7 @@ import React from "react";
 import { cn } from "@/lib/utils";
 import { cva, type VariantProps } from "@/lib/variants";
 
-export const cardVariants = cva("flex flex-col border-2 border-line bg-surface text-ink", {
+export const cardVariants = cva("flex flex-col border border-line bg-surface text-ink", {
   variants: {
     variant: {
       plain: "rounded-card",
@@ -104,7 +104,7 @@ export function CardText({ className, children }: { className?: string; children
 
 export function CardFooter({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <div className={cn("mt-auto flex items-center justify-between gap-3 border-t-2 border-dotted border-line pt-3.5", className)}>
+    <div className={cn("mt-auto flex items-center justify-between gap-3 border-t border-dashed border-line pt-3.5", className)}>
       {children}
     </div>
   );

@@ -10,8 +10,8 @@ const gridVariants = cva("", {
       4: "@xl:grid-cols-2 @3xl:grid-cols-3 @[60rem]:grid-cols-4",
     },
     mobile: {
-      stack: "grid gap-5",
-      rail: "-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 no-scrollbar @xl:mx-0 @xl:grid @xl:gap-5 @xl:overflow-visible @xl:px-0 @xl:pb-0",
+      stack: "grid gap-2.5",
+      rail: "-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-2.5 overflow-x-auto px-5 pb-2 no-scrollbar @xl:mx-0 @xl:grid @xl:overflow-visible @xl:px-0 @xl:pb-0",
     },
   },
   defaultVariants: { columns: 3, mobile: "stack" },
@@ -52,7 +52,7 @@ export function CardGrid<T>({
 }: CardGridProps<T>) {
   return (
     <div className={cn("@container", className)}>
-      <ul aria-label={label} aria-busy={busy || undefined} className={cn(gridVariants({ columns, mobile }), "@xl:gap-6")}>
+      <ul aria-label={label} aria-busy={busy || undefined} className={gridVariants({ columns, mobile })}>
         {items.map((item, index) => (
           <li key={getKey(item, index)} className={itemVariants({ mobile })}>
             {renderItem(item, index)}

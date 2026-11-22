@@ -95,7 +95,7 @@ export function DashboardSidebar({
           type="button"
           onClick={() => setIsCollapsed(!isCollapsed)}
           aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="hidden lg:flex items-center justify-center w-7 h-7 rounded-control text-muted hover:text-ink hover:bg-sunken transition-colors"
+          className="hidden lg:flex items-center justify-center w-7 h-7 rounded-full text-muted hover:text-ink hover:bg-sunken transition-colors"
         >
           {isCollapsed ? (
             <ChevronRight className="w-4 h-4" />
@@ -154,7 +154,7 @@ export function DashboardSidebar({
               type="button"
               onClick={() => logout()}
               aria-label="Log out"
-              className="p-1.5 text-danger hover:bg-danger/10 rounded-control transition-colors"
+              className="p-1.5 text-danger hover:bg-danger/10 rounded-full transition-colors"
             >
               <LogOut className="w-4 h-4" />
             </button>

@@ -39,7 +39,7 @@ export function DashboardTopbar({ onMobileMenuToggle }: DashboardTopbarProps) {
           type="button"
           onClick={onMobileMenuToggle}
           aria-label="Open mobile sidebar"
-          className="lg:hidden p-2 rounded-control border border-line text-muted hover:text-ink hover:bg-sunken transition-colors"
+          className="lg:hidden p-2 rounded-full border border-line text-muted hover:text-ink hover:bg-sunken transition-colors"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -94,7 +94,7 @@ export function DashboardTopbar({ onMobileMenuToggle }: DashboardTopbarProps) {
             type="button"
             onClick={() => logout()}
             aria-label="Log out"
-            className="p-2 rounded-control text-danger hover:bg-danger/10 transition-colors"
+            className="p-2 rounded-full text-danger hover:bg-danger/10 transition-colors"
           >
             <LogOut className="w-4 h-4" />
           </button>

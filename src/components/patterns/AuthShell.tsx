@@ -16,7 +16,7 @@ export function AuthShell({
   return (
     <section aria-labelledby="auth-title" className="py-12 sm:py-16 lg:py-20">
       <Container>
-        <div className={cn("mx-auto w-full max-w-[30rem] rounded-sheet border-2 border-line bg-surface p-6 sm:p-9", className)}>
+        <div className={cn("mx-auto w-full max-w-[30rem] rounded-sheet border border-line bg-surface p-6 sm:p-9", className)}>
           <div className="mb-7 flex flex-col gap-2">
             <h1 id="auth-title" className="font-head text-h1 font-extrabold text-ink">
               {title}

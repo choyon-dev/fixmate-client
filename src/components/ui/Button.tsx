@@ -17,20 +17,16 @@ export const buttonVariants = cva(
         inverse: "bg-on-deep text-deep hover:-translate-y-px hover:bg-yellow hover:text-on-yellow",
       },
       size: {
-        sm: "h-9.5 rounded-[10px] px-3.5 text-small",
-        md: "h-11.5 rounded-control px-5 text-base",
-        lg: "h-13.5 rounded-control px-6.5 text-body",
-      },
-      shape: {
-        default: "",
-        pill: "rounded-full",
+        sm: "h-9.5 rounded-full px-4 text-small",
+        md: "h-11.5 rounded-full px-5.5 text-base",
+        lg: "h-13.5 rounded-full px-7 text-body",
       },
       fullWidth: {
         true: "w-full",
         false: "",
       },
     },
-    defaultVariants: { variant: "primary", size: "md", shape: "default", fullWidth: false },
+    defaultVariants: { variant: "primary", size: "md", fullWidth: false },
   }
 );
 
@@ -60,7 +56,7 @@ export interface ButtonProps
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { className, variant, size, shape, fullWidth, isLoading = false, leftIcon, rightIcon, disabled, type = "button", children, ...props },
+    { className, variant, size, fullWidth, isLoading = false, leftIcon, rightIcon, disabled, type = "button", children, ...props },
     ref
   ) => (
     <button
@@ -68,7 +64,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       type={type}
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
-      className={cn(buttonVariants({ variant, size, shape, fullWidth }), className)}
+      className={cn(buttonVariants({ variant, size, fullWidth }), className)}
       {...props}
     >
       <ButtonContent isLoading={isLoading} leftIcon={leftIcon} rightIcon={rightIcon}>
@@ -88,9 +84,9 @@ export interface ButtonLinkProps
   children?: React.ReactNode;
 }
 
-export function ButtonLink({ className, variant, size, shape, fullWidth, leftIcon, rightIcon, children, ...props }: ButtonLinkProps) {
+export function ButtonLink({ className, variant, size, fullWidth, leftIcon, rightIcon, children, ...props }: ButtonLinkProps) {
   return (
-    <Link className={cn(buttonVariants({ variant, size, shape, fullWidth }), className)} {...props}>
+    <Link className={cn(buttonVariants({ variant, size, fullWidth }), className)} {...props}>
       <ButtonContent leftIcon={leftIcon} rightIcon={rightIcon}>
         {children}
       </ButtonContent>
