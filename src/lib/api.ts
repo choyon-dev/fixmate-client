@@ -123,6 +123,7 @@ export interface ApiResponse<T = unknown> {
   error?: string;
   data?: T;
   user?: User;
+  users?: User[];
   token?: string;
   services?: Service[];
   service?: Service;
@@ -133,6 +134,7 @@ export interface ApiResponse<T = unknown> {
   review?: BookingReview;
   alreadyProcessed?: boolean;
   total?: number;
+  totalRevenue?: number;
   page?: number;
   totalPages?: number;
   stats?: Record<string, unknown>;
