@@ -1,13 +1,20 @@
 "use client";
 
+import React, { useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import { useTheme } from "@/context/ThemeContext";
 
 export function ThemedToaster() {
   const { theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <Toaster
-      theme={theme}
+      theme={mounted ? theme : "light"}
       position="bottom-right"
       closeButton
       toastOptions={{

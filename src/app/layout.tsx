@@ -54,7 +54,7 @@ export default function RootLayout({
       className={`${balooDa.variable} ${hindSiliguri.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} suppressHydrationWarning />
       </head>
       <body suppressHydrationWarning className="min-h-dvh flex flex-col">
         <ThemeProvider>
