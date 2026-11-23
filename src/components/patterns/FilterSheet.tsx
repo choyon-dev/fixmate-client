@@ -12,6 +12,7 @@ export function FilterSheet({
   query,
   options,
   total,
+  hideCategoryFilter = false,
   onChange,
 }: {
   isOpen: boolean;
@@ -19,6 +20,7 @@ export function FilterSheet({
   query: ServiceQuery;
   options: ServiceFilterOptions;
   total: number | null;
+  hideCategoryFilter?: boolean;
   onChange: (changes: Partial<ServiceQuery>) => void;
 }) {
   return (
@@ -32,7 +34,14 @@ export function FilterSheet({
         </Button>
       }
     >
-      <FilterPanel query={query} options={options} onChange={onChange} headingLevel="h3" className="[&>div:first-child>h3]:sr-only" />
+      <FilterPanel
+        query={query}
+        options={options}
+        onChange={onChange}
+        headingLevel="h3"
+        hideCategoryFilter={hideCategoryFilter}
+        className="[&>div:first-child>h3]:sr-only"
+      />
     </Sheet>
   );
 }

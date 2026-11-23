@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { RefreshCw } from "lucide-react";
+import { ChevronRight, RefreshCw, Sparkles, Tag } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -9,6 +10,7 @@ import { ServiceBrowser } from "@/components/patterns/ServiceBrowser";
 import { ServiceResults } from "@/components/patterns/ServiceResults";
 import { fetchCategoryBySlug, fetchServiceFilters, fetchServiceList, type ServiceListResult } from "@/lib/serverApi";
 import { categoryPageHref, parseServiceQuery } from "@/lib/serviceQuery";
+import { CategoryIcon } from "@/lib/icons";
 
 type Params = Promise<{ slug: string }>;
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -61,8 +63,32 @@ export default async function CategoryPage({ params, searchParams }: { params: P
     ? serviceSlides
     : [{ src: category.defaultImage, alt: category.label }];
 
+  const heroEyebrow = (
+    <div className="flex items-center gap-2">
+      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand [&_svg]:size-4.5">
+        <CategoryIcon name={category.icon} aria-hidden />
+      </span>
+      <span className="text-caption font-bold uppercase tracking-wider text-brand">Repair Category</span>
+    </div>
+  );
+
+  const heroBadge = (
+    <div className="flex flex-wrap items-center gap-2 pt-1">
+      {category.startingPrice && (
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-small font-semibold text-ink shadow-xs">
+          <Tag className="size-3.5 text-brand" aria-hidden />
+          From ${category.startingPrice}
+        </span>
+      )}
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-brand-soft px-3 py-1 text-small font-semibold text-brand">
+        <Sparkles className="size-3.5" aria-hidden />
+        {category.serviceCount} {category.serviceCount === 1 ? "repair available" : "repairs available"}
+      </span>
+    </div>
+  );
+
   return (
-    <section aria-label={`${category.label} repairs`} className="pb-section pt-10 sm:pt-12 lg:pt-14">
+    <section aria-label={`${category.label} repairs`} className="pb-section pt-8 sm:pt-10 lg:pt-12">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -72,12 +98,29 @@ export default async function CategoryPage({ params, searchParams }: { params: P
         }}
       />
       <Container>
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-small text-muted">
+          <Link href="/" className="transition-colors hover:text-brand">
+            Home
+          </Link>
+          <ChevronRight className="size-3.5 text-muted/60" aria-hidden />
+          <Link href="/services" className="transition-colors hover:text-brand">
+            Services
+          </Link>
+          <ChevronRight className="size-3.5 text-muted/60" aria-hidden />
+          <span className="font-semibold text-ink" aria-current="page">
+            {category.label}
+          </span>
+        </nav>
+
         <ServiceBrowser
           heroTitle={`${category.label} repair`}
           heroDescription={category.description}
-          slides={slides.length ? slides : [{ src: category.defaultImage, alt: category.label }]}
+          heroEyebrow={heroEyebrow}
+          heroBadge={heroBadge}
+          slides={slides}
           slidesLabel={`${category.label} repairs`}
           categoryRouting
+          hideCategoryFilter
           query={query}
           options={options}
           total={list?.total ?? null}

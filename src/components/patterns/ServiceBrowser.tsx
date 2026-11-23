@@ -13,8 +13,11 @@ import { cn } from "@/lib/utils";
 export function ServiceBrowser({
   heroTitle,
   heroDescription,
+  heroEyebrow,
+  heroBadge,
   slidesLabel,
   categoryRouting = false,
+  hideCategoryFilter = false,
   areaPage,
   slides,
   query,
@@ -25,8 +28,11 @@ export function ServiceBrowser({
 }: {
   heroTitle: string;
   heroDescription?: string;
+  heroEyebrow?: React.ReactNode;
+  heroBadge?: React.ReactNode;
   slidesLabel?: string;
   categoryRouting?: boolean;
+  hideCategoryFilter?: boolean;
   areaPage?: string;
   slides: CarouselSlide[];
   query: ServiceQuery;
@@ -64,11 +70,18 @@ export function ServiceBrowser({
 
   return (
     <div className="flex flex-col gap-12 lg:gap-16">
-      <ServicesHero title={heroTitle} description={heroDescription} slides={slides} slidesLabel={slidesLabel} />
+      <ServicesHero
+        title={heroTitle}
+        description={heroDescription}
+        eyebrow={heroEyebrow}
+        badge={heroBadge}
+        slides={slides}
+        slidesLabel={slidesLabel}
+      />
 
       <div className="grid items-start gap-8 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-10">
         <aside aria-label="Filters" className="hidden lg:block">
-          <FilterPanel query={shownQuery} options={options} onChange={(changes) => navigate(changes)} />
+          <FilterPanel query={shownQuery} options={options} hideCategoryFilter={hideCategoryFilter} onChange={(changes) => navigate(changes)} />
         </aside>
 
         <div className="flex min-w-0 flex-col gap-6" aria-labelledby="results-title" role="region">
@@ -93,6 +106,7 @@ export function ServiceBrowser({
         query={shownQuery}
         options={options}
         total={total}
+        hideCategoryFilter={hideCategoryFilter}
         onChange={(changes) => navigate(changes)}
       />
     </div>

@@ -14,17 +14,33 @@ export function FilterPanel({
   options,
   onChange,
   headingLevel = "h2",
+  hideCategoryFilter = false,
   className,
 }: {
   query: ServiceQuery;
   options: ServiceFilterOptions;
   onChange: (changes: Partial<ServiceQuery>) => void;
   headingLevel?: "h2" | "h3";
+  hideCategoryFilter?: boolean;
   className?: string;
 }) {
   const Heading = headingLevel;
-  const activeCount = panelFilterCount(query);
+  const activeCount = panelFilterCount(query) - (hideCategoryFilter && query.category ? 1 : 0);
   const totalServices = options.categories.reduce((sum, category) => sum + (category.serviceCount ?? 0), 0);
+
+  const handleResetAll = () => {
+    if (hideCategoryFilter) {
+      onChange({
+        minPrice: null,
+        maxPrice: null,
+        areas: [],
+        durations: [],
+        minRating: null,
+      });
+    } else {
+      onChange(clearedPanelFilters);
+    }
+  };
 
   return (
     <div className={cn("flex flex-col gap-5", className)}>
@@ -33,7 +49,7 @@ export function FilterPanel({
         {activeCount > 0 && (
           <button
             type="button"
-            onClick={() => onChange(clearedPanelFilters)}
+            onClick={handleResetAll}
             className="rounded-full px-2.5 py-1 text-small font-semibold text-muted transition-colors hover:bg-sunken hover:text-ink"
           >
             Reset all
@@ -41,17 +57,19 @@ export function FilterPanel({
         )}
       </div>
 
-      <FilterGroup title="Category" onClear={query.category ? () => onChange({ category: null }) : undefined}>
-        <RadioList
-          name="filter-category"
-          value={query.category ?? ALL}
-          onChange={(value) => onChange({ category: value || null })}
-          items={[
-            { value: ALL, label: "All categories", count: totalServices },
-            ...options.categories.map(({ value, label, serviceCount }) => ({ value, label, count: serviceCount })),
-          ]}
-        />
-      </FilterGroup>
+      {!hideCategoryFilter && (
+        <FilterGroup title="Category" onClear={query.category ? () => onChange({ category: null }) : undefined}>
+          <RadioList
+            name="filter-category"
+            value={query.category ?? ALL}
+            onChange={(value) => onChange({ category: value || null })}
+            items={[
+              { value: ALL, label: "All categories", count: totalServices },
+              ...options.categories.map(({ value, label, serviceCount }) => ({ value, label, count: serviceCount })),
+            ]}
+          />
+        </FilterGroup>
+      )}
 
       {options.priceRange.max > options.priceRange.min && (
         <FilterGroup

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { LayoutGrid } from "lucide-react";
 import { ChipLink } from "@/components/ui/Chip";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -52,10 +52,9 @@ function CategoryChips({ activeCategory, onServices }: { activeCategory: string 
 
 function CategoryChipsFromUrl() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const onServices = pathname === "/services";
   const categorySlug = pathname.startsWith("/categories/") ? pathname.split("/")[2] ?? null : null;
-  return <CategoryChips onServices={onServices} activeCategory={categorySlug ?? (onServices ? searchParams.get("category") : null)} />;
+  return <CategoryChips onServices={onServices} activeCategory={categorySlug} />;
 }
 
 export function CategoryBar() {
