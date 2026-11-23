@@ -20,7 +20,7 @@ const hindSiliguri = Hind_Siliguri({
   display: "swap",
 });
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem("fixmate_theme");var d=t==="dark";document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem("fixmate_theme");var d=t==="dark";document.documentElement.classList.toggle("dark",d)}catch(e){}})();if(typeof window!=="undefined"&&window.fetch){fetch("/api/health",{priority:"low"}).catch(function(){})}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

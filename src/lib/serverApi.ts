@@ -47,7 +47,7 @@ export async function fetchServiceList(query: ServiceQuery, options: ServiceFilt
   params.set("sort", query.sort);
   params.set("page", String(query.page));
   params.set("limit", String(options.pageSize));
-  const data = await getJson<ServiceListResult & { success: boolean }>(`/services?${params}`, { cache: "no-store" });
+  const data = await getJson<ServiceListResult & { success: boolean }>(`/services?${params}`, { next: { revalidate: 30 } });
   return { services: data.services, total: data.total, totalPages: data.totalPages, currentPage: data.currentPage };
 }
 
@@ -58,7 +58,7 @@ export async function fetchLatestServices() {
 
 export async function fetchServiceById(id: string): Promise<Service | null> {
   try {
-    const data = await getJson<{ success: boolean; service: Service }>(`/services/${encodeURIComponent(id)}`, { cache: "no-store" });
+    const data = await getJson<{ success: boolean; service: Service }>(`/services/${encodeURIComponent(id)}`, { next: { revalidate: 60 } });
     return data.service || null;
   } catch (err) {
     if (err instanceof ApiStatusError && (err.status === 404 || err.status === 400)) return null;

@@ -22,6 +22,30 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const USER_CACHE_KEY = "fixmate_cached_user";
+
+function readCachedUser(): User | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(USER_CACHE_KEY);
+    return raw ? (JSON.parse(raw) as User) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedUser(user: User | null) {
+  if (typeof window === "undefined") return;
+  try {
+    if (user) {
+      localStorage.setItem(USER_CACHE_KEY, JSON.stringify(user));
+    } else {
+      localStorage.removeItem(USER_CACHE_KEY);
+    }
+  } catch {
+  }
+}
+
 async function fetchSessionUser(): Promise<User | null> {
   try {
     const res = await api.get<ApiResponse<User>>("/auth/me");
@@ -42,15 +66,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const refreshUser = useCallback(async (): Promise<User | null> => {
     const sessionUser = await fetchSessionUser();
     setUser(sessionUser);
+    writeCachedUser(sessionUser);
     setIsLoading(false);
     return sessionUser;
   }, []);
 
   useEffect(() => {
     let isActive = true;
+    const cached = readCachedUser();
+    if (cached) {
+      setUser(cached);
+      setIsLoading(false);
+    }
     fetchSessionUser().then((sessionUser) => {
       if (!isActive) return;
       setUser(sessionUser);
+      writeCachedUser(sessionUser);
       setIsLoading(false);
     });
     return () => {
@@ -64,6 +95,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw new Error(res.message || "Authentication failed");
     }
     setUser(res.user);
+    writeCachedUser(res.user);
+    setIsLoading(false);
     return res.user;
   };
 
@@ -79,6 +112,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw new Error(res.message || "Registration failed");
     }
     setUser(res.user);
+    writeCachedUser(res.user);
+    setIsLoading(false);
     return res.user;
   };
 
@@ -88,6 +123,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch {
     } finally {
       setUser(null);
+      writeCachedUser(null);
       router.push("/sign-in");
       router.refresh();
     }

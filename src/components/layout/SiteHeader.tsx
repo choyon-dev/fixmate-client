@@ -55,7 +55,12 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { user, logout, isLoading } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const { isCollapsed, hasScrolled } = useSmartHeader();
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleSignOut = () => {
     void logout();
@@ -91,14 +96,14 @@ export function SiteHeader() {
           </nav>
 
           <div className="ml-auto flex items-center gap-1.5">
-            {!isLoading && (
+            {isMounted && (
               <NavItem href={contextLink.href} active={isLinkActive(pathname, contextLink.href)} className="hidden lg:inline-flex">
                 {contextLink.label}
               </NavItem>
             )}
             <ThemeToggle />
             <div className="hidden items-center gap-2 lg:flex">
-              {isLoading ? (
+              {!isMounted || isLoading ? (
                 <Skeleton className="h-11.5 w-44 rounded-control" />
               ) : user ? (
                 <AccountMenu user={user} onSignOut={handleSignOut} />
