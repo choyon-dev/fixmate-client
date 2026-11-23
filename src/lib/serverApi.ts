@@ -73,6 +73,7 @@ export interface CategoryDetail {
   description: string;
   icon: string;
   defaultImage: string;
+  featureImage?: string;
   serviceCount: number;
   startingPrice: number | null;
 }

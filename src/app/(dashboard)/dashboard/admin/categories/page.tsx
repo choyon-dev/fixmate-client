@@ -99,15 +99,31 @@ export default function AdminCategoriesPage() {
             {categories.map((category) => (
               <TableRow key={category.slug}>
                 <TableCell>
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand [&_svg]:size-5">
-                      <CategoryIcon name={category.icon} aria-hidden />
-                    </span>
+                  <div className="flex items-center gap-3.5">
+                    <div className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-line bg-sunken">
+                      {category.featureImage || category.defaultImage ? (
+                        <img
+                          src={category.featureImage || category.defaultImage}
+                          alt={category.label}
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-brand-soft text-brand">
+                          <CategoryIcon name={category.icon} aria-hidden />
+                        </div>
+                      )}
+                      <span className="absolute bottom-0 right-0 flex size-5 items-center justify-center rounded-tl-md bg-surface/90 text-brand shadow-xs backdrop-blur-xs [&_svg]:size-3">
+                        <CategoryIcon name={category.icon} aria-hidden />
+                      </span>
+                    </div>
                     <div className="flex min-w-0 flex-col">
                       <Link href={categoryHref(category.slug)} className="font-semibold text-ink hover:text-brand">
                         {category.label}
                       </Link>
-                      <span className="max-w-xs truncate text-caption text-muted">{category.description}</span>
+                      <span className="max-w-xs truncate text-caption text-muted" title={category.description}>
+                        {category.description}
+                      </span>
                     </div>
                   </div>
                 </TableCell>

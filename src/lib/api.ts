@@ -229,6 +229,7 @@ export interface AdminCategory {
   description: string;
   icon: string;
   defaultImage: string;
+  featureImage?: string;
   order: number;
   active: boolean;
   services: { total: number; approved: number; pending: number; rejected: number; available: number };

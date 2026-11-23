@@ -17,11 +17,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const category = await fetchCategoryBySlug(slug);
   if (!category) return { title: "Category not found | FixMate" };
+  const heroImage = category.featureImage || category.defaultImage;
   return {
     title: `${category.label} repair in Dhaka | FixMate`,
     description: category.description,
     alternates: { canonical: `/categories/${category.slug}` },
-    openGraph: { title: `${category.label} repair | FixMate`, description: category.description, images: [{ url: category.defaultImage }] },
+    openGraph: {
+      title: `${category.label} repair | FixMate`,
+      description: category.description,
+      images: heroImage ? [{ url: heroImage }] : [],
+    },
   };
 }
 
@@ -45,7 +50,16 @@ export default async function CategoryPage({ params, searchParams }: { params: P
   }
 
   const pageHrefs = list ? Array.from({ length: list.totalPages }, (_, index) => categoryPageHref({ ...query, page: index + 1 }, options)) : [];
-  const slides = (list?.services ?? []).slice(0, 6).map((service) => ({ src: service.image, alt: service.title }));
+  const categoryHeroImage = category.featureImage || category.defaultImage;
+  const serviceSlides = (list?.services ?? [])
+    .filter((service) => service.image && service.image !== categoryHeroImage)
+    .slice(0, 5)
+    .map((service) => ({ src: service.image, alt: service.title }));
+  const slides = categoryHeroImage
+    ? [{ src: categoryHeroImage, alt: `${category.label} repairs` }, ...serviceSlides]
+    : serviceSlides.length
+    ? serviceSlides
+    : [{ src: category.defaultImage, alt: category.label }];
 
   return (
     <section aria-label={`${category.label} repairs`} className="pb-section pt-10 sm:pt-12 lg:pt-14">
