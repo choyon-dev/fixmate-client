@@ -23,9 +23,20 @@ export function RepairRequestModal({ isOpen, onClose, service }: RepairRequestMo
   const { user } = useAuth();
 
   const todayStr = new Date().toISOString().split("T")[0];
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const tomorrowStr = tomorrow.toISOString().split("T")[0];
+  const availability = service.technician?.availability;
+  const workingDays = availability ? availability.days.map((day) => day.value) : null;
+  const weekdayOf = (dateStr: string) => new Date(`${dateStr}T00:00:00Z`).getUTCDay();
+  const isWorkingDay = (dateStr: string) => !workingDays || workingDays.includes(weekdayOf(dateStr));
+  const firstWorkingDate = () => {
+    for (let offset = 1; offset <= 14; offset += 1) {
+      const candidate = new Date();
+      candidate.setDate(candidate.getDate() + offset);
+      const candidateStr = candidate.toISOString().split("T")[0];
+      if (isWorkingDay(candidateStr)) return candidateStr;
+    }
+    return todayStr;
+  };
+  const tomorrowStr = firstWorkingDate();
 
   const [phone, setPhone] = useState(user?.phone || "");
   const [address, setAddress] = useState(user?.address || "");
@@ -53,6 +64,11 @@ export function RepairRequestModal({ isOpen, onClose, service }: RepairRequestMo
 
     if (!preferredDate) {
       setErrorMessage("Please select your preferred service date.");
+      return;
+    }
+
+    if (!isWorkingDay(preferredDate)) {
+      setErrorMessage(`${service.technician?.name ?? "The technician"} doesn't work that day. Pick one of: ${availability?.days.map((day) => day.label).join(", ")}.`);
       return;
     }
 
@@ -132,6 +148,8 @@ export function RepairRequestModal({ isOpen, onClose, service }: RepairRequestMo
             value={preferredDate}
             onChange={(e) => setPreferredDate(e.target.value)}
             leadingIcon={<Calendar className="size-4" />}
+            helperText={availability ? `Works ${availability.days.map((day) => day.short).join(", ")}, ${availability.hours}` : undefined}
+            error={preferredDate && !isWorkingDay(preferredDate) ? "Day off for this technician" : undefined}
           />
         </div>
 

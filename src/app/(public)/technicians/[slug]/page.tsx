@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, MessageSquare } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { JsonLd } from "@/components/patterns/JsonLd";
 import { RatingBreakdown } from "@/components/patterns/RatingBreakdown";
-import { ReviewItem } from "@/components/patterns/ReviewItem";
 import { ServiceCard } from "@/components/patterns/ServiceCard";
 import { TechnicianHeader } from "@/components/patterns/TechnicianHeader";
-import { fetchTechnicianBySlug } from "@/lib/serverApi";
+import { fetchServiceFilters, fetchTechnicianBySlug } from "@/lib/serverApi";
+import { ReportDialog } from "@/components/patterns/ReportDialog";
+import { ReviewsBrowser } from "@/components/patterns/ReviewsBrowser";
 
 type Params = Promise<{ slug: string }>;
 
@@ -31,9 +32,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function TechnicianPage({ params }: { params: Params }) {
   const { slug } = await params;
-  const profile = await fetchTechnicianBySlug(slug);
+  const [profile, options] = await Promise.all([fetchTechnicianBySlug(slug), fetchServiceFilters().catch(() => null)]);
   if (!profile) notFound();
-  const { technician, services, reviews } = profile;
+  const { technician, services, reviews, reviewTotal } = profile;
 
   return (
     <article className="pb-section pt-6 sm:pt-8 lg:pt-10">
@@ -65,7 +66,11 @@ export default async function TechnicianPage({ params }: { params: Params }) {
           </span>
         </nav>
 
-        <TechnicianHeader technician={technician} />
+        <TechnicianHeader
+          technician={technician}
+          weekdays={options?.weekdays ?? technician.availability.days}
+          actions={<ReportDialog targetType="technician" targetId={technician.slug} targetName={technician.name} returnTo={`/technicians/${technician.slug}`} />}
+        />
 
         <section aria-labelledby="technician-services" className="flex flex-col gap-6">
           <h2 id="technician-services" className="font-head text-h2 font-bold text-ink">
@@ -94,15 +99,7 @@ export default async function TechnicianPage({ params }: { params: Params }) {
             reviewCount={technician.stats.reviewCount}
             breakdown={technician.stats.ratingBreakdown}
           />
-          {reviews.length > 0 ? (
-            <div className="flex max-w-3xl flex-col divide-y divide-line">
-              {reviews.map((review, index) => (
-                <ReviewItem key={`${review.createdAt}-${index}`} review={review} />
-              ))}
-            </div>
-          ) : (
-            <EmptyState icon={<MessageSquare aria-hidden />} title="No reviews yet" description="Customers can review once a repair is done and paid for." />
-          )}
+          <ReviewsBrowser slug={technician.slug} initialReviews={reviews} initialTotal={reviewTotal} breakdown={technician.stats.ratingBreakdown} />
         </section>
       </Container>
     </article>

@@ -22,6 +22,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { AreaPicker } from "@/components/patterns/AreaPicker";
+import { AvailabilityEditor, type AvailabilityValue } from "@/components/patterns/AvailabilityEditor";
 import { technicianHref } from "@/lib/catalog";
 import { api, uploadToImgBB, type User, type ApiResponse } from "@/lib/api";
 
@@ -33,6 +34,7 @@ export default function ProfilePage() {
   const [phone, setPhone] = useState("");
   const [area, setArea] = useState("");
   const [serviceAreas, setServiceAreas] = useState<string[]>([]);
+  const [availability, setAvailability] = useState<AvailabilityValue>({ days: [], startHour: 9, endHour: 18 });
   const isTechnician = user?.role === "technician";
   const [bio, setBio] = useState("");
   const [image, setImage] = useState("");
@@ -48,6 +50,9 @@ export default function ProfilePage() {
     setPhone(user.phone || "");
     setArea(user.area || "");
     setServiceAreas(user.serviceAreas ?? []);
+    if (user.availability) {
+      setAvailability({ days: user.availability.days.map((day) => day.value), startHour: user.availability.startHour, endHour: user.availability.endHour });
+    }
     setBio(user.bio || "");
     setImage(user.image || "");
   }
@@ -88,6 +93,15 @@ export default function ProfilePage() {
       return;
     }
 
+    if (isTechnician && (availability.days.length === 0 || availability.startHour >= availability.endHour)) {
+      toast.error("Pick at least one working day, and a start time before the finish time");
+      return;
+    }
+    if (isTechnician && serviceAreas.length === 0) {
+      toast.error("Choose at least one area you cover");
+      return;
+    }
+
     setIsSaving(true);
     try {
       const res = await api.patch<ApiResponse<{ user: User }>>(
@@ -95,7 +109,7 @@ export default function ProfilePage() {
         {
           name: name.trim(),
           phone: phone.trim(),
-          ...(isTechnician ? { serviceAreas } : { area: area.trim() }),
+          ...(isTechnician ? { serviceAreas, availability } : { area: area.trim() }),
           bio: bio.trim(),
           image: image.trim(),
         }
@@ -252,12 +266,15 @@ export default function ProfilePage() {
 
           <div className={isTechnician ? "sm:col-span-2" : undefined}>
             {isTechnician ? (
-              <AreaPicker
-                label="Areas you cover"
-                value={serviceAreas}
-                onChange={setServiceAreas}
-                helperText="Shown on your public profile and used as the default for new services."
-              />
+              <div className="flex flex-col gap-6">
+                <AreaPicker
+                  label="Areas you cover"
+                  value={serviceAreas}
+                  onChange={setServiceAreas}
+                  helperText="Shown on your public profile and used as the default for new services."
+                />
+                <AvailabilityEditor value={availability} onChange={setAvailability} />
+              </div>
             ) : (
               <Input
                 label="Area"

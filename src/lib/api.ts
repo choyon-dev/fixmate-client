@@ -18,7 +18,15 @@ export interface User {
   slug?: string;
   serviceAreas?: string[];
   verification?: { status: "unverified" | "verified"; verifiedAt?: string | null };
+  availability?: Availability;
   createdAt: string;
+}
+
+export interface Availability {
+  days: Array<{ value: number; label: string; short: string }>;
+  startHour: number;
+  endHour: number;
+  hours: string;
 }
 
 export interface Review {
@@ -126,6 +134,7 @@ export interface TechnicianProfile {
   averageRating?: number;
   reviewCount?: number;
   memberSince?: string | null;
+  availability?: Availability;
 }
 
 export interface AreaOption {
@@ -153,15 +162,77 @@ export interface TechnicianPublicProfile {
   memberSince: string;
   verified: boolean;
   verifiedAt: string | null;
+  availability: Availability;
   categories: Array<{ value: string; slug: string; label: string; icon: string }>;
   stats: {
     completedJobs: number;
+    activeJobs: number;
+    acceptanceRate: number | null;
+    decidedRequests: number;
+    repeatCustomers: number;
+    lastActiveAt: string | null;
     averageRating: number;
     reviewCount: number;
     ratingBreakdown: Array<{ stars: number; count: number }>;
     responseHours: number | null;
     activeServices: number;
+    priceRange: { min: number; max: number } | null;
   };
+}
+
+export interface ReviewPage {
+  total: number;
+  page: number;
+  totalPages: number;
+  stars: number | null;
+  reviews: TechnicianReview[];
+}
+
+export interface AppNotification {
+  _id: string;
+  type: string;
+  title: string;
+  body: string;
+  link: string;
+  readAt: string | null;
+  createdAt: string;
+}
+
+export interface ReportOptions {
+  reasons: Array<{ value: string; label: string }>;
+  statuses: Array<{ value: string; label: string }>;
+  maxDetails: number;
+}
+
+export interface AdminReport {
+  _id: string;
+  targetType: "service" | "technician";
+  serviceId: string | null;
+  serviceTitle: string;
+  technicianName: string;
+  technicianSlug: string | null;
+  reason: string;
+  reasonLabel: string;
+  details: string;
+  reporterName: string;
+  reporterEmail: string;
+  status: "open" | "resolved" | "dismissed";
+  resolutionNote: string;
+  resolvedAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminCategory {
+  value: string;
+  slug: string;
+  label: string;
+  description: string;
+  icon: string;
+  defaultImage: string;
+  order: number;
+  active: boolean;
+  services: { total: number; approved: number; pending: number; rejected: number; available: number };
+  bookings: number;
 }
 
 export interface TechnicianReview {

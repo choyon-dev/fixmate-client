@@ -15,6 +15,7 @@ export function ServiceBrowser({
   heroDescription,
   slidesLabel,
   categoryRouting = false,
+  areaPage,
   slides,
   query,
   options,
@@ -26,6 +27,7 @@ export function ServiceBrowser({
   heroDescription?: string;
   slidesLabel?: string;
   categoryRouting?: boolean;
+  areaPage?: string;
   slides: CarouselSlide[];
   query: ServiceQuery;
   options: ServiceFilterOptions;
@@ -38,9 +40,17 @@ export function ServiceBrowser({
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [shownQuery, setShownQuery] = useOptimistic(query);
 
+  const hrefFor = (next: ServiceQuery) => {
+    if (areaPage && next.areas.includes(areaPage)) {
+      return serviceQueryHref({ ...next, areas: next.areas.filter((area) => area !== areaPage) }, options, `/areas/${areaPage}`);
+    }
+    if (areaPage) return serviceQueryHref(next, options);
+    return categoryRouting ? categoryPageHref(next, options) : serviceQueryHref(next, options, basePath);
+  };
+
   const navigate = (changes: Partial<ServiceQuery>, mode: "push" | "replace" = "push") => {
     const next = withQuery(shownQuery, changes);
-    const href = categoryRouting ? categoryPageHref(next, options) : serviceQueryHref(next, options, basePath);
+    const href = hrefFor(next);
     startTransition(() => {
       setShownQuery(next);
       if (mode === "replace") router.replace(href, { scroll: false });

@@ -96,6 +96,31 @@ export interface TechnicianProfileResult {
   technician: TechnicianPublicProfile;
   services: Service[];
   reviews: TechnicianReview[];
+  reviewTotal: number;
+}
+
+export interface AreaDetail {
+  value: string;
+  slug: string;
+  label: string;
+  serviceCount: number;
+  technicianCount: number;
+  startingPrice: number | null;
+}
+
+export async function fetchAreas(): Promise<AreaDetail[]> {
+  const data = await getJson<{ areas: AreaDetail[] }>("/areas", { next: { revalidate: 300 } });
+  return data.areas;
+}
+
+export async function fetchAreaBySlug(slug: string): Promise<AreaDetail | null> {
+  try {
+    const data = await getJson<{ area: AreaDetail }>(`/areas/${encodeURIComponent(slug)}`, { next: { revalidate: 300 } });
+    return data.area;
+  } catch (err) {
+    if (err instanceof ApiStatusError && err.status === 404) return null;
+    throw err;
+  }
 }
 
 export async function fetchTechnicianBySlug(slug: string): Promise<TechnicianProfileResult | null> {

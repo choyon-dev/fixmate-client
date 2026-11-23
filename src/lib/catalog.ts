@@ -6,6 +6,10 @@ export function technicianHref(slug: string) {
   return `/technicians/${slug}`;
 }
 
+export function areaHref(slug: string) {
+  return `/areas/${slug}`;
+}
+
 export const contactDetails = {
   email: "support@fixmate.io",
   phone: "+880 1700-000000",

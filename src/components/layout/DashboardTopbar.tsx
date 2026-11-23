@@ -8,6 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 import { ThemeToggle } from "@/context/ThemeContext";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
+import { NotificationBell } from "@/components/patterns/NotificationBell";
 
 interface DashboardTopbarProps {
   onMobileMenuToggle: () => void;
@@ -72,6 +73,7 @@ export function DashboardTopbar({ onMobileMenuToggle }: DashboardTopbarProps) {
       </div>
 
       <div className="flex items-center gap-3">
+        <NotificationBell />
         <ThemeToggle />
 
         <div className="flex items-center gap-3 pl-3 border-l border-line">

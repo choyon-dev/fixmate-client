@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useId } from "react";
+import React, { useId, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { IconButton } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -28,9 +29,15 @@ export function Modal({ isOpen, onClose, title, description, children, footer, m
   const descriptionId = useId();
   const panelRef = useDismissableLayer<HTMLDivElement>({ isOpen, onClose, trapFocus: true, lockScroll: true });
 
-  if (!isOpen) return null;
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
-  return (
+  if (!isOpen || !isClient) return null;
+
+  return createPortal(
     <div className="fixed inset-0 z-70 flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div aria-hidden onClick={onClose} className="fixed inset-0 animate-fade-in bg-scrim" />
       <div
@@ -65,6 +72,7 @@ export function Modal({ isOpen, onClose, title, description, children, footer, m
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -27,6 +27,7 @@ import {
   TableCell,
 } from "@/components/ui/Table";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Alert } from "@/components/ui/Alert";
 import { useRemoteLoad } from "@/lib/useRemoteLoad";
 import { api, type Booking, type ApiResponse } from "@/lib/api";
 import { formatDate, formatPrice } from "@/lib/utils";
@@ -39,6 +40,8 @@ interface AdminStats {
   totalServices: number;
   totalBookings: number;
   totalRevenue: number;
+  openReports?: number;
+  verifiedTechnicians?: number;
 }
 
 export default function AdminOverviewPage() {
@@ -105,6 +108,20 @@ export default function AdminOverviewPage() {
         </div>
       )}
 
+      {(stats?.openReports ?? 0) > 0 && (
+        <Alert
+          tone="warning"
+          title={`${stats?.openReports} open ${stats?.openReports === 1 ? "report" : "reports"} need a look`}
+          action={
+            <ButtonLink href="/dashboard/admin/reports" variant="secondary" size="sm">
+              Review reports
+            </ButtonLink>
+          }
+        >
+          Customers flagged listings or technicians. The reporter hears back when you resolve or dismiss.
+        </Alert>
+      )}
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatMetricCard
           label="Total revenue"
@@ -117,7 +134,7 @@ export default function AdminOverviewPage() {
         <StatMetricCard
           label="Total users"
           value={stats?.totalUsers ?? 0}
-          subtext={`${stats?.totalCustomers ?? 0} customers, ${stats?.totalTechnicians ?? 0} technicians`}
+          subtext={`${stats?.totalCustomers ?? 0} customers, ${stats?.totalTechnicians ?? 0} technicians (${stats?.verifiedTechnicians ?? 0} verified)`}
           icon={Users}
           tone="neutral"
           isLoading={isLoading}
@@ -125,7 +142,7 @@ export default function AdminOverviewPage() {
         <StatMetricCard
           label="Pending approvals"
           value={stats?.pendingServices ?? 0}
-          subtext="Unverified service listings"
+          subtext="Services waiting for review"
           icon={Clock}
           tone={pendingApprovals > 0 ? "progress" : "done"}
           isLoading={isLoading}

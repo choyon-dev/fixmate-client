@@ -16,6 +16,7 @@ import { TechnicianProfileCard } from "@/components/service/TechnicianProfileCar
 import { fetchRelatedServices, fetchServiceById, fetchServiceFilters, fetchServiceReviews } from "@/lib/serverApi";
 import { categoryHref } from "@/lib/catalog";
 import { JsonLd } from "@/components/patterns/JsonLd";
+import { ReportDialog } from "@/components/patterns/ReportDialog";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -154,7 +155,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
           <aside className="lg:sticky lg:top-24 flex flex-col gap-6">
             <BookingActionCard service={service} />
-            <TechnicianProfileCard service={service} />
+            <TechnicianProfileCard service={service} weekdays={options?.weekdays} />
+            <div className="flex justify-center">
+              <ReportDialog targetType="service" targetId={service.slug || service._id} targetName={service.title} returnTo={`/services/${service.slug || service._id}`} />
+            </div>
           </aside>
         </div>
 

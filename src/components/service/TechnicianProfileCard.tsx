@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import type { Service } from "@/lib/api";
 import { technicianHref } from "@/lib/catalog";
+import { AvailabilitySummary } from "@/components/patterns/AvailabilitySummary";
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
@@ -16,7 +17,7 @@ function Stat({ value, label }: { value: string; label: string }) {
   );
 }
 
-export function TechnicianProfileCard({ service }: { service: Service }) {
+export function TechnicianProfileCard({ service, weekdays }: { service: Service; weekdays?: Array<{ value: number; short: string; label: string }> }) {
   const tech = service.technician;
   const name = tech?.name || service.technicianName || "Technician";
   const area = tech?.area || service.serviceArea;
@@ -54,6 +55,13 @@ export function TechnicianProfileCard({ service }: { service: Service }) {
           label={reviewCount > 0 ? `${reviewCount} ${reviewCount === 1 ? "review" : "reviews"}` : "No reviews yet"}
         />
       </div>
+
+      {tech?.availability && weekdays && (
+        <div className="flex flex-col gap-2 border-t border-line pt-3.5">
+          <span className="text-caption font-semibold text-muted">Working hours</span>
+          <AvailabilitySummary availability={tech.availability} weekdays={weekdays} size="compact" />
+        </div>
+      )}
 
       {tech?.slug && (
         <ButtonLink href={technicianHref(tech.slug)} variant="secondary" size="sm" fullWidth>

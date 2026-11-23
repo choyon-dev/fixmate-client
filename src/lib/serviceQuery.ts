@@ -28,6 +28,8 @@ export interface ServiceFilterOptions {
   pageSize: number;
   maxPageSize: number;
   maxSearchLength: number;
+  weekdays: Array<{ value: number; label: string; short: string }>;
+  hourOptions: Array<{ value: number; label: string }>;
 }
 
 export interface ServiceQuery {

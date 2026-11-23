@@ -17,6 +17,8 @@ import {
   User as UserIcon,
   ChevronLeft,
   ChevronRight,
+  Tags,
+  Flag,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Avatar } from "@/components/ui/Avatar";
@@ -49,6 +51,8 @@ export function DashboardSidebar({
         { href: "/dashboard/admin/services", label: "Manage services", icon: ShieldCheck },
         { href: "/dashboard/admin/bookings", label: "All bookings", icon: Calendar },
         { href: "/dashboard/admin/transactions", label: "Transactions", icon: CreditCard },
+        { href: "/dashboard/admin/categories", label: "Categories", icon: Tags },
+        { href: "/dashboard/admin/reports", label: "Reports", icon: Flag },
         { href: "/dashboard/profile", label: "Profile", icon: UserIcon },
       ];
     }

@@ -13,6 +13,7 @@ const exploreLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/technicians", label: "Technicians" },
+  { href: "/areas", label: "Areas" },
   { href: "/about", label: "About" },
   { href: "/sign-up?role=technician", label: "Join as a technician" },
 ];
