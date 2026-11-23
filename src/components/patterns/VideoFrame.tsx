@@ -18,7 +18,13 @@ export function VideoFrame({
   const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
-  const isPaused = userPaused ?? prefersReducedMotion;
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isPaused = userPaused ?? (mounted ? prefersReducedMotion : false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -36,7 +42,7 @@ export function VideoFrame({
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         aria-hidden
         tabIndex={-1}
         className="size-full object-cover"

@@ -20,5 +20,5 @@ export function useMediaQuery(query: string, serverValue = false) {
 }
 
 export function usePrefersReducedMotion() {
-  return useMediaQuery("(prefers-reduced-motion: reduce)", true);
+  return useMediaQuery("(prefers-reduced-motion: reduce)", false);
 }
