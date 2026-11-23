@@ -53,10 +53,8 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${balooDa.variable} ${hindSiliguri.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} suppressHydrationWarning />
-      </head>
       <body suppressHydrationWarning className="min-h-dvh flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <ThemeProvider>
           <AuthProvider>
             {children}
